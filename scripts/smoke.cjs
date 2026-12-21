@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
     page.on('requestfailed',req => errors.push(req.url()));
     await page.goto(pathToFileURL(path.resolve('index.html')).href);
     const players = await page.locator('main a').evaluateAll(links => links.map(a=>a.href));
-    assert.equal(new Set(players).size,11);
+    assert.equal(new Set(players).size,12);
     players.push(await page.locator('header a').evaluate(a=>a.href));
     for (const url of players) {
       await page.goto(url);
@@ -27,6 +27,6 @@ const assert = require('node:assert/strict');
       }
       assert.deepEqual(errors,[],url+' '+errors.join(', '));
     }
-    console.log('11 prova ve mimik kataloğu çevrimdışı açıldı.');
+    console.log('12 prova ve mimik kataloğu çevrimdışı açıldı.');
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1;});

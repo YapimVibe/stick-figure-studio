@@ -288,6 +288,32 @@ Choose `letter`, `vial` or `parcel` to vary the illustration, response and defau
 
 For custom art pass a third argument with `drawObject(ctx,props)`, `drawTable(ctx,tableY)` or `drawActor:drawDirectedStick`. The object callback starts at the rotated grip with its base 72 units below the grip. The table callback uses stage space, with its top at tableY. The returned pose exposes `props.owner` (table, both, hand), `props.grip`, `props.angle` and `props.socket`. Use `pose.stage(pose.props.socket)` for the canvas point before the camera. The gallery example lives under `hareket-prova/tezgah`.
 
+### Pick up, carry and pass an object to a second character
+
+Use `StickDelivery.draw` for one uninterrupted shot. The sender approaches the table from the left. The receiver waits across the stage, grips the opposite edge and takes the load before the sender lets go. The full scene is mirrored with `flip:-1`. New project templates load `delivery.js` after `pickup.js`.
+
+```js
+const physics = {item:'parcel',steps:4,weight:1.45,delay:.2};
+const take = StickDelivery.plan(physics);
+const SHOTS = [{
+  start:0, end:take.frames / 30, tr:'cut',
+  draw(ctx,lt) {
+    ctx.fillStyle='#96cbc7';
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#eeb172';
+    ctx.fillRect(0,1180,W,H-1180);
+    const s=1000000/(take.receiverX-take.startX+480);
+    const x=540-(take.receiverX+take.startX)*s/2000;
+    StickDelivery.draw(ctx,{x,y:1180,s,t:lt,physics},
+      {drawActor:drawDirectedStick,receiver:{hat:'sailor',role:'sailor'}});
+  }
+}];
+```
+
+`steps` is the number of carrying steps after pickup (2–8), independent of the initial approach. `delay` is extra time before the receiver takes hold (0–1 second, rounded to a frame). Items, height and weight follow the pickup API. The origin is the sender's first stop by the table, and `receiverX` is in local stage units. Leave room behind the table for both actors.
+
+For the default letter, the timeline lasts 240 frames at 30 fps. The events in `take.cues` are in seconds. Use `touch`, `lift`, `depart`, `arrive`, `offer`, `contact`, `loaded`, `release` and `inspect` for edits or sound cues. `StickDelivery.sample(t,physics)` returns the two local poses and shared prop. The sender owns the left socket. The receiver uses the far socket, mirrored about its own origin. A custom `drawObject(ctx,props)` uses local grip points at (0, 0) and (take.span, 0) with the base at y=72. For camera framing and live controls see `hareket-prova/teslim/stage.js`.
+
 ### Stage combat, acting and automatic framing
 
 Use `StickStage.draw` for a complete take in the current template. Pair scenes draw both actors. Coordinates are in thousandths of scale, y points down, and t is shot-local seconds. Draw the ground at y, except when the take supplies its own stairs or water.

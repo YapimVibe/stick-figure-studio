@@ -14,6 +14,7 @@ Bu klasör bağımsız bir animasyon projesidir. Komutları repo kökünden çal
 - 1080 × 1920, 30 kare/sn. `SHOTS` içinde planları sıralı ve boşluksuz tut. `draw(ctx, lt, t)` içindeki `lt` planın, `t` filmin saniyesidir. Tüm eklem ve nesneleri aynı zamandan örnekle.
 - Yürüme ve koşuda `locomotion.js` ile `flow.js`, yazı ve kavramada `acting.js` ile `acting-props.js`, ifadelerde `drawDirectedStick` kullan. [Mimik örnekleri](Stick-Figure-Director-Rig/README.md) parametreleri gösterir.
 - Yürüyüp masadan nesne almak, incelemek ve bırakmak için `StickPickup.draw` kullan. `x,y` son duruşu gösterir. Adım sayısı değiştiğinde süreyi `StickPickup.plan(physics).frames / 30` ile güncelle.
+- Masadan alıp ikinci kişiye götürmek için `StickDelivery.draw` kullan. `StickDelivery.plan(physics).cues` iki karakterin ortak zaman çizelgesidir. Alıcı kavramadan verenin eli açılmamalı.
 - Ring için `StickRing`, parkur için `StickStunts`, araçlar ve nesneler için `drawWorkshop`, çarpışmalar için `rigid.js` ve `contact-lab.js` örneklerine bak. Birden fazla kişinin etkileşiminde `harbor.js`, sahne dövüşü, diyalog ve fener için `StickStage.draw` başlangıç noktasıdır.
 - Nesneyi tutan el ve sap aynı koordinat sisteminde olmalı. Kamera dönüşümünü dekorla karaktere birlikte uygula. Hareketi değiştirdiğinde eldeki nesneyi ve yere basan ayağı kare kare kontrol et.
 - Motor değişikliğinde `npm test` çalıştır. İlgili klasörün `paketle.py` dosyası varsa bağımsız `izle.html` oynatıcısını Python 3 ile yeniden oluştur.

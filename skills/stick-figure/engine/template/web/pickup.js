@@ -19,6 +19,7 @@ const StickPickup=(()=>{
     const cues=Object.fromEntries(Object.entries(times).map(([k,f])=>[k,stop+f/30]));
     return {steps,item,weight,height,extra,cues,frames:Math.ceil(stop*30+111+extra),startX:-225*steps};
   }
+  let pickupPose;
   StickSequence.extend(({add,rotate,mix,ramp,track,pulse,foot,pivot,heel,toe})=>{
     function sample(t,{physics}){
       const {item,height,weight,cues,extra,startX}=plan(physics);
@@ -88,6 +89,7 @@ const StickPickup=(()=>{
       return {hip,lean,legs,arms,face,tilt,offset:0,
         props:{item,socket,angle,grip,owner,reach,tableY:72-height,lift,startX,cues}};
     }
+    pickupPose=sample;
     return {pickup:sample};
   });
   function table(c,y){
@@ -139,5 +141,5 @@ const StickPickup=(()=>{
       StickStage.hand(ctx,lerp(.7,p.grip,p.reach),p.angle+.7*(1-p.reach));ctx.restore();
     }});
   }
-  return Object.freeze({draw,plan,table,object});
+  return Object.freeze({draw,plan,table,object,sample:(t,physics)=>pickupPose(t,{physics})});
 })();

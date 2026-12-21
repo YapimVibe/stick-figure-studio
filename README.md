@@ -8,7 +8,7 @@
 
 ## Geliştirme sürümü
 
-[Tezgâh](hareket-prova/tezgah/index.html) provasını açmak için güncel çalışma kopyasında kökteki `index.html` dosyasını kullan. Karakter mektubu, iksir şişesini veya paketi masadan alıp inceler ve geri bırakır. Adım sayısını, ağırlığı, yönü ve kamerayı değiştirebilirsin. Yukarıdaki ZIP bağlantıları önceki 1.0.0 sürümüne aittir.
+Güncel çalışma kopyasındaki `index.html` dosyasını aç. **Tezgâh** provasında karakter masadan aldığı nesneyi inceleyip geri bırakır. **Teslimat** provasında nesneyi yürüyerek ikinci karaktere götürür. Mektup, iksir şişesi veya hediye paketi seçebilir, adım sayısını, ağırlığı, yönü ve kamerayı değiştirebilirsin. Yukarıdaki ZIP bağlantıları önceki 1.0.0 sürümüne aittir.
 
 ## Dots ile başla
 
@@ -22,6 +22,7 @@ Motor ve galeri ZIP dosyasını tamamen çıkart. Kök klasördeki **index.html*
 
 | Prova | İçerik |
 | --- | --- |
+| [Teslimat](hareket-prova/teslim/) | Yükle yürüme, karşılıklı kavrama ve el değiştirme |
 | [Tezgâh](hareket-prova/tezgah/) | Yürüyüşten duruşa geçiş, uzanma, ağırlık ve kavrama |
 | [Gece Nöbeti](hareket-prova/gece/) | Kansız bıçaklanma ve ölüm canlandırması, düello, duvara çarpma, merdivenden düşme, fener, hava efektleri ve diyalog |
 | [İskele](hareket-prova/iskele/) | Koşuya geçiş, tekne, serbest düşüş ve kalabalık |
