@@ -72,3 +72,37 @@ Doğrudan `turns:[{actor:0,start:0,duration:1.6,action:'ask',to:1}]` da kullanı
 Masa hareketlerini tek başına `StickDeskArt.draw(ctx,{x:380,y:1350,s:795,t:lt,physics:{action:'dial'}})` ile çağır. Yeni dekor ve nesne çizimleri için üçüncü argümana `drawSet(c,p,flip)` ve `drawObject(c,p,flip)` ver. Kanal planında aynı işlevler `art` altına girer. Nesne kavrama noktası `p.socket`, kalem ucu `p.tip`, çark merkezi `p.center`, ahizenin kulak noktası `p.ear`. Zemin y=0 ve ölçek 1000. Aynalama için `actor.flip:-1` kullan. Kamerayı oyuncuya ve nesneye birlikte uygula.
 
 Test için repo kökünde `node skills/stick-figure/engine/tools/check-channels.cjs` çalıştır.
+
+## Yürüyerek yaklaşma, nesneyle çalışma ve geri çekilme
+
+K02, K03, K04, K08 ve K18 planlarında `approach` ile bütün hareketi tek planda kur. Örneğin üç kartı anlatımdaki üç vurguya denk getirmek için aşağıdaki planı kullan.
+
+```js
+const plan=StickChannels.compile('K02',{
+  approach:{steps:2,pace:1,pause:.18,backstep:true,reaction:'doubt'},
+  duration:8,
+  at:{first:2.8,second:4.3,third:6.0}
+});
+```
+
+- `steps` 0–6 adım, `pace` 0.65–1.4 hız çarpanı ve `pause` durduktan sonraki bekleme süresidir. `approach:{}` iki adımla başlar. Yalnızca kavrama ve bırakma gerekiyorsa `steps:0` seç. `approach` verilmezse eski yakın plan kullanılır.
+- `backstep:true` ile karakter işi bitince bir adım geriye gider. `reaction` için `calm`, `doubt`, `surprise`, `fear`, `relief`, `focus`, `sad`, `joy` veya `angry` kullan.
+- `actor.x` duruşun son adımda ulaşacağı noktadır. Varsayılan sabit kadraj hem yürüyüşü hem masayı kapsar. Diğer yönden yaklaşmak için `actor:{flip:-1}` ver. Masayı veya eldeki nesneyi ayrıca hareket ettirme.
+- `plan.cues` içindeki `heel`, `ready`, `actionStart`, `actionEnd` ve `recover` son topuk temasını, duruşu, ana eylemin sınırlarını ve toparlanmayı verir. Kalem, mühür ve tokmak için `grasp`, `pickup`, `setDown` ve `release` de bulunur. Geri adımda ayaklar `rearLand` ve `frontLand` anlarında yere basar.
+- `at` içine yalnızca değiştirmek istediğin olayların saniyelerini yaz. Hareket sırası korunmalı ve olaylar planın içinde kalmalı. Diğer olaylar aynı hız eğrisine uyar. `duration` tüm planı kapsar. K08'de geri sarma da bu süreye dahildir. Filmin ses işaretlerini `plan.cues` üzerinden al. `motion.props.f` hareketin kendi kare numarasıdır.
+- `at` kullanmadan süreyi değiştirirsen yürüyüş, kavrama ve bırakma süreleri korunur. Kalan süre ana eyleme ayrılır. Bir vuruşu hızlandırmak istediğinde diğer bölümleri sıkıştırmamak için yakın olayları da `at` ile sabitle.
+
+### Telefon konuşması
+
+```js
+const plan=StickChannels.compile('K04',{
+  approach:{steps:2,reaction:'doubt'},
+  duration:10,
+  at:{listen:3.2,lower:7.4},
+  callBeats:[[1,.6,.18,36],[0,1.3,.18,44],[1,2.2,.13,32],[0,3.2,.1,34]]
+});
+```
+
+`callBeats` satırları [konuşmacı, vurgu saniyesi, yarı süre, ağız açıklığı] biçimindedir. 0 ekrandaki kişiyi, 1 karşı tarafı gösterir. Vurgu zamanı `listen` anına göredir ve aralık `lower` öncesinde bitmelidir. Ağız açıklığı 0–55 arasındadır. Karşı taraf konuşurken karakter başıyla tepki verir. Dinleme boyunca ahize kulakla birlikte hareket eder. Sessiz dinleme için boş dizi ver. Örnekteki sayılar deneme zamanlarıdır.
+
+Kanal kodu olmayan projelerde aynı giriş ve çıkışı `StickDeskArt.draw` içindeki `physics.approach` ile kullanabilirsin. `StickDesk.plan(physics)` gerçek süreyi ve temasları verir. Yeni hareketlerin testini repo kökünde `node skills/stick-figure/engine/tools/check-approach.cjs` ile çalıştır.

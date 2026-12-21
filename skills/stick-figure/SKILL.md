@@ -61,7 +61,7 @@ A reel is one folder:
 
 ## Walking and running on level ground
 
-The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, `pitch.js`, `desk.js`, `desk-art.js`, `cast.js`, `channel-art.js`, `water.js`, `channels.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
+The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, `pitch.js`, `desk.js`, `approach.js`, `desk-art.js`, `cast.js`, `channel-art.js`, `water.js`, `cue-clock.js`, `channels.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
 
 ```js
 const actor = drawStick(ctx, {

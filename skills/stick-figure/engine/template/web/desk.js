@@ -10,17 +10,22 @@ const StickDesk=(()=>{
     gavel:[78,{rise:22,strike:33,settle:47}],
     stamp:[76,{rise:23,strike:34,lift:42}]
   };
-  function plan({action,duration}={}){
+  function plan(physics={}){
+    if(physics.approach!==undefined)return StickApproach.plan(physics);
+    const {action,duration}=physics;
     if(!Object.hasOwn(timing,action))throw RangeError('Unknown desk action');
     const [n,events]=timing[action],seconds=duration??n/30;
     if(!Number.isFinite(seconds)||seconds<=0)throw RangeError('Invalid desk duration');
     const cues=Object.fromEntries(Object.entries(events).map(([name,f])=>[name,seconds*f/n]));
     return {duration:seconds,frames:Math.ceil(seconds*30),cues};
   }
-  let sample;
+  let standing;
+  function sample(t,physics){
+    return physics.approach===undefined?standing(t,physics):StickApproach.sample(t,physics);
+  }
   StickSequence.extend(({foot,add,rotate,pulse,track,ramp,mix})=>{
     const {cos,sin,PI}=Math;
-    sample=(t,physics)=>{
+    standing=(t,physics)=>{
       const {action}=physics,clock=plan(physics),f=clamp(t/clock.duration)*timing[action][0];
       const T=(...keys)=>track(f,keys);
       const card=action==='cards',phone=action==='phone',dial=action==='dial',mark=action==='circle';
@@ -31,10 +36,12 @@ const StickDesk=(()=>{
       const push=card?work*(.62+.19*j):work;
       const impact=mark||dial||card||phone?0:pulse(f,25,34,35,47);
       const listen=phone?pulse(f,26,44,81,100):0;
-      const hip=[23*push-12*listen,-297+15*push+17*impact];
+      const call=phone&&physics.call;
+      const nod=call?listen*call.amount*(.063*call.attention[0]+.041*call.speaking[0]):0;
+      const hip=[23*push-12*listen,-297+15*push+17*impact+nod*41];
       const lean=.025+(dial ? .112:.209)*push-.09*listen;
       const head=add(hip,rotate([0,-465],lean));
-      const tilt=-.72*lean+.117*work+.12*listen;
+      const tilt=-.72*lean+.117*work+.12*listen+nod;
       const props={action,f,cues:clock.cues,angle:0,grip:1,reach:1,impact};
       let aim,focus,expression,returnPoint;
       if(card){
@@ -101,10 +108,16 @@ const StickDesk=(()=>{
         const boot=foot([side*86,-20],0,'sole');
         legs[k]={...StickAct.chain(hip,boot.end,155,155,-1),...boot};
         const root=add(hip,rotate([side*73,-235],lean));
-        const a=side<0?-.55-.39*work+.16*listen:.08;
+        const a=side<0?-.55-.39*work+.16*listen:physics.walkIn?-.17:.08;
         const elbow=add(root,rotate([0,140],-a));
         const end=add(elbow,rotate([0,130],-a-.46));
-        arms[k]=side<0?{root,joint:elbow,end}:StickAct.chain(root,returnPoint&&u>=32?returnPoint:mix(end,aim,props.reach),140,130,1);
+        if(side<0)arms[k]={root,joint:elbow,end};
+        else{
+          const returning=returnPoint&&u>=32;
+          const wrist=returning?returnPoint:mix(end,aim,props.reach);
+          if(physics.walkIn&&!returning)wrist[1]-=4*props.reach*(1-props.reach)*48;
+          arms[k]=StickAct.chain(root,wrist,140,130,1);
+        }
       }
       const [dx,dy]=rotate([focus[0]-head[0],focus[1]-head[1]],-lean-tilt);
       const len=Math.max(1,Math.hypot(dx,dy));
@@ -112,9 +125,13 @@ const StickDesk=(()=>{
       const gaze=ramp(f,0,6);
       const look=mix([.77,-.04],[.87*dx/len,.87*dy/len],gaze);
       const face=StickAct.face(f,expression,look,blink);
+      if(call){
+        face.acting[8]=lerp(face.acting[8],call.who===0?call.opening:0,call.amount);
+        face.look[1]+=nod*1.4;
+      }
       return {hip,arms,legs,lean,offset:0,props,face,tilt};
     };
     return {desk:(t,{physics})=>sample(t,physics)};
   });
-  return Object.freeze({plan,sample:(t,physics)=>sample(t,physics)});
+  return Object.freeze({plan,sample});
 })();

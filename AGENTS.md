@@ -13,6 +13,8 @@ Bu klasör bağımsız bir animasyon projesidir. Komutları repo kökünden çal
 
 K01–K20 kodu veya bölüm kimliği verildiğinde önce [kanal hareketlerine](skills/stick-figure/channels.md) bak. Koda uyan plan için `StickChannels.compile` kullan. Hareketi senaryonun uygun yerine yerleştir. Olay zamanlarını `plan.cues` üzerinden al. K13, K19 ve K20 için rol ve zaman satırlarını eşleştir. Anlatıcıyı görünür bir karaktere atama.
 
+K02, K03, K04, K08 ve K18'de yürüyüşle masa başı eylemini birleştirirken `approach` kullan. Kalem, mühür veya tokmak masadan alınacaksa karakter zaten yerindeyken `approach:{steps:0}` seç. İstenen temasları `at` ile plan zamanına bağla. Telefon konuşmasında `callBeats` için 0 ekrandaki kişi, 1 karşı taraftır.
+
 ## Hareket ve kamera
 
 - 1080 × 1920, 30 kare/sn. `SHOTS` içinde planları sıralı ve boşluksuz tut. `draw(ctx, lt, t)` içindeki `lt` planın, `t` filmin saniyesidir. Tüm eklem ve nesneleri aynı zamandan örnekle.

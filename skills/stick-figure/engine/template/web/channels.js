@@ -21,7 +21,9 @@ const StickChannels=(()=>{
   function compile(id,options={}){
     if(!Object.hasOwn(profiles,id))throw RangeError('Unknown channel '+id);
     const [kind,base,accent]=profiles[id],o={...options};
-    let duration=o.duration??3,cues={},desk,pickup,cast,offset=0;
+    let duration=o.duration??3,cues={},desk,pickup,cast,offset=0,clock,call;
+    if(o.callBeats!==undefined&&kind!=='phone')throw RangeError('Only a phone shot accepts callBeats');
+    let staging;
     const pitch=id==='K01'&&o.pitch?StickPitch.compile(o.pitch):null;
     if(kind==='decision'){
       if(!Array.isArray(o.choices)||o.choices.length!==2||![0,1].includes(o.answer))
@@ -38,11 +40,36 @@ const StickChannels=(()=>{
         if(!Number.isFinite(offset)||offset<0)throw RangeError('Invalid rewind duration');
       }
       const action=kind==='gavel'&&o.stamp?'stamp':kind;
-      desk={action,duration:o.duration==null?undefined:o.duration-offset};
+      const seconds=o.duration==null?undefined:o.duration-offset;
+      desk={action,approach:o.approach,duration:o.at===undefined?seconds:undefined};
       const p=StickDesk.plan(desk);
-      duration=p.duration+offset;
-      cues=Object.fromEntries(Object.entries(p.cues).map(([k,v])=>[k,offset+v]));
+      if(o.approach){
+        // Keep both the entrance and the far edge of the furniture inside
+        // the same fixed portrait camera. Explicit actor placement wins.
+        const left=300+Math.max(-p.startX,p.backstep?170:0),right=kind==='dial'?610:572;
+        const s=o.actor?.s??Math.min(795,972000/(left+right));
+        staging={s,x:540+(o.actor?.flip??1)*(left-right)*s/2000};
+      }
+      if(o.at!==undefined){
+        if(!o.at||typeof o.at!=='object'||Array.isArray(o.at))throw RangeError('Expected named time targets');
+        const targets={};
+        for(const [key,t] of Object.entries(o.at)){
+          if(!Number.isFinite(t))throw RangeError('Invalid cue time');
+          targets[key]=t-offset;
+        }
+        clock=StickCueClock.bind(p,targets,seconds);
+      }
+      duration=(clock??p).duration+offset;
+      cues=Object.fromEntries(Object.entries((clock??p).cues).map(([k,v])=>[k,offset+v]));
       if(offset)cues.replayEnd=offset;
+      if(o.callBeats!==undefined){
+        const length=cues.lower-cues.listen;
+        if(!Array.isArray(o.callBeats)||o.callBeats.some(b=>!Array.isArray(b)||b.length!==4||
+          !b.every(Number.isFinite)||![0,1].includes(b[0])||b[2]<=0||b[1]<b[2]||
+          b[1]+b[2]>length+1e-8||b[3]<0||b[3]>55))
+          throw RangeError('Phone beats must fit between listen and lower');
+        call=o.callBeats.map(b=>b.slice());
+      }
     }else if(kind==='home'||kind==='lab'){
       pickup={steps:1,item:kind==='home'?'letter':'vial',...o.pickup};
       const q=StickPickup.plan(pickup);
@@ -74,7 +101,11 @@ const StickChannels=(()=>{
     else if(kind==='rescue')cues.restore=duration*.57;
     else if(kind==='border')cues.line=duration*.21;
     else if(kind==='coins')cues.arrivals=[.58,.75,.92].map(v=>duration*v);
+    if(!desk&&o.at!==undefined)throw RangeError('Named time targets require a desk action');
     if(!Number.isFinite(duration)||duration<=0)throw RangeError('Invalid shot duration');
+    function spanCall(t){
+      return ease(clamp((t-cues.listen+.15)/.15))*ease(clamp((cues.lower+.15-t)/.15));
+    }
     function sample(time){
       if(!Number.isFinite(time))throw RangeError('Invalid time');
       const t=clamp(time,0,duration),u=t/duration;
@@ -90,6 +121,12 @@ const StickChannels=(()=>{
         state.rewinding=t<offset;
         state.source=state.rewinding?offset-t:state.local;
       }
+      if(clock&&!state.rewinding)state.source=state.local=clock.source(state.local);
+      if(call){
+        const voice=StickDrama.dialogue(t-cues.listen,0,call);
+        state.call={...voice,amount:spanCall(t)};
+        state.speaker=voice.who<0?null:voice.who;
+      }
       if(kind==='rescue')state.color=ease(clamp((u-.57)/.32));
       if(cast)state.speaker=t<offset?null:cast.lines.find(l=>state.local>=l.start&&state.local<l.end)?.actor??null;
       return state;
@@ -100,11 +137,12 @@ const StickChannels=(()=>{
       try{
         if(!scene)StickChannelArt.background(c,q,o);
         else{c.save();try{scene(c,q.source,q)}finally{c.restore()}}
-        const style={x:o.actor?.flip===-1?700:380,y:1350,s:795,cols:[accent,accent],...o.actor};
+        const style={x:o.actor?.flip===-1?700:380,y:1350,s:795,cols:[accent,accent],...staging,...o.actor};
         if(pitch)q.pitch=pitch.draw(c,q.source,o.field);
         if(id==='K07'&&o.swim)q.motion=StickWater.draw(c,{...o.swim,t:q.source},o.art);
         if(desk&&!q.rewinding){
-          q.motion=StickDeskArt.draw(c,{...style,t:q.local,physics:desk},o.art);
+          const physics=call?{...desk,call:q.call}:desk;
+          q.motion=StickDeskArt.draw(c,{...style,t:q.local,physics},o.art);
         }
         if(pickup){
           q.motion=StickPickup.draw(c,{...style,x:o.actor?.x??(style.flip===-1?569:511),s:o.actor?.s??715,
