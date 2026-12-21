@@ -19,13 +19,13 @@ const SHOTS=[{start:0,end:plan.duration,tr:'cut',
 | K03 | Kasa çarkını kavrama, çevirme ve bırakma | `grasp`, `turn`, `reverse`, `stop`, `release` |
 | K04 | Alarm ışığı, ahizeyi kaldırma, dinleme ve yerine koyma | `listen` ile `lower` arasında kulak teması sürer |
 | K05 | Arşiv çerçevesi, soldan sağa beliren isim | `name` ver. Fotoğraf alanını x 83–997 ve y 239–1253 içinde çiz |
-| K06 | Sıcak lamba ve masadan nesne alma | Varsayılan mektup. `pickup.item` için `parcel` veya `vial` da kullanılabilir |
+| K06 | Mektup alma, para iadesi veya karneyle ekmek alma | Tezgâh için `performance.exchange`, tek oyuncu için `pickup` seç |
 | K07 | Mavi ve turuncu karar anı, kulaç izleri ve ağır çekim | `choices`, `answer` ve su sahnesi için `swim` ver |
 | K08 | İsteğe bağlı geri sarma ve kırmızı kalemle hatayı daireye alma | `rewind` saniyesi boyunca önceki çizimi `source` ile geri oynat |
 | K09 | Yanan ampul ve patlama sonrası düşen parçalar | `burst` patlama anıdır |
 | K10 | Mavi ve kırmızı bölünmüş ekran, iki seçenek | `choices` ve `answer` ver. İki oyuncu için `performance:true` kullan |
 | K11 | Projektör taraması | Saklanıp kaçmak için `performance:true` seç |
-| K12 | Şişeye yaklaşma, kaldırma, inceleme ve bırakma | `pickup.steps` ve `pickup.hold` ile süreyi ayarla |
+| K12 | Şişeyi inceleme veya bardaktan su içme | `pickup.item` ile `vial` ya da `cup` seç |
 | K13 | Karakterin omuz hareketini izleyen küçük mor iç ses | Karakter 0, iç ses 1 |
 | K14 | Zeminde çizilen sınır ve iki renkli zemin | `borderX` ile sınırı konumlandır. Haritayı ayrıca çizmek gerekmez |
 | K15 | Özel isimden sözcüğe geçiş | `name` zorunlu. `word` verilmezse Türkçe küçük harfe dönüştürülür |
@@ -34,6 +34,36 @@ const SHOTS=[{start:0,end:plan.duration,tr:'cut',
 | K18 | Tokmak vuruşu veya belgeye mühür | `stamp:true` mührü seçer. `strike` temas anıdır |
 | K19 | Aynı beş karakterle konuşma ve dinleme | `cast.actors` sırasını bölümler arasında koru |
 | K20 | Klaket, iki kişilik karşılıklı konuşma | `take:1` kaçamak, `take:2` sert, `take:3` net. Her prova için ayrı plan oluştur |
+
+## Tezgâhta para iadesi ve ekmek teslimi
+
+K06'da `performance` iki oyunculu tezgâh hareketini seçer. İlk oyuncu müşteri, ikincisi satıcıdır. Kıyafetleri `performance.actors` dizisiyle değiştir. `flip:-1` yönü değiştirir ve oyuncu sırasını korur. `performance` verilmediğinde varsayılan mektup sahnesi çalışır.
+
+```js
+const iade=StickChannels.compile('K06',{
+  performance:{exchange:'return'},duration:5,at:{push:2.3,collect:4}
+});
+const ekmek=StickChannels.compile('K06',{
+  performance:{exchange:'redeem',flip:-1},duration:5,at:{receive:3,release:3.7}
+});
+```
+
+- `return` ile müşteri parayı bırakır. Satıcı parayı geri iter, müşteri tekrar alır. Sırasıyla `place`, `letGo`, `touch`, `push`, `stop`, `release`, `collect` ve `reclaim` zamanlarını kullan. `performance:true` aynı hareketi seçer.
+- `redeem` ile müşteri karneyi tezgâha koyar. Satıcı ekmeği uzatır. `receive` ile `release` arasında iki el de ekmeği tutar. Sıra `place`, `letGo`, `offer`, `receive`, `release`, `carry` şeklindedir.
+- `plan.sample(t).performance` içindeki `pay` para veya karnedir. `loaf` yalnızca ekmek tesliminde doludur. Nesnenin `owner` değeri taşıyan kişiyi veya yüzeyi belirtir. İki el birlikte taşıyorsa değer `both` olur. `plan.draw(ctx,t).cast` içindeki her oyuncunun `props.contact` alanından hangi nesneye dokunduğunu okuyabilirsin.
+
+## Bardak, şişe ve masa teması
+
+```js
+const su=StickChannels.compile('K12',{
+  pickup:{item:'cup',steps:2,hold:.6},
+  duration:7,at:{lift:2.1,sipStart:3.5,swallow:4.2,land:5.9}
+});
+```
+
+K12'nin varsayılanı kapalı şişeyi incelemektir. Şişe kaldırıldığında ve masaya döndüğünde sıvının salınımı giderek azalır. Su içme hareketi için `cup` seç. Bardak `sipStart` ile `sipEnd` arasında dudağa dayanır. Yudum sırasında su seviyesi düşer. `plan.draw(ctx,t).motion.props.liquid.fraction` kalan doluluk oranıdır. Bu hareket iki boyutlu bir su bardağı için tasarlanmıştır.
+
+K06 ve K12'de tek oyunculu `pickup` kullanırken `at` ile `notice`, `heel`, `contact`, `lift`, `inspect`, `lower`, `land` ve `release` zamanlarını bağlayabilirsin. `cup` için ayrıca `sipStart`, `swallow` ve `sipEnd` vardır. Her değer plan başından itibaren saniyedir. Motor adım sayısına göre oyuncuyla masayı aynı kadraja sığdırır. Özel yerleşim için `actor.x`, `actor.y` ve `actor.s` ver. Kendi dekorunu aynı hareketle eşlemek için `state.source` kullan.
 
 ## Olayı karakterlerle oynatma
 

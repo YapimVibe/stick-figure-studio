@@ -38,6 +38,8 @@ For K01–K20, read [channels.md](channels.md) and use the matching shot preset.
 
 For K05 and K15, set `lettering:true` for a pen underline or sequential letter changes. Bind `reveal` and `complete` via `at`. For K07 and K10, `readFor` adds reading time before the countdown. Drive the action with `state.source` during a replay. Use K10 with `performance:true` for a separate split-screen reaction shot.
 
+For K06, choose `performance:{exchange:'return'}` for returned coins or `performance:{exchange:'redeem'}` for a ration card and bread handoff. For K12, use `pickup:{item:'cup'}` for water or the default sealed vial for inspection. Bind named pickup events with `at` on the shot.
+
 For K09, K11, K14, K16 and K17, enable `performance:true` for the flinch, hide and escape, border crossing, coin throws or assisted rise. Use `at` to retime named events. Keep the default overlay if the scene already stages its own performers.
 
 ## Optional narrated template
@@ -65,7 +67,7 @@ A reel is one folder:
 
 ## Walking and running on level ground
 
-The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, `pitch.js`, `desk.js`, `approach.js`, `desk-art.js`, `conversation.js`, `cast.js`, `channel-art.js`, `water.js`, `cue-clock.js`, `performance.js`, `decision.js`, `lettering.js`, `channels.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
+The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, `pitch.js`, `desk.js`, `approach.js`, `desk-art.js`, `conversation.js`, `cast.js`, `channel-art.js`, `water.js`, `cue-clock.js`, `performance.js`, `decision.js`, `lettering.js`, `counter.js`, `channels.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
 
 ```js
 const actor = drawStick(ctx, {
@@ -308,7 +310,7 @@ const SHOTS = [{
 }];
 ```
 
-Choose `letter`, `vial` or `parcel` to vary the illustration, response and default weight. In `physics`, set `steps` from 1 to 5, `weight` from 0.5 to 1.5, grip `height` from 410 to 450 stage units and extra inspection time `hold` from 0 to 4 seconds. Weight controls the authored effort and recoil. `take.cues` gives exact seconds for notice, heel, contact, lift, inspect, lower, land and release.
+Choose `letter`, `vial` or `parcel` to vary the illustration, response and default weight. A fourth pickup option, `cup`, adds a sip of water. Keep the default mouth and rim geometry for lip contact. This option is specific to `StickPickup`. Use the `sipStart`, `swallow` and `sipEnd` cues for the drinking interval. In `physics`, set `steps` from 1 to 5, `weight` from 0.5 to 1.5, grip `height` from 410 to 450 stage units and extra inspection time `hold` from 0 to 4 seconds. Weight controls the authored effort and recoil. `take.cues` gives exact seconds for notice, heel, contact, lift, inspect, lower, land and release.
 
 For custom art pass a third argument with `drawObject(ctx,props)`, `drawTable(ctx,tableY)` or `drawActor:drawDirectedStick`. The object callback starts at the rotated grip with its base 72 units below the grip. The table callback uses stage space, with its top at tableY. The returned pose exposes `props.owner` (table, both, hand), `props.grip`, `props.angle` and `props.socket`. Use `pose.stage(pose.props.socket)` for the canvas point before the camera. The gallery example lives under `hareket-prova/tezgah`.
 

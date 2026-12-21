@@ -34,8 +34,16 @@ const StickAct = (() => {
     }
     return {acting:values,look,blink};
   }
+  // The centre and corners of the mouth in head coordinates. Props
+  // touching the face must use the same offsets as the drawing path.
+  function mouth(f,side=0){
+    const turn=f.yaw==null?f.look[0]*28:52*f.yaw;
+    const width=f.acting[6],drop=f.acting[7],open=f.acting[8],skew=f.acting[10];
+    const round=f.round??(clamp((open-24)/27)*clamp((42-width)/16));
+    return [turn*.85+skew+side*width,77-open*.23+(side?drop+round*open*.44:0)];
+  }
   function drawFaceArt(c,hx,hy,f) {
-    const [rx,ry,pupil,up,angle,offset,w,drop,open,blush,skew,happy]=f.acting;
+    const [rx,ry,pupil,up,angle,offset,w,drop,open,blush,,happy]=f.acting;
     const [dx,dy]=f.look, yaw=f.yaw??0, turn=f.yaw==null?dx*28:52*yaw;
     c.save(); c.translate(hx,hy); c.scale(.001,.001);
     const stroke=(width=11)=>{c.strokeStyle=INK;c.lineWidth=width;c.lineCap='round';c.stroke()};
@@ -62,7 +70,7 @@ const StickAct = (() => {
       c.save();c.translate(x,-74-up-side*offset);c.rotate(side*angle);
       c.beginPath();c.moveTo(-32,2);c.quadraticCurveTo(-3,-9,32,2);stroke(12);c.restore();
     }
-    c.translate(turn*.85+skew,77-open*.23);
+    c.translate(...mouth(f));
     // Round the lips for surprise. The inner curve turns down in fear.
     const round=f.round??(clamp((open-24)/27)*clamp((42-w)/16));
     const corner=drop+round*open*.44;
@@ -203,5 +211,5 @@ const StickAct = (() => {
     q.face=face(t,[[0,'calm',0],[.1,'focus'],[1.15,'effort'],[1.65,'calm'],[2.24,'focus'],[2.99,'relief']],gaze(q,[socket[0]+77,socket[1]-57]),pulse(t,1.54,1.61,1.63,1.71));
     return {...q,socket,closed,lift};
   }
-  return Object.freeze({pose,chain,face,drawFaceArt,gaze,spar,gap,glove,strikes,trace,write,hold,expressions:Object.keys(faces)});
+  return Object.freeze({pose,chain,face,mouth,drawFaceArt,gaze,spar,gap,glove,strikes,trace,write,hold,expressions:Object.keys(faces)});
 })();

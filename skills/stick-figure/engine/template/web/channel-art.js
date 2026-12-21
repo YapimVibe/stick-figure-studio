@@ -341,6 +341,42 @@ const StickChannelArt=(()=>{
       for(let i=-2;i<=2;i++)line(c,540+i*249,ground-180,540+i*615,1920,4,'#27364930');
       for(const y of [24,331])line(c,0,ground+y,1080,ground+y,4,'#27364930');
     }
+    if(kind==='home'&&q.performance){
+      // A warm bakery window and a recessed bread shelf. Keep the centre
+      // of the counter clear so the payment and both hands stay readable.
+      box(c,62,248,338,350,130,'#6b4635',6);
+      box(c,79,266,304,314,119,'#eec889');
+      c.save();rrect(c,79,266,304,314,119);c.clip();
+      dot(c,178,371,62,'#ffefa6');
+      path(c,[[69,453],[279,386],[383,426],[383,586],[69,586]]);
+      fillStroke(c,'#c78a5f',0);
+      for(const x of [96,214,329])box(c,x,489,64,112,1,'#875245');
+      line(c,231,251,231,597,14,'#6b4635');
+      line(c,60,416,399,416,12,'#6b4635');
+      c.restore();
+      box(c,54,572,356,34,8,'#925e43',5);
+      box(c,481,331,528,269,12,'#875641',7);
+      box(c,501,352,488,218,6,'#56382f');
+      for(const [x,y] of [[590,419],[757,419],[902,419],[720,531],[892,531]]){
+        ellipse(c,x,y,71,34);fillStroke(c,'#cf8e51',5,'#593a2e');
+        for(const d of [-34,0,34])line(c,x+d+6,y-22,x+d-5,y-2,8,'#f2bf79');
+      }
+      for(const y of [453,566])box(c,471,y,548,31,6,'#ad7148',5);
+    }
+    if(kind==='lab'&&o.pickup?.item==='cup'){
+      box(c,75,238,930,336,19,'#97b9be',5);
+      for(const x of [92,396,700]){
+        box(c,x,254,288,304,13,'#f5faf3',4);
+        box(c,x+23,276,242,198,5,'#c4deda');
+        for(let j=0;j<3;j++){
+          const bx=x+52+j*66,h=[87,119,65][j];
+          box(c,bx,462-h,51,h,12,'#eaf4ee');
+          box(c,bx+6,467-h,39,16,4,'#60878f');
+          box(c,bx+7,423,37,33,3,j===0?'#7ab8bc':'#e3b577');
+        }
+        line(c,x+107,513,x+181,513,12,'#60878f');
+      }
+    }
     if(kind==='decision'&&q.performance)verdictSet(c);
     if(q.id==='K07'&&o.swim){
       const y=o.swim.y??1010;

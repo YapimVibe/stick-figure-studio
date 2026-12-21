@@ -169,7 +169,7 @@ const assert=require('node:assert/strict');
    // Chromium rounds Canvas transforms to single precision. Measure in portrait pixels.
    check(stats.maxSlip<.001,'Planted sole slid '+stats.maxSlip);
    for(const [id,opts] of [['K11',{performance:{flip:0}}],['K09',{at:{burst:8}}],
-    ['K17',{at:{clasp:2,release:1}}],['K14',{borderX:3}],['K06',{}],['K16',{at:{foo:.7}}]]){
+    ['K17',{at:{clasp:2,release:1}}],['K14',{borderX:3}],['K03',{}],['K16',{at:{foo:.7}}]]){
     let rejected=false;
     try{StickChannels.compile(id,{performance:true,...opts})}catch(e){rejected=e instanceof RangeError}
     check(rejected,'Bad performance accepted for '+id);

@@ -15,6 +15,8 @@ K01–K20 kodu veya bölüm kimliği verildiğinde önce [kanal hareketlerine](s
 
 K02, K03, K04, K08 ve K18'de yürüyüşle masa başı eylemini birleştirirken `approach` kullan. Kalem, mühür veya tokmak masadan alınacaksa karakter zaten yerindeyken `approach:{steps:0}` seç. İstenen temasları `at` ile plan zamanına bağla. Telefon konuşmasında `callBeats` için 0 ekrandaki kişi, 1 karşı taraftır.
 
+K06'da parayı geri itmek için `performance:{exchange:'return'}`, karne karşılığında ekmek vermek için `performance:{exchange:'redeem'}` seç. K12'de kapalı şişeyi incelemek için `pickup:{item:'vial'}`, su içmek için `pickup:{item:'cup'}` kullan. Masa ve yudum zamanlarını `at` ile eşleştir.
+
 K09'da irkilme, K11'de saklanıp kaçma, K14'te sınırı geçme, K16'da elden ele jeton atma ve K17'de elinden tutup kaldırma için `performance:true` seç. Hareket ile ışık ve nesne zamanlarını `at` üzerinden birlikte ayarla. Sahnedeki karakterleri kendin çiziyorsan yalnız efekt katmanını kullan.
 
 K05 ve K15'te isim geçişini `lettering:true` ile aç. K07 ve K10'da seçenekler uzunsa sayaçtan önce `readFor` ile okuma süresi ekle. K07'de `replay` kullanırken su ve dekor için `source` saatini izle. K10'da iki karakterin cevaba tepkisi için `performance:true` seç.

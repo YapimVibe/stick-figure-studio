@@ -6,6 +6,7 @@ const StickDelivery=(()=>{
   function plan({item='letter',weight,height,steps=4,delay=.2}={}){
     if(!Number.isInteger(steps)||steps<2||steps>8||!Number.isFinite(delay)||delay<0||delay>1)
       throw RangeError('Invalid delivery timing');
+    if(item==='cup')throw RangeError('The drinking cup requires a pickup shot');
     const pickup=StickPickup.plan({item,weight,height,steps:1});
     const span={letter:157,vial:123,parcel:143}[item];
     const distance=225*steps,receiverX=distance+528+span;

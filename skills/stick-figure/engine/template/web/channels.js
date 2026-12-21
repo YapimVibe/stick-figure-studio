@@ -79,12 +79,17 @@ const StickChannels=(()=>{
           throw RangeError('Phone beats must fit between listen and lower');
         call=o.callBeats.map(b=>b.slice());
       }
-    }else if(kind==='home'||kind==='lab'){
+    }else if((kind==='home'&&!o.performance)||kind==='lab'){
       pickup={steps:1,item:kind==='home'?'letter':'vial',...o.pickup};
-      const q=StickPickup.plan(pickup);
-      duration=o.duration??q.frames/30;
-      cues=Object.fromEntries(Object.entries(q.cues).map(([k,v])=>[k,v*duration*30/q.frames]));
-      pickup={...pickup,seconds:q.frames/30};
+      const q=StickPickup.plan(pickup),seconds=q.frames/30;
+      duration=o.duration??seconds;
+      clock=StickCueClock.bind({duration:seconds,cues:q.cues},o.at,duration);
+      cues=clock.cues;
+      // Keep the whole walk and the far edge of the table in the shot.
+      const left=280-q.startX,right=635;
+      const s=o.actor?.s??Math.min(715,988000/(left+right));
+      const flip=o.actor?.flip??1;
+      staging={s,x:q.steps===1?540-29*flip:540+flip*(left-right)*s/2000};
     }else if(['meeting','inner','take'].includes(kind)){
       if(kind==='take'){
         o.take=o.take??1;
@@ -121,14 +126,14 @@ const StickChannels=(()=>{
     else if(kind==='coins')cues.arrivals=[.58,.75,.92].map(v=>duration*v);
     let performance;
     if(!verdict&&o.performance!==undefined&&o.performance!==false){
-      performance=StickPerformance.compile(kind,o);
+      performance=kind==='home'?StickCounter.compile(o):StickPerformance.compile(kind,o);
       clock=performance.clock;
       duration=clock.duration;
       cues=clock.cues;
     }
     if(o.lettering!==undefined&&(typeof o.lettering!=='boolean'||(o.lettering&&!lettering)))
       throw RangeError('Lettering requires an archive or word shot');
-    if(!desk&&!performance&&!lettering&&o.at!==undefined)throw RangeError('Named time targets require a desk action, lettering or performance');
+    if(!desk&&!pickup&&!performance&&!lettering&&o.at!==undefined)throw RangeError('Named time targets require a desk action, pickup, lettering or performance');
     if(!Number.isFinite(duration)||duration<=0)throw RangeError('Invalid shot duration');
     function spanCall(t){
       return ease(clamp((t-cues.listen+.15)/.15))*ease(clamp((cues.lower+.15-t)/.15));
@@ -181,8 +186,7 @@ const StickChannels=(()=>{
           q.motion=StickDeskArt.draw(c,{...style,t:q.local,physics},o.art);
         }
         if(pickup){
-          q.motion=StickPickup.draw(c,{...style,x:o.actor?.x??(style.flip===-1?569:511),s:o.actor?.s??715,
-            t:q.u*pickup.seconds,physics:pickup},o.art);
+          q.motion=StickPickup.draw(c,{...style,t:q.source,physics:pickup},o.art);
         }
         if(cast)q.cast=StickCast.draw(c,cast,q.local,o.cast).cast;
         if(verdict)q.cast=verdict.draw(c,q.performance,q.source);
