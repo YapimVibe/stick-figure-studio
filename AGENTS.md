@@ -17,6 +17,8 @@ K02, K03, K04, K08 ve K18'de yürüyüşle masa başı eylemini birleştirirken 
 
 K09'da irkilme, K11'de saklanıp kaçma, K14'te sınırı geçme, K16'da elden ele jeton atma ve K17'de elinden tutup kaldırma için `performance:true` seç. Hareket ile ışık ve nesne zamanlarını `at` üzerinden birlikte ayarla. Sahnedeki karakterleri kendin çiziyorsan yalnız efekt katmanını kullan.
 
+K05 ve K15'te isim geçişini `lettering:true` ile aç. K07 ve K10'da seçenekler uzunsa sayaçtan önce `readFor` ile okuma süresi ekle. K07'de `replay` kullanırken su ve dekor için `source` saatini izle. K10'da iki karakterin cevaba tepkisi için `performance:true` seç.
+
 ## Hareket ve kamera
 
 - 1080 × 1920, 30 kare/sn. `SHOTS` içinde planları sıralı ve boşluksuz tut. `draw(ctx, lt, t)` içindeki `lt` planın, `t` filmin saniyesidir. Tüm eklem ve nesneleri aynı zamandan örnekle.

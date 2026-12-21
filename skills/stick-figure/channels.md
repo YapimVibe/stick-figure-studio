@@ -20,10 +20,10 @@ const SHOTS=[{start:0,end:plan.duration,tr:'cut',
 | K04 | Alarm ışığı, ahizeyi kaldırma, dinleme ve yerine koyma | `listen` ile `lower` arasında kulak teması sürer |
 | K05 | Arşiv çerçevesi, soldan sağa beliren isim | `name` ver. Fotoğraf alanını x 83–997 ve y 239–1253 içinde çiz |
 | K06 | Sıcak lamba ve masadan nesne alma | Varsayılan mektup. `pickup.item` için `parcel` veya `vial` da kullanılabilir |
-| K07 | Mavi ve turuncu karar anı, isteğe bağlı su hareketi | `choices`, `answer` ve su sahnesi için `swim` ver |
+| K07 | Mavi ve turuncu karar anı, kulaç izleri ve ağır çekim | `choices`, `answer` ve su sahnesi için `swim` ver |
 | K08 | İsteğe bağlı geri sarma ve kırmızı kalemle hatayı daireye alma | `rewind` saniyesi boyunca önceki çizimi `source` ile geri oynat |
 | K09 | Yanan ampul ve patlama sonrası düşen parçalar | `burst` patlama anıdır |
-| K10 | Mavi ve kırmızı bölünmüş ekran, iki seçenek | `choices` ve `answer` ver |
+| K10 | Mavi ve kırmızı bölünmüş ekran, iki seçenek | `choices` ve `answer` ver. İki oyuncu için `performance:true` kullan |
 | K11 | Projektör taraması | Saklanıp kaçmak için `performance:true` seç |
 | K12 | Şişeye yaklaşma, kaldırma, inceleme ve bırakma | `pickup.steps` ve `pickup.hold` ile süreyi ayarla |
 | K13 | Karakterin omuz hareketini izleyen küçük mor iç ses | Karakter 0, iç ses 1 |
@@ -76,6 +76,35 @@ const plan=StickChannels.compile('K01',{
 Konumlar saha genişliği ve yüksekliğinin yüzdesidir. Oyuncu koduyla verilen pas noktası o oyuncunun belirtilen zamanda bulunduğu yerdir. Üç saniye boyunca sahne durur. Yanıt 0 için A, 1 için B görünür. Doğru seçeneği doğrulanmış senaryodan al. Motor kural kararı vermez. Ses üretmez. Düdük ve sayaç efektleri için `plan.cues.freeze`, `ticks` ve `answer` zamanlarını kullan.
 
 K07'de `swim:{x:540,y:1040,s:640,physics:{move:'signal',drift:24}}` eklenebilir. `tread` su üzerinde kalma, `stroke` yüzme ve `signal` el kaldırma hareketidir. Y değeri ortalama su seviyesidir. Tek başına `StickWater.draw(ctx,{t:lt,physics:{move:'stroke'}})` da çalışır. `speed` ve `drift` saniyede karakter ölçeğinin binde biri cinsindendir.
+
+## Seçenekleri okutma ve kararı gösterme
+
+K07 ve K10'da `readFor` seçenekleri okumak için ayrılan ek saniyedir. Varsayılanı sıfırdır. `freezeAt` anında hareket durur ve kartlar görünür. `plan.cues.countdown` anında üç saniyelik sayaç başlar. Uzun seçenekler kelime sınırında iki satıra ayrılır. Çok uzun tek sözcüklerde yazı küçüleceği için kısa seçenekler kullan.
+
+```js
+const plan=StickChannels.compile('K07',{
+  choices:['İlk yolu seç','Diğer yolu seç'],answer:1,
+  freezeAt:1.6,readFor:1.2,
+  swim:{x:235,y:1030,s:620,physics:{move:'stroke',speed:120,drift:20}},
+  replay:{from:.6,speed:.5}
+});
+```
+
+- Sayaç ve kartlar plan zamanını izler. `state.reading` sırasında `count` boş kalır. `state.paused` hem okuma hem sayaç boyunca doğrudur. `state.answer` sonuç açıklanana dek `null` kalır.
+- K07'de el su yüzeyini geçtiğinde köpük ve halkalar oluşur. İzler akıntıyla taşınır ve 0,55 kaynak saniyesinde söner. Son temaslar `plan.draw(ctx,t).motion.props.wake` içindedir. Yalnız anlık teması çizmek için `swim.wake:false` kullan.
+- İsteğe bağlı `replay` cevap açıklandığında gösterilen kesiti tekrar oynatır. `from` kaynak saniyesi, `speed` oynatma hızıdır. Başlangıç donma anından önce, hız sıfırdan büyük ve en fazla 1 olmalı. Varsayılan hız 0,5. `state.replaying` doğruyken dekoru ve ek çizimleri `state.source` ile sür. `plan.cues.replayEnd` anında hareket donduğu noktadan normal hızda devam eder. Süreyi elle seçersen tekrara yer bırak.
+- K10'da `StickChannels.compile('K10',{choices:['Gerçek','Efsane'],answer:0,readFor:1,performance:true})` iki karakteri ayrı panellerde gösterir. Cevap açıklandığında yüz ve kol hareketleri değişir. Kıyafetler için `performance:{actors:[{cols:['#315d9e','#427dc5']},{}]}` kullan. Bu planda A solda, B sağda kalır. K10'da tekrar oynatma kullanacaksan karakter tepkisini ayrı bir planda göster.
+
+## İsmi yazma ve kelimeye dönüştürme
+
+```js
+const archive=StickChannels.compile('K05',{
+  name:'Kuzey Işık',lettering:true,duration:4,at:{reveal:.6,complete:3.5}
+});
+const word=StickChannels.compile('K15',{name:'İNCİ ÇİÇEĞİ',lettering:true});
+```
+
+K05'te arşiv görselini sahne işleviyle çiz. İsim soldan sağa belirirken kalem ucu alt çizgiyi takip eder. K15'te harfler sırayla değişir. Farklı uzunluktaki sonuç için `word` ver. Aksi halde Türkçe küçük harf dönüşümü kullanılır. Her iki planda da `at.reveal` başlangıcı, `at.complete` bitişi belirler. İlerleme oranı `plan.sample(t).lettering.u` içindedir. Önceki geçişi korumak için `lettering` ayarını kaldır.
 
 ## Rol, bakış ve ağız hareketi
 

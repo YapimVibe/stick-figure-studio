@@ -16,6 +16,21 @@ const StickChannelArt=(()=>{
     g.addColorStop(0,col+'bb');g.addColorStop(.47,col+'4a');g.addColorStop(1,col+'00');
     dot(c,x,y,r,g);
   }
+  function choice(c,label,x,y,color){
+    // Find a balanced break before reducing the type size. Never split a
+    // grapheme or let a long Turkish word extend under the answer badge.
+    const words=label.trim().split(/\s+/);
+    c.font='700 47px Poppins,sans-serif';
+    const width=s=>c.measureText(s).width;
+    let lines=[words.join(' ')],longest=width(lines[0]);
+    if(longest>320)for(let i=1;i<words.length;i++){
+      const pair=[words.slice(0,i).join(' '),words.slice(i).join(' ')];
+      const max=Math.max(...pair.map(width));
+      if(max<longest){longest=max;lines=pair}
+    }
+    const size=Math.min(lines.length===1?47:42,47*320/longest);
+    for(const [i,s] of lines.entries())text(c,s,x,y+(i-(lines.length-1)/2)*size*1.15,size,320,color);
+  }
   function decision(c,q,o){
     if(!q.paused&&q.answer===null)return;
     const split=q.id==='K10';
@@ -26,18 +41,32 @@ const StickChannelArt=(()=>{
         c.fillStyle='#d52e4840';c.fillRect(540,0,540,1920);
         line(c,540,0,540,1920,5,'#ffffffaa');
       }
-      dot(c,540,329,93,ink,6);
-      c.beginPath();c.arc(540,329,81,-PI/2,TAU*q.fraction-PI/2);fillStroke(c,null,10,split?paper:q.accent);
-      text(c,q.count,540,334,92,115,paper);
+      if(!q.reading){
+        dot(c,540,329,93,ink,6);
+        c.beginPath();c.arc(540,329,81,-PI/2,TAU*q.fraction-PI/2);fillStroke(c,null,10,split?paper:q.accent);
+        text(c,q.count,540,334,92,115,paper);
+      }
+    }
+    if(q.replaying){
+      box(c,406,295,268,72,35,ink);
+      dot(c,450,331,11,'#ff7857');
+      text(c,'TEKRAR',558,333,38,162,paper);
     }
     for(let i=0;i<2;i++){
       const hit=i===q.answer,x=63+i*487;
       const color=split?(i?q.accent:q.base):q.base;
+      const animated=q.cues.countdown!==undefined;
       c.save();c.globalAlpha=hit||q.paused?1:.66;
+      if(animated){
+        const intro=clamp((q.t-q.cues.freeze)/.24);
+        const pop=hit?sin(PI*clamp((q.t-q.cues.answer)/.3)):0;
+        c.translate(0,-50*(1-backOut(intro))-13*pop);
+      }
       box(c,x,1410,466,136,26,hit?'#9af2ba':color,6);
       dot(c,x+61,1478,37,hit?ink:split?paper:q.accent);
       text(c,i?'B':'A',x+61,1481,45,54,hit?paper:ink);
-      text(c,o.choices[i],x+272,1481,47,318,hit?ink:paper);
+      if(animated)choice(c,o.choices[i],x+272,1481,hit?ink:paper);
+      else text(c,o.choices[i],x+272,1481,47,318,hit?ink:paper);
       if(hit){
         dot(c,x+423,1410,30,ink);
         line(c,x+409,1410,x+420,1421,7,paper);line(c,x+420,1421,x+439,1399,7,paper);
@@ -45,18 +74,28 @@ const StickChannelArt=(()=>{
       c.restore();
     }
   }
+  function verdictSet(c){
+    for(const i of [0,1]){
+      c.fillStyle=i?'#f7c4b8':'#b5d6f7';c.fillRect(i*540,0,540,1920);
+      c.fillStyle=i?'#d89188':'#8db4da';c.fillRect(i*540,1246,540,674);
+      text(c,i?'B':'A',270+540*i,495,216,320,'#ffffff73');
+    }
+    line(c,540,0,540,1920,6,'#ffffffaa');
+  }
   function identity(c,q,o){
     const v=span(q.u,.22,.84);
     if(q.kind==='archive'){
       c.strokeStyle='#fff1ce';c.lineWidth=34;c.strokeRect(66,222,948,1048);
       c.strokeStyle='#725137';c.lineWidth=4;c.strokeRect(44,200,992,1092);
       box(c,41,1293,998,215,0,'#fff1ce');
+      if(q.lettering)return StickLettering.draw(c,q);
       c.save();c.beginPath();c.rect(77,1305,v*926,181);c.clip();
       text(c,o.name,540,1404,98,905,q.accent,'Lora');c.restore();
       line(c,87,1477,87+906*v,1477,5,q.accent);
     }else{
       const x=540,y=1220;
       box(c,59,y-123,962,246,12,'#fff2d2');
+      if(q.lettering)return StickLettering.draw(c,q);
       for(const [label,k,dy] of [[o.name,1-v,-48*v],[o.word,v,48*(1-v)]]){
         c.save();c.globalAlpha*=k;text(c,label,x,y+dy,123,863,q.accent,'Lora');c.restore();
       }
@@ -302,6 +341,7 @@ const StickChannelArt=(()=>{
       for(let i=-2;i<=2;i++)line(c,540+i*249,ground-180,540+i*615,1920,4,'#27364930');
       for(const y of [24,331])line(c,0,ground+y,1080,ground+y,4,'#27364930');
     }
+    if(kind==='decision'&&q.performance)verdictSet(c);
     if(q.id==='K07'&&o.swim){
       const y=o.swim.y??1010;
       const sky=c.createLinearGradient(0,0,0,y-95);

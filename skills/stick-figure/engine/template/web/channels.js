@@ -23,17 +23,26 @@ const StickChannels=(()=>{
     const [kind,base,accent]=profiles[id],o={...options};
     let duration=o.duration??3,cues={},desk,pickup,cast,camera,offset=0,clock,call;
     if(o.callBeats!==undefined&&kind!=='phone')throw RangeError('Only a phone shot accepts callBeats');
-    let staging;
+    let staging,decision,verdict,lettering;
     const pitch=id==='K01'&&o.pitch?StickPitch.compile(o.pitch):null;
     if(kind==='decision'){
       if(!Array.isArray(o.choices)||o.choices.length!==2||![0,1].includes(o.answer))
         throw RangeError('Provide two choices and answer index 0 or 1');
       o.choices=o.choices.map(s=>required(s,'choice text'));
-      const freeze=o.freezeAt??1.5,answer=freeze+3;
-      if(!Number.isFinite(freeze)||freeze<0)throw RangeError('Invalid freeze time');
-      cues={freeze,ticks:[freeze,freeze+1,freeze+2],answer};
-      duration=o.duration??answer+1.5;
-      if(duration<=answer)throw RangeError('Allow time for the answer');
+      if(id==='K07'||id==='K10'){
+        decision=StickDecision.compile(o);
+        ({cues,duration}=decision);
+        if(o.performance&&id==='K10'){
+          if(o.replay)throw RangeError('Use a separate shot for a split-screen verdict');
+          verdict=StickDecision.performance(o.performance);
+        }
+      }else{
+        const freeze=o.freezeAt??1.5,answer=freeze+3;
+        if(!Number.isFinite(freeze)||freeze<0)throw RangeError('Invalid freeze time');
+        cues={freeze,ticks:[freeze,freeze+1,freeze+2],answer};
+        duration=o.duration??answer+1.5;
+        if(duration<=answer)throw RangeError('Allow time for the answer');
+      }
     }else if(['cards','dial','phone','circle','gavel'].includes(kind)){
       if(kind==='circle'){
         offset=o.rewind??0;
@@ -99,19 +108,27 @@ const StickChannels=(()=>{
     }else if(kind==='archive'||kind==='word'){
       required(o.name,'display name');
       if(kind==='word')o.word=required(o.word??o.name.toLocaleLowerCase('tr-TR'),'word');
-      cues.reveal=duration*.22;cues.complete=duration*.84;
+      if(o.lettering){
+        lettering=StickLettering.compile(kind,o);
+        clock=lettering.clock;
+        cues=clock.cues;
+      }else{
+        cues.reveal=duration*.22;cues.complete=duration*.84;
+      }
     }else if(kind==='bulb')cues.burst=duration*.56;
     else if(kind==='rescue')cues.restore=duration*.57;
     else if(kind==='border')cues.line=duration*.21;
     else if(kind==='coins')cues.arrivals=[.58,.75,.92].map(v=>duration*v);
     let performance;
-    if(o.performance!==undefined&&o.performance!==false){
+    if(!verdict&&o.performance!==undefined&&o.performance!==false){
       performance=StickPerformance.compile(kind,o);
       clock=performance.clock;
       duration=clock.duration;
       cues=clock.cues;
     }
-    if(!desk&&!performance&&o.at!==undefined)throw RangeError('Named time targets require a desk action or performance');
+    if(o.lettering!==undefined&&(typeof o.lettering!=='boolean'||(o.lettering&&!lettering)))
+      throw RangeError('Lettering requires an archive or word shot');
+    if(!desk&&!performance&&!lettering&&o.at!==undefined)throw RangeError('Named time targets require a desk action, lettering or performance');
     if(!Number.isFinite(duration)||duration<=0)throw RangeError('Invalid shot duration');
     function spanCall(t){
       return ease(clamp((t-cues.listen+.15)/.15))*ease(clamp((cues.lower+.15-t)/.15));
@@ -120,13 +137,15 @@ const StickChannels=(()=>{
       if(!Number.isFinite(time))throw RangeError('Invalid time');
       const t=clamp(time,0,duration),u=t/duration;
       const state={id,kind,base,accent,t,u,local:Math.max(0,t-offset),source:t,cues};
-      if(kind==='decision'){
+      if(decision)Object.assign(state,decision.sample(t));
+      else if(kind==='decision'){
         state.paused=t>=cues.freeze&&t<cues.answer;
         state.source=t<cues.freeze?t:state.paused?cues.freeze:cues.freeze+(t-cues.answer);
         state.count=state.paused?3-cues.ticks.slice(1).filter(v=>t>=v).length:null;
         state.fraction=state.paused?clamp(cues.answer-t-state.count+1):0;
         state.answer=t>=cues.answer?o.answer:null;
       }
+      if(verdict)state.performance=verdict.frame(state);
       if(kind==='circle'&&offset){
         state.rewinding=t<offset;
         state.source=state.rewinding?offset-t:state.local;
@@ -137,6 +156,7 @@ const StickChannels=(()=>{
         state.call={...voice,amount:spanCall(t)};
         state.speaker=voice.who<0?null:voice.who;
       }
+      if(lettering)state.lettering=lettering.frame(state.source);
       if(performance)state.performance=performance.frame(state.source);
       if(kind==='rescue')state.color=ease(clamp(((state.performance?.phase??u)-.57)/.32));
       if(cast)state.speaker=t<offset?null:cast.lines.find(l=>state.local>=l.start&&state.local<l.end)?.actor??null;
@@ -165,6 +185,7 @@ const StickChannels=(()=>{
             t:q.u*pickup.seconds,physics:pickup},o.art);
         }
         if(cast)q.cast=StickCast.draw(c,cast,q.local,o.cast).cast;
+        if(verdict)q.cast=verdict.draw(c,q.performance,q.source);
         if(performance){
           StickChannelArt.stage(c,q,o,!scene);
           q.cast=performance.draw(c,q.performance,q.source);
