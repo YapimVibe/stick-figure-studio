@@ -182,5 +182,5 @@ const StickMeet=(()=>{
     const result=draw(c,timeline,t,{actors,drawActor});
     c.restore();return result;
   }
-  return Object.freeze({draw,view,render,door,cabin,castStyle});
+  return Object.freeze({draw,view,render,door,cabin,castStyle,palm});
 })();

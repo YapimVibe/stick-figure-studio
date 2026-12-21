@@ -8,6 +8,8 @@
 
 ## Geliştirme sürümü
 
+Yeni projelerde [20 kanal için hareketler](skills/stick-figure/channels.md) hazır. Kanal kodu, o plana uygun hareketleri ve renkleri seçer. Örneğin K03 kasa çarkını çevirir, K08 hatayı kalemle işaretler, K19 beş karakterin konuşma sırasını yönetir.
+
 Güncel çalışma kopyasındaki `index.html` dosyasını aç. **Tezgâh** provasında karakter masadan aldığı nesneyi inceleyip geri bırakır. **Teslimat** provasında nesneyi yürüyerek ikinci karaktere götürür. Mektup, iksir şişesi veya hediye paketi seçebilir, adım sayısını, ağırlığı, yönü ve kamerayı değiştirebilirsin. Yukarıdaki ZIP bağlantıları önceki 1.0.0 sürümüne aittir.
 
 ## Dots ile başla

@@ -9,6 +9,10 @@ Bu klasör bağımsız bir animasyon projesidir. Komutları repo kökünden çal
 3. Kullanıcı yeni bir video istiyorsa `npm run new -- film-01` ile boşta olan bir ad seç. `projects/film-01/web/scene.js` içindeki örnek planı istenen planlarla değiştir. Önizleme için aynı klasördeki `index.html` dosyasını aç. Proje motorun o anki kopyasını içerir.
 4. `npm run render -- film-01` komutuyla `projects/film-01/film-01.mp4` üret. Dosyayı aç, başlangıç, el ve ayak temasları, bırakma ve son kareyi incele. Kullanıcıya MP4 ve düzenlenebilir proje yolunu ver.
 
+## Kanal kodu
+
+K01–K20 kodu veya bölüm kimliği verildiğinde önce [kanal hareketlerine](skills/stick-figure/channels.md) bak. Koda uyan plan için `StickChannels.compile` kullan. Hareketi senaryonun uygun yerine yerleştir. Olay zamanlarını `plan.cues` üzerinden al. K13, K19 ve K20 için rol ve zaman satırlarını eşleştir. Anlatıcıyı görünür bir karaktere atama.
+
 ## Hareket ve kamera
 
 - 1080 × 1920, 30 kare/sn. `SHOTS` içinde planları sıralı ve boşluksuz tut. `draw(ctx, lt, t)` içindeki `lt` planın, `t` filmin saniyesidir. Tüm eklem ve nesneleri aynı zamandan örnekle.
