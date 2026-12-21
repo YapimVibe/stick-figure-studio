@@ -1,0 +1,20 @@
+# Stick Figure Studio · Dots ve kod ajanları
+
+Bu klasör bağımsız bir animasyon projesidir. Komutları repo kökünden çalıştır. Kullanıcının istediği sahneyi önce [hareket kılavuzundaki](skills/stick-figure/SKILL.md) ilgili API ile eşleştir. Galeri için kökteki `index.html` dosyasını aç. Yerel dosya erişimi ve terminal kullanımı gerekir.
+
+## İlk çalıştırma
+
+1. Node.js 20+, npm ve MP4 için FFmpeg (`libx264`) durumunu kontrol et. Yeni kopyada `npm run setup` çalıştır. Bu komut kilitli npm paketlerini kurar, Playwright için Chromium indirir ve çevrimdışı galeriyi sınar. Yerel Chrome kullanacaksan `CHROME` ortam değişkenini çalıştırılabilir dosyanın tam yoluna ayarla.
+2. Kullanıcı kurulum veya örnek istiyorsa `npm run demo` çalıştır. Örnek 104 karelik bir fener kaldırma hareketidir. Çıktı `projects/demo/demo.mp4` olur. Bu komut mevcut demo sahnesini koruyup videoyu yeniden üretir.
+3. Kullanıcı yeni bir video istiyorsa `npm run new -- film-01` ile boşta olan bir ad seç. `projects/film-01/web/scene.js` içindeki örnek planı istenen planlarla değiştir. Önizleme için aynı klasördeki `index.html` dosyasını aç. Proje motorun o anki kopyasını içerir.
+4. `npm run render -- film-01` komutuyla `projects/film-01/film-01.mp4` üret. Dosyayı aç, başlangıç, el ve ayak temasları, bırakma ve son kareyi incele. Kullanıcıya MP4 ve düzenlenebilir proje yolunu ver.
+
+## Hareket ve kamera
+
+- 1080 × 1920, 30 kare/sn. `SHOTS` içinde planları sıralı ve boşluksuz tut. `draw(ctx, lt, t)` içindeki `lt` planın, `t` filmin saniyesidir. Tüm eklem ve nesneleri aynı zamandan örnekle.
+- Yürüme ve koşuda `locomotion.js` ile `flow.js`, yazı ve kavramada `acting.js` ile `acting-props.js`, ifadelerde `drawDirectedStick` kullan. [Mimik örnekleri](Stick-Figure-Director-Rig/README.md) parametreleri gösterir.
+- Ring için `StickRing`, parkur için `StickStunts`, araçlar ve nesneler için `drawWorkshop`, çarpışmalar için `rigid.js` ve `contact-lab.js` örneklerine bak. Birden fazla kişinin etkileşiminde `harbor.js`, sahne dövüşü, diyalog ve fener için `StickStage.draw` başlangıç noktasıdır.
+- Nesneyi tutan el ve sap aynı koordinat sisteminde olmalı. Kamera dönüşümünü dekorla karaktere birlikte uygula. Hareketi değiştirdiğinde eldeki nesneyi ve yere basan ayağı kare kare kontrol et.
+- Motor değişikliğinde `npm test` çalıştır. İlgili klasörün `paketle.py` dosyası varsa bağımsız `izle.html` oynatıcısını Python 3 ile yeniden oluştur.
+
+Varsayılan çıktı sessizdir. Seslendirme talep edilirse kılavuzdaki ayrı anlatımlı şablona geç. Yeni projeleri ve anahtarları Git'e ekleme. Bir araç çalışmıyorsa hangi adımda durduğunu ve hangi çıktıları doğruladığını belirt.

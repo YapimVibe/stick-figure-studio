@@ -1,0 +1,17 @@
+node_modules/
+**/.env
+**/.env.*
+*.key
+*.pem
+*.log
+.DS_Store
+.venv/
+.browsers/
+__pycache__/
+kit/models/
+projects/
+dist/
+**/seg/
+**/stills/
+*.mp4
+*.part

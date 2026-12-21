@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yürüyüş ve koşu provası</title>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(../skills/stick-figure/engine/template/web/fonts/Poppins-Bold.ttf)}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100svh;background:#0c202a;color:#f5faf8;font:16px system-ui,sans-serif}
+main{display:flex;gap:clamp(20px,5vw,80px);align-items:center;padding:24px}
+canvas{display:block;width:min(48vw,49svh);border-radius:14px}
+section{width:min(340px,39vw)}
+h1{font:700 clamp(24px,3vw,39px)/1.2 Poppins,sans-serif;margin:10px 0 20px}
+small{color:#8edace;font-weight:700;letter-spacing:2px}
+p{line-height:1.5;color:#c9d6d8;min-height:3em}
+div{display:flex;gap:8px}
+button,select{font:inherit;font-weight:600;padding:12px 9px;border:none;border-radius:10px;background:#213e49;color:inherit;cursor:pointer;flex:1}
+button:hover,select:hover{background:#305761}
+[aria-pressed=true],#play{color:#0c202a;background:#9be6cf}
+input{accent-color:#9be6cf;width:100%;cursor:pointer;margin:18px 0}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+footer{margin-top:18px;color:#aabfc9;font-size:14px}
+@media(max-width:650px){main{flex-direction:column;padding:12px;gap:12px}section{width:min(92vw,380px)}canvas{width:min(88vw,31svh)}h1,small,footer{display:none}p{margin:8px 0;min-height:0;font-size:14px}button,select{padding:10px 5px}input{margin:10px 0}}
+</style></head>
+<body data-mode="sabit"><main>
+<canvas id="c" width="1080" height="1920" aria-label="Sessiz hareket provası"></canvas>
+<section><small>STICK FIGURE</small>
+<h1>Yürüyüş ve koşu</h1>
+<div><button id="fixedMode" aria-pressed="true">Karşılaştır</button><button id="filmMode" aria-pressed="false">Takip kamerası</button></div>
+<p id="note">Üstte şablon, altta yeni hareket. Basılı ayağı zemindeki çizgilerle karşılaştır.</p>
+<output id="frame"></output>
+<input id="scrub" aria-label="Kare seç" type="range" value="0" min="0">
+<div><button id="prev" aria-label="Önceki kare">−1</button><button id="play">Duraklat</button><button id="next" aria-label="Sonraki kare">+1</button>
+<select id="rate" aria-label="Oynatma hızı"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div>
+<footer>Boşluk tuşuyla duraklat. Ok tuşlarıyla kare kare ilerle.</footer>
+<a style="display:inline-block;margin-top:12px;font-size:14px;color:#8edace" href="oyunculuk/index.html">Dövüş, yazı, kavrama ve mimikler →</a><br><a style="color:#8edace;font-size:14px" href="orman/index.html">Tökezleme, düşüş ve sıçrama →</a><br><a style="font-size:14px;color:#8edace" href="istasyon/index.html">İstasyon · 10 yeni hareket →</a><br><a style="font-size:14px;color:#8edace" href="ring/izle.html">Ring · Gard, blok ve karşılık →</a><br><a style="font-size:14px;color:#8edace" href="parkur/izle.html">Dağ parkuru · Tekme, sürünme, merdiven ve dönüş →</a><br><a style="font-size:14px;color:#8edace" href="atolye/izle.html">Hangar 07 · Hareketler ve nesne fiziği →</a><br><a style="font-size:14px;color:#8edace" href="temas/izle.html">Zincirleme · Domino, sarkaç, kırılma ve kaldıraç →</a><br><a style="font-size:14px;color:#8edace" href="iskele/izle.html">İskele · Koşu, düşüş, araç, kumaş ve kalabalık →</a><br><a style="font-size:14px;color:#8edace" href="gece/izle.html">Gece Nöbeti · Dövüş, ölüm, kavrama ve diyalog →</a>
+</section></main>
+<script src="../skills/stick-figure/engine/template/web/lib.js"></script>
+<script src="../skills/stick-figure/engine/template/web/locomotion.js"></script>
+<script src="../skills/stick-figure/engine/template/web/chars.js"></script>
+<script src="prova.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ let f=0,cut,last=0,playing=true,drawn=-1;
+ function paint(){
+   const i=Math.floor(f);
+   if(drawn===i)return;
+   renderFrame(i);drawn=i;$('scrub').value=i;
+   $('frame').value=(i<cut?'Yürüyüş':'Koşu')+'  ·  '+(i+1)+' / '+TOTAL_FRAMES;
+ }
+ function mode(fixed){
+   cut=window.setMode(fixed?'sabit':'takip');
+   $('fixedMode').setAttribute('aria-pressed',fixed);
+   $('filmMode').setAttribute('aria-pressed',!fixed);
+   $('note').textContent=fixed?'Üstte şablon, altta yeni hareket. Basılı ayağı zemindeki çizgilerle karşılaştır.':'Kamera karakteri izliyor. Koşuda dirseğin kapanışına ve ayağın itişine bak.';
+   $('scrub').max=TOTAL_FRAMES-1;
+   f=0;drawn=-1;paint();
+ }
+ function toggle(v){playing=v;$('play').textContent=v?'Duraklat':'Oynat'}
+ function seek(i){toggle(false); f=(i+TOTAL_FRAMES)%TOTAL_FRAMES;paint()}
+ function loop(t){
+   if(playing&&last)f=(f+(t-last)*.03*Number($('rate').value))%TOTAL_FRAMES;
+   last=t;paint();requestAnimationFrame(loop);
+ }
+ $('fixedMode').onclick=()=>mode(true);$('filmMode').onclick=()=>mode(false);
+ $('play').onclick=()=>toggle(!playing);
+ $('prev').onclick=()=>seek(Math.floor(f)-1);$('next').onclick=()=>seek(Math.floor(f)+1);
+ $('scrub').oninput=e=>seek(+e.target.value);
+ document.addEventListener('keydown',e=>{
+   if(e.target.tagName==='SELECT')return;
+   if(e.code==='Space')toggle(!playing);
+   else if(e.key==='ArrowLeft'||e.key==='ArrowRight')seek(Math.floor(f)+(e.key==='ArrowLeft'?-1:1));
+   else return;
+   e.preventDefault();
+ });
+ document.fonts.load('700 40px Poppins').then(()=>{mode(true);requestAnimationFrame(loop)});
+})();
+</script></body></html>

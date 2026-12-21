@@ -1,0 +1,17 @@
+{
+  "name": "stick-figure-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Canvas stick-figure animation, acting, physics and offline rehearsal players",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "setup": "node scripts/setup.cjs",
+    "new": "node scripts/studio.cjs new",
+    "render": "node scripts/studio.cjs render",
+    "demo": "node scripts/studio.cjs demo",
+    "smoke": "node scripts/smoke.cjs",
+    "test": "node scripts/test.cjs"
+  },
+  "dependencies": {"playwright":"1.66.1"}
+}

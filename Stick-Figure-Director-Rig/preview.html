@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Stick Figure Director Rig</title>
+<body style="margin:0;background:#152231"><canvas width="1120" height="720"></canvas>
+<script src="../skills/stick-figure/engine/template/web/lib.js"></script>
+<script src="../skills/stick-figure/engine/template/web/chars.js"></script>
+<script src="director-rig.js"></script>
+<script>
+const cx=document.querySelector('canvas').getContext('2d');
+const names=['focus','worry','exertion','surprise','excitement','disappointment','relief','calm'];
+const tr=['Odak','Kaygı','Zorlama','Şaşkınlık','Sevinç','Hayal kırıklığı','Rahatlama','Sakinlik'];
+const roles=['operator','sailor','captain','courier'];
+for(let i=0;i<names.length;i++){
+ const x=12+i%4*280,y=12+Math.floor(i/4)*350;
+ const g=cx.createLinearGradient(x,y,x,y+336);g.addColorStop(0,'#36505d');g.addColorStop(1,'#182633');
+ cx.fillStyle=g;cx.fillRect(x,y,256,336);
+ cx.fillStyle='#2c4855';cx.fillRect(x,y+268,256,68);
+ cx.strokeStyle='#638894';cx.beginPath();cx.moveTo(x,y+268);cx.lineTo(x+256,y+268);cx.stroke();
+ const u=x+117,v=y+268,tx=u+64,ty=v-112;
+ drawDirectedStick(cx,{x:u,y:v,s:230,t:.28,role:roles[i%4],cues:[{at:0,pose:names[i]}],hands:i===0?{R:{x:tx,y:ty}}:undefined});
+ if(i===0){cx.fillStyle='#dfaa59';cx.fillRect(tx-5,ty+4,24,5);}
+ cx.font='bold 25px sans-serif';cx.textAlign='center';cx.fillStyle='#ffe2ac';cx.fillText(tr[i],x+128,y+311);
+}
+</script>

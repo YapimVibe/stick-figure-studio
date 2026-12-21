@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İskele</title>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(../../skills/stick-figure/engine/template/web/fonts/Poppins-Bold.ttf)}
+*{box-sizing:border-box}
+body{margin:0;display:grid;place-items:center;min-height:100svh;background:#111f2b;color:#f5faf8;font:16px system-ui,sans-serif}
+main{display:flex;gap:clamp(20px,5vw,80px);align-items:center;padding:24px}
+canvas{display:block;width:min(48vw,49svh);border-radius:14px}
+section{width:min(340px,39vw)}
+h1{font:700 clamp(24px,3vw,39px)/1.2 Poppins,sans-serif;margin:10px 0 20px}
+small{color:#79cbbb;font-weight:700;letter-spacing:2px}
+p{line-height:1.5;color:#c9d6d8;min-height:3em}
+div{display:flex;gap:8px}
+button,select{font:inherit;font-weight:600;padding:12px 9px;border:none;border-radius:10px;background:#2b4657;color:inherit;cursor:pointer;flex:1}
+button:hover,select:hover{background:#305761}
+[aria-pressed=true],#play{color:#111f2b;background:#7ee7ce}
+input{accent-color:#7ee7ce;width:100%;cursor:pointer;margin:18px 0}
+output{font-variant-numeric:tabular-nums;font-weight:600}
+footer{margin-top:18px;color:#aabfc9;font-size:14px}
+@media(max-width:650px){main{flex-direction:column;padding:12px;gap:12px}section{width:min(92vw,380px)}canvas{width:min(88vw,31svh)}h1,small,footer{display:none}p{margin:8px 0;min-height:0;font-size:14px}button,select{padding:10px 5px}input{margin:10px 0}}
+#scene{width:100%;margin-bottom:12px;background:#ffd384;color:#1c323d}
+a{color:#79cbbb;display:inline-block;margin-top:14px;text-decoration:none;font-size:14px}
+@media(max-width:650px){canvas{width:min(86vw,28svh)}#scene{margin-bottom:6px}a{margin-top:6px}}
+canvas.wide{width:min(54vw,950px)}
+#events{margin:12px 0;display:flex;flex-wrap:wrap}
+#events button{font-size:14px;text-align:left;padding:9px 12px;min-width:45%;background:#21384a;font-variant-numeric:tabular-nums}
+#events button:hover{background:#1f5761}
+@media(max-width:900px){main{padding:14px;gap:15px}canvas.wide{width:49vw}}
+@media(max-width:650px){main{padding:10px}canvas.wide{width:92vw}#events{margin:6px 0}#events button{font-size:13px;padding:6px}canvas{width:min(73vw,25svh)}}
+#controls{display:block;margin-top:12px;padding:11px 14px;border-radius:10px;background:#1b3040}
+#controls[hidden]{display:none}
+#controls div{align-items:center;font-size:14px;justify-content:space-between}
+#controls button{font-size:12px;flex:0;padding:6px 9px}
+#controls input{margin:8px 0 0}
+#setting{color:#7ee7ce}
+@media(max-width:650px){#controls{margin-top:6px;padding:6px 9px}#controls input{margin:4px 0 0}}
+</style></head>
+<body data-mode="player"><main>
+<canvas id="c" width="1080" height="1920" aria-label="Sessiz hareket provası"></canvas>
+<section><small>STICK FIGURE　/　09</small>
+<h1>İskele</h1>
+<select id="scene" aria-label="Hareket seç">
+</select>
+<div><button id="fixedMode" aria-pressed="true">Sabit kamera</button><button id="filmMode" aria-pressed="false">Sahne</button></div>
+<p id="note"></p>
+<output id="frame"></output>
+<input id="scrub" aria-label="Kare seç" type="range" value="0" min="0">
+<div><button id="prev" aria-label="Önceki kare">−1</button><button id="play">Duraklat</button><button id="next" aria-label="Sonraki kare">+1</button>
+<select id="rate" aria-label="Oynatma hızı"><option value="1">1×</option><option value=".5">0,5×</option><option value=".25">0,25×</option></select></div>
+<div id="events"></div>
+<div id="controls" hidden><div><label id="label" for="value"></label><output id="setting"></output><button id="reset">Sıfırla</button></div><input id="value" type="range"></div><label style="display:block;margin-top:10px;font-size:14px"><input style="width:auto;margin:0 8px 0 0" type="checkbox" id="debug">Eklem ve fizik noktalarını göster</label><footer>Boşluk tuşuyla duraklat. Ok tuşlarıyla kare kare ilerle.</footer><a href="../temas/index.html">← Zincirleme</a>
+</section></main>
+<script src="../../skills/stick-figure/engine/template/web/lib.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/locomotion.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/chars.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/acting.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/acting-props.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/sequence.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/daily.js"></script><script src="../../skills/stick-figure/engine/template/web/daily-props.js"></script>
+<script src="../../Stick-Figure-Director-Rig/director-rig.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/vendor/matter.min.js"></script><script src="../../skills/stick-figure/engine/template/web/rigid.js"></script><script src="../../skills/stick-figure/engine/template/web/flow.js"></script><script src="../../skills/stick-figure/engine/template/web/harbor.js"></script><script src="../../skills/stick-figure/engine/template/web/harbor-art.js"></script><script src="pier.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const {draw,clips}=PierProof;
+ const frames=clips.map(v=>v[2]),events=clips.map(v=>v[3]);
+ const hints=[
+   'Koşuya geçerken ayaklara bak. Darbe gücünü değiştirip inişi karşılaştır.',
+   'El kolu indiriyor. Kapı açılırken bilek tutamağı izliyor.',
+   'Ağırlık mindere geçince yay sıkışıp geri dönüyor.',
+   'Sürgülü kapı açılıyor. Sürücü basamağa çıkıp direksiyonu kavrıyor.',
+   'Soldan sağa cam, ahşap ve metal. Hızı sıfıra indirip camı tekrar dene.',
+   'Kumaş iki köşeden asılı. Halatın ucundaki ağırlık rüzgâra daha geç tepki veriyor.',
+   'Üç şeritte farklı tempolar var. Aynı şeritteki kişi öndekine yaklaşınca yavaşlıyor.'
+ ];
+  clips.forEach(([,name],i)=>$('scene').add(new Option(String(i+1).padStart(2,'0')+'　'+name,String(i))));
+ let f=0,last=0,playing=true,drawn=-1,scene=0,fixed=false,TOTAL_FRAMES=frames[0];
+ const settings=Object.fromEntries(Object.entries(StickHarbor.settings).map(([name,[key,...v]],i)=>
+  [name,[key,['Darbe gücü','Açılma açısı','Yay esnemesi','Gecikme (sn)','Düşüş hızı','Rüzgâr','Kişi sayısı'][i],...v]]));
+ const values=clips.map(()=>({}));
+ function sync(){
+   const cfg=settings[clips[scene][0]];
+   $('controls').hidden=!cfg;
+   if(!cfg)return;
+   const [key,label,min,max,step,base]=cfg;
+   $('label').textContent=label;
+   const value=values[scene][key]??base;
+   Object.assign($('value'),{min,max,step,value});
+   $('setting').value=key==='angle'?(value*180/Math.PI).toFixed(1).replace('.',',')+'°':value.toLocaleString('tr-TR');
+ }
+ function adjust(reset){
+   const cfg=settings[clips[scene][0]];
+   values[scene][cfg[0]]=reset?cfg[5]:+$('value').value;
+   sync();drawn=-1;paint();
+ }
+ $('reset').onclick=()=>adjust(true);
+ $('value').oninput=()=>adjust(false);
+ $('debug').onchange=()=>{drawn=-1;paint()};
+ function paint(){
+   const i=Math.floor(f);
+   if(drawn===i)return;
+   draw(scene,i/30,fixed,values[scene],$('debug').checked);drawn=i;$('scrub').value=i;
+   const label=((i/30).toFixed(2).replace('.',',')+' sn');
+   $('frame').value=label+'  ·  '+(i+1)+' / '+TOTAL_FRAMES;
+ }
+ function mode(v){
+   fixed=v;sync();
+   const canvas=$('c');
+   canvas.width=v?1920:1080;canvas.height=v?1080:1920;
+   canvas.classList.toggle('wide',v);
+   $('events').replaceChildren(...events[scene].map(([i,label])=>{
+     const btn=document.createElement('button');btn.textContent='▹ '+label;
+     btn.onclick=()=>{
+       const name=clips[scene][0],take=StickHarbor.take(name,values[scene]);
+       if(name==='board')seek(i+Math.round(30*(take.v-.2)));
+       else if(name==='rush'&&label==='Yere iniş')seek(Math.ceil(take.events[0].t*30)+1);
+       else if(name==='drop'&&label==='Çarpışma')seek(Math.ceil(take.events.find(e=>e.b==='glass').t*30));
+       else seek(i);
+     };return btn;
+   }));
+   $('fixedMode').setAttribute('aria-pressed',fixed);
+   $('filmMode').setAttribute('aria-pressed',!fixed);
+   $('note').textContent=hints[scene];
+   TOTAL_FRAMES=frames[scene];
+   $('scrub').max=TOTAL_FRAMES-1;
+   drawn=-1;paint();
+ }
+ $('scene').onchange=e=>{scene=+e.target.value;f=0;mode(fixed)};
+ function toggle(v){playing=v;$('play').textContent=v?'Duraklat':'Oynat'}
+ function seek(i){toggle(false); f=(i+TOTAL_FRAMES)%TOTAL_FRAMES;paint()}
+ function loop(t){
+   if(playing&&last)f=(f+(t-last)*.03*Number($('rate').value))%TOTAL_FRAMES;
+   last=t;paint();requestAnimationFrame(loop);
+ }
+ $('fixedMode').onclick=()=>mode(true);$('filmMode').onclick=()=>mode(false);
+ $('play').onclick=()=>toggle(!playing);
+ $('prev').onclick=()=>seek(Math.floor(f)-1);$('next').onclick=()=>seek(Math.floor(f)+1);
+ $('scrub').oninput=e=>seek(+e.target.value);
+ document.addEventListener('keydown',e=>{
+   if(['SELECT','INPUT','BUTTON'].includes(e.target.tagName))return;
+   if(e.code==='Space')toggle(!playing);
+   else if(e.key==='ArrowLeft'||e.key==='ArrowRight')seek(Math.floor(f)+(e.key==='ArrowLeft'?-1:1));
+   else return;
+   e.preventDefault();
+ });
+ document.fonts.load('700 40px Poppins').then(()=>{mode(false);requestAnimationFrame(loop)});
+})();
+</script></body></html>
