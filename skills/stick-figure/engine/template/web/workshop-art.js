@@ -1,6 +1,6 @@
 // Props and actors share the caller's camera. The actor rig never moves
 // independently of the object clock, even after a seek.
-function drawWorkshop(c,options,{drawActor=drawStick,companion={},accent,litCone=true}={}){
+function drawWorkshop(c,options,{drawActor=drawStick,companion={},accent,litCone=true,pilot}={}){
   const o={hat:'none',shadow:false,belt:false,flip:1,s:400,t:0,...options};
   const {x,y,s,flip,t,sequence:n}=o;
   const W=StickWorkshop;
@@ -58,6 +58,13 @@ function drawWorkshop(c,options,{drawActor=drawStick,companion={},accent,litCone
       }
       c.beginPath();c.moveTo(-181,-201);c.bezierCurveTo(-141,-408,68,-367,90,-193);c.closePath();
       fillStroke(c,'#98d9dc',10,ink);
+      if(pilot){
+        c.save();
+        try{
+          c.clip();
+          drawActor(c,{hat:'none',belt:false,...pilot,x:-86,y:-146,s:187,t,shadow:false});
+        }finally{c.restore()}
+      }
       bar(-42,-316,-19,-212,14,cream);
       line(c,-124,-278,-79,-302,14,'#fff7da');
       poly([[-575,-176],[-620,-351],[-550,-351],[-399,-197]],'#dc4932',10);
@@ -72,7 +79,10 @@ function drawWorkshop(c,options,{drawActor=drawStick,companion={},accent,litCone
       dot(-300,-193,37,37,cream,8);dot(-300,-193,18,18,'#df4f31');
       box(108,-237,86,153,'#d34b33',28,9);
       for(let i=0;i<3;i++)box(121+i*17,-203,9,66,ink,4);
-      dot(243,-163,33,181,'#e4faff72');
+      if(a.rate>2){
+        c.save();c.globalAlpha*=Math.min(1,(a.rate-2)/14);
+        dot(243,-163,33,181,'#e4faff72');c.restore();
+      }
       for(const d of [0,PI]){
         const u=a.prop+d;
         bar(243,-163,243+21*cos(u),-163+172*sin(u),22,steel);

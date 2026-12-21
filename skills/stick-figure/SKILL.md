@@ -57,7 +57,7 @@ A reel is one folder:
 
 ## Walking and running on level ground
 
-The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
+The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
 
 ```js
 const actor = drawStick(ctx, {
@@ -198,6 +198,22 @@ drawWorkshop(ctx,{sequence:'table',x:270,y:1310,t:lt,s:655,physics:{restitution:
 ```
 
 For a vehicle, set the camera around its current position. In a 1080-wide shot, use `x:540`, `s:860` and translate the context by `-0.86*state.x` horizontally around the whole scene. Subtract 150 units from the plane's tracked center to leave room for its tail. When a shot only needs an actor, use the sequence with `drawStick` and draw your own matching artwork. Actors and props use the same `physics` object. For other compositions `StickDynamics` exposes the oscillator, ball with optional horizontal tabletop, car, lamp, plane and prop recoil as time-sampled 2D models. Each model has its own contact geometry. Test new shapes separately. Run `node "$ENGINE/tools/check-workshop.cjs"` in the renderer environment.
+
+### Football and aircraft
+
+Use shot-local seconds. Set contact times to match existing beats, or read the defaults from the plan. A single pose drives the figure, gaze, ball, spin and shadow. The four values of `physics.move` are `throw` (two-hand overhead release), `kick`, `header` and `receive` (chest). Use `flip:-1` to mirror the whole play.
+
+```js
+const shot = {x:260,y:1350,s:580,duration:1.8,contactTime:.68,netTime:1.24,
+  physics:{move:'kick',net:true,to:[1160,-400]}};
+const cues = StickFootball.plan(shot);
+const m = drawFootball(ctx,{...shot,t:lt});
+const ballCenter = m.stage(m.props.ball);
+```
+
+`net:true` makes a kick rebound at the target. Draw the actual goal in the set. The plan exposes `contactTime` and optional `netTime`. Add the shot start to get film time. Optional `physics.from` and `to` are ball centers in local units with 1000 per actor scale, positive Y down. Keep them at least one radius above the floor. Test custom trajectories for obstacles. The radius defaults to 64 and supports 45–80. For manual scrubbing, `physics.p` overrides the clock with normalized progress. Keep the overhead throw in its own shot as it uses a longer fixed arm rig. Pass `{drawActor:drawDirectedStick,drawBall(ctx,x,y,r,angle){ /* custom ball */ }}` as the third argument to customize art.
+
+For aircraft, the default is `takeoff` with liftoff at 1.66 s. Use `parked` for still wheels and blades, `start` for a stationary engine run-up, or `landing` for touchdown at 1.10 s and braking to rest by 3.20 s. Pass `{pilot:{hat:'none'}}` as the third argument to `drawWorkshop` to clip a pilot to the canopy. For custom drawings call `StickDynamics.airframe({time:lt,ground:1200,gear:[46,113,35],pitch,scale,travel,clearance,start:0})`. Gear values are the axle coordinates and outside radius before scaling. Ground, rolling distance and vertical clearance are stage lengths. The result gives pivot `y`, propeller angle `prop`, angular speed `rate`, wheel angle `wheel` and contact state `grounded`. Omit `start` for a stopped propeller.
 
 ### Rigid bodies and contact shots
 

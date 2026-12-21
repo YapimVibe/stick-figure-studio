@@ -92,7 +92,7 @@ function drawStick(ctx, o) {
   }
   if (!motion) drawArm('L', -1);
   if (o.acting && o.beforeNearArm) o.beforeNearArm(ctx, motion);
-  drawArm('R', 1);
+  if (!o.armInFront) drawArm('R', 1);
   // head
   const hr = .19, hx = 0, hy = -.765;
   ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.headTilt ?? (motion ? -.75 * motion.lean : 0)); ctx.translate(-hx, -hy);
@@ -114,7 +114,9 @@ function drawStick(ctx, o) {
   if (!sil) { circle(ctx, hx, hy, hr); fillStroke(ctx, null, lw); }
   // face
   drawFace(ctx, hx, hy, hr, o.face || {}, o, sil);
+  if (!sil && o.faceOverlay) o.faceOverlay(ctx,hx,hy,hr);
   ctx.restore();
+  if (o.armInFront) drawArm('R', 1);
   ctx.restore();
   if (motion) return motion;
 }

@@ -19,7 +19,7 @@ Set x/y to the actor's floor anchor. Cues must be sorted in time. Gaze is in fac
 
 ## Level travel
 
-Load the updated template's `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `chars.js` and this folder's `director-rig.js` in that order. The caller still controls the role, cues and props.
+Load the updated template's `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `football.js`, `chars.js` and this folder's `director-rig.js` in that order. The caller still controls the role, cues and props.
 
 ```js
 const actor = drawDirectedStick(ctx, {
@@ -69,3 +69,14 @@ Use `drawDirectedStick(ctx,{sequence:'accelerate',x:150,y:1320,s:680,t:lt,physic
 ### Stage combat and dialogue
 
 `StickStage.draw(ctx,{sequence:'duel',x:190,y:1320,s:675,t:lt},{drawActor:drawDirectedStick})` draws both performers. Other takes include `stab`, `death`, `clash`, `wall`, `tumble`, `lantern`, `storm` and `exchange`. The current stick-figure template includes automatic framing via `StickCamera.follow`. The local skill lists contact times, dialogue controls and placement examples.
+
+## Rigid props and close-ups
+
+```js
+const card = StickDirection.propPose({x:540,y:1000,angle:.12*Math.sin(lt),scale:1});
+drawDirectedStick(ctx,{x:540,y:1230,s:535,t:lt,strictContact:true,
+  hands:{L:card.grip(-68,8,-1),R:card.grip(68,8,1)}});
+card.draw(ctx,c=>{c.fillStyle='#eedab0';c.fillRect(-68,-41,136,82)});
+```
+
+Both grips rotate and mirror with the drawing. Use `onContact({time,hand,reachable,errorPx})` to inspect native standing hand targets before camera zoom. Strict mode catches targets inside the minimum radius as well as beyond maximum reach. Keep `armLen` constant for a given character. Use `faceOverlay(ctx,hx,hy,hr)` for glasses or facial accessories that follow head tilt, and `armInFront:true` for the right hand passing in front of the face. A cue with `blend:0` takes effect immediately. Overlapping cues continue from the expression visible when the next one starts.

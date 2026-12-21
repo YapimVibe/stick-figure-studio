@@ -21,15 +21,39 @@ const R={
  courier:{cols:['#7f745b','#7f745b'],vest:'#51483e',ink:'#f0c683',hat:'none'},
 };
 function face(t,cues=[],seed=0){
- let curr={at:-Infinity,pose:'calm'},prev=curr;
- for(const cue of cues){if(cue.at>t)break;prev=curr;curr=cue;}
- const a=P[prev.pose]||P.calm,b=P[curr.pose]||P.calm,k=Number.isFinite(curr.at)?smooth((t-curr.at)/(curr.blend??.23)):1;
- const eye=(j)=>mix(a[j],b[j],k);
- const gaze=(j)=>cap(mix(prev.look?.[j]??a[j+4],curr.look?.[j]??b[j+4],k),-1,1);
- const ph=(t+2.8+(Math.abs(Number(seed)||0)%17)*.127)%3.61;
+ // A cue can interrupt a blend. Start at the visible pose at its timestamp.
+ const values=cue=>{
+  const v=P[cue.pose]||P.calm;
+  return [...v.slice(0,4),cue.look?.[0]??v[4],cue.look?.[1]??v[5],v[6]];
+ };
+ let from=P.calm,to=from,at=0,duration=0,forced=0;
+ const sample=time=>{
+  const u=duration>0?smooth((time-at)/duration):1;
+  return to.map((v,j)=>j===6?(u<.48?from[j]:v):mix(from[j],v,u));
+ };
+ for(const cue of cues){
+  if(cue.at>t)break;
+  from=sample(cue.at);to=values(cue);at=cue.at;
+  duration=cue.blend??.23;forced=Number(cue.blink)||0;
+ }
+ const [eyeR,pupil,browUp,browAng,x,y,mouth]=sample(t);
+ const look=[cap(x,-1,1),cap(y,-1,1)];
+ const ph=((t+2.8+(Math.abs(Number(seed)||0)%17)*.127)%3.61+3.61)%3.61;
  const standard=ph<.15?Math.sin(Math.PI*ph/.15)**1.45:0;
- const blink=cap(Math.max(standard,Number(curr.blink)||0));
- return {eyeR:eye(0),pupil:eye(1),browUp:eye(2),browAng:eye(3),look:[gaze(0),gaze(1)],turn:gaze(0)*.37,blink,mouth:k<.48?a[6]:b[6]};
+ return {eyeR,pupil,browUp,browAng,look,turn:look[0]*.37,blink:cap(Math.max(standard,forced)),mouth};
+}
+// Rigid prop placement and its local grip points share one transform.
+function propPose({x,y,angle=0,scale=1,flip=1}){
+ if(![x,y,angle,scale].every(Number.isFinite)||scale<=0||Math.abs(flip)!==1)
+  throw RangeError('Invalid prop placement');
+ const c=Math.cos(angle)*scale,s=Math.sin(angle)*scale;
+ return {
+  grip(u,v,bend=1){return {x:x+flip*u*c-v*s,y:y+flip*u*s+v*c,bend}},
+  draw(ctx,art){
+   ctx.save();
+   try{ctx.transform(flip*c,flip*s,-s,c,x,y);art(ctx)}finally{ctx.restore()}
+  }
+ };
 }
 function worldToRig(o,h){
  const s=o.s||400,f=o.flip||1,angle=o.lean||0; const x=(h.x-o.x)/(s*f),y=(h.y-o.y)/(s*(o.squash||1));
@@ -44,10 +68,18 @@ function drawDirectedStick(ctx,o){
  const job=R[o.role]||R.operator, t=o.t||0, grounded=o.grounded!==false;
  const q={...o,hat:o.hat||job.hat,cols:o.cols||job.cols,vest:o.vest??job.vest,belt:o.belt??false};
  if(grounded&&!o.gait&&!o.acting&&!o.sequence){q.lean=0;q.bob=0;q.squash=1;q.legs=o.legs||{L:planted(-1,o.spread??.11),R:planted(1,o.spread??.11)};}
- q.face=o.sequence?o.face:{...(o.acting?.face??face(t,o.cues,o.seed)),...o.face}; q.arms={L:[.28,-.36],R:[.24,-.36],...o.arms}; q.armLen=1;
+ q.face=o.sequence?o.face:{...(o.acting?.face??face(t,o.cues,o.seed)),...o.face}; q.arms={L:[.28,-.36],R:[.24,-.36],...o.arms}; q.armLen=o.armLen??1;
+ if(!Number.isFinite(q.armLen)||q.armLen<=0)throw RangeError('Invalid arm length');
  for(const k of ['L','R'])if(!o.gait&&!o.acting&&!o.sequence&&o.hands?.[k]){
-  const h=o.hands[k],p=worldToRig(q,h),sx=k==='L'?-.1:.1,err=Math.max(0,Math.hypot(p[0]-sx,p[1]+.535)-.26973);
-  if(err&&o.strictContact)throw Error('Unreachable contact '+k+': '+(err*(o.s||400)).toFixed(1)+' px');
+  const h=o.hands[k],p=worldToRig(q,h),sx=k==='L'?-.1:.1;
+  if(!p.every(Number.isFinite))throw RangeError('Invalid hand target '+k);
+  const d=Math.hypot(p[0]-sx,p[1]+.535),min=.01*q.armLen+.0001,max=.26973*q.armLen;
+  const delta=cap(d,min,max)-d;
+  // Match chars.js IK, including the inner dead zone and nonuniform squash.
+  const dx=d?delta*(p[0]-sx)/d:0,dy=(d?delta*(p[1]+.535)/d:delta)*(q.squash||1);
+  const err=Math.hypot(dx,dy)*(q.s||400);
+  if(o.onContact)o.onContact({hand:k,time:t,errorPx:err,reachable:err<1e-6});
+  if(err>=1e-6&&o.strictContact)throw Error('Unreachable contact '+k+': '+err.toFixed(1)+' px');
   q.arms[k]={ik:p,bend:h.bend||1};
  }
  q.propBehind=(c,k,...args)=>{
@@ -64,5 +96,5 @@ function drawDirectedStick(ctx,o){
  return drawStick(ctx,q);
 }
 global.drawDirectedStick=drawDirectedStick;
-global.StickDirection=Object.freeze({face,worldToRig,poses:Object.freeze(Object.keys(P)),roles:Object.freeze(Object.keys(R))});
+global.StickDirection=Object.freeze({face,propPose,worldToRig,poses:Object.freeze(Object.keys(P)),roles:Object.freeze(Object.keys(R))});
 })(globalThis);
