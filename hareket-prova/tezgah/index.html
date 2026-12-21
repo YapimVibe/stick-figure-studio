@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tezgâh · Stick Figure Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101920;color:#fff5de;font:16px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;gap:4vw;padding:16px}
+canvas{display:block;width:min(46vw,51vh);border-radius:16px}form{width:min(390px,44vw)}
+a{color:#9fe7d6;text-decoration:none;font-weight:600}h1{font-size:42px;letter-spacing:-.045em;margin:.45em 0 0}p{color:#cedade;margin:.3em 0 1.5em}
+label{display:block;margin:.8em 0}input{accent-color:#92e7c8}select,button{background:#253844;color:inherit;padding:.6em .9em;font:inherit;border:0;border-radius:9px}select{margin-left:14px}button{cursor:pointer;margin:12px 5px 0 0}button:first-of-type{background:#9fe7d6;color:#101920;font-weight:600}
+input[type=range]{display:block;width:100%;margin:.75em 0}output{display:block;color:#ffc478;padding-top:.7em;font-variant-numeric:tabular-nums}
+@media(max-width:670px){body{flex-direction:column;gap:15px}canvas{width:min(90vw,33vh)}form{width:min(96%,410px)}h1{font-size:28px}p{margin-bottom:.4em}}
+</style>
+<body>
+<canvas width="1080" height="1920"></canvas>
+<form>
+<a href="../../index.html">← Provalar</a>
+<h1>Tezgâh</h1>
+<p>Son adımı, elin kapanışını ve yükün masaya dönüşünü kare kare incele.</p>
+<label>Nesne<select name="propName"><option value="letter">Mühürlü mektup</option><option value="vial">İksir şişesi</option><option value="parcel">Hediye paketi</option></select></label>
+<label>Adım sayısı<select name="steps"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label>Ağırlık <span id="mass"></span><input type="range" min="0.5" max="1.5" step="0.05" value="0.6" name="weight"></label>
+<label><input type="checkbox" checked name="camera"> Takip kamerası</label>
+<label><input type="checkbox" name="mirror"> Sola yürü</label>
+<output></output>
+<input type="range" min="0" value="0" name="seek" aria-label="Kare">
+<button type="button" name="toggle">Duraklat</button>
+<button type="button" name="restart">Başa dön</button>
+</form>
+<script src="../../skills/stick-figure/engine/template/web/lib.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/locomotion.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/acting.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/sequence.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/drama.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/drama-art.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/pickup.js"></script>
+<script src="../../skills/stick-figure/engine/template/web/chars.js"></script>
+<script src="../../Stick-Figure-Director-Rig/director-rig.js"></script>
+<script src="../../hareket-prova/tezgah/stage.js"></script>
+</body></html>

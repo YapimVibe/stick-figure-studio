@@ -6,6 +6,10 @@
 
 <img src="assets/gece.jpg" width="24%" alt="Feneri kaldırma"> <img src="assets/temas.jpg" width="24%" alt="Domino fiziği"> <img src="assets/orman.jpg" width="24%" alt="Ormanda tökezleme"> <img src="assets/ring.jpg" width="24%" alt="Ringde gard">
 
+## Geliştirme sürümü
+
+[Tezgâh](hareket-prova/tezgah/index.html) provasını açmak için güncel çalışma kopyasında kökteki `index.html` dosyasını kullan. Karakter mektubu, iksir şişesini veya paketi masadan alıp inceler ve geri bırakır. Adım sayısını, ağırlığı, yönü ve kamerayı değiştirebilirsin. Yukarıdaki ZIP bağlantıları önceki 1.0.0 sürümüne aittir.
+
 ## Dots ile başla
 
 Dosya ve terminal erişimi olan Dots oturumuna aşağıdaki metni gönder.
@@ -18,6 +22,7 @@ Motor ve galeri ZIP dosyasını tamamen çıkart. Kök klasördeki **index.html*
 
 | Prova | İçerik |
 | --- | --- |
+| [Tezgâh](hareket-prova/tezgah/) | Yürüyüşten duruşa geçiş, uzanma, ağırlık ve kavrama |
 | [Gece Nöbeti](hareket-prova/gece/) | Kansız bıçaklanma ve ölüm canlandırması, düello, duvara çarpma, merdivenden düşme, fener, hava efektleri ve diyalog |
 | [İskele](hareket-prova/iskele/) | Koşuya geçiş, tekne, serbest düşüş ve kalabalık |
 | [Zincirleme](hareket-prova/temas/) | Katı cisimlerin çarpışması ve zincirleme tepkiler |

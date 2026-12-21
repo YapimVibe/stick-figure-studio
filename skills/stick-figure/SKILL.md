@@ -265,6 +265,29 @@ The third argument optionally accepts `{drawActor:drawDirectedStick,debug:true}`
 
 Run `engine/tools/check-harbor.cjs` with Playwright available for mirror, support, body, prop and seek checks.
 
+### Walk up to a table, inspect a prop and set it down
+
+Use `StickPickup.draw` for a single continuous take. Load `pickup.js` after `drama-art.js`, as in new projects. The actor walks toward the final stance at (x, y). Its first hip position is x + flip × s × plan.startX / 1000. Frame the full path or track it. The table, grip and gaze share the character clock and mirror together.
+
+```js
+const physics = {item:'letter', steps:3, height:430, hold:.7};
+const take = StickPickup.plan(physics);
+const SHOTS = [{
+  start:0, end:take.frames / 30, tr:'cut',
+  draw(ctx,lt) {
+    ctx.fillStyle='#70a4af';
+    ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ce8a58';
+    ctx.fillRect(0,1300,W,H-1300);
+    StickPickup.draw(ctx,{x:620,y:1300,s:650,t:lt,physics});
+  }
+}];
+```
+
+Choose `letter`, `vial` or `parcel` to vary the illustration, response and default weight. In `physics`, set `steps` from 1 to 5, `weight` from 0.5 to 1.5, grip `height` from 410 to 450 stage units and extra inspection time `hold` from 0 to 4 seconds. Weight controls the authored effort and recoil. `take.cues` gives exact seconds for notice, heel, contact, lift, inspect, lower, land and release.
+
+For custom art pass a third argument with `drawObject(ctx,props)`, `drawTable(ctx,tableY)` or `drawActor:drawDirectedStick`. The object callback starts at the rotated grip with its base 72 units below the grip. The table callback uses stage space, with its top at tableY. The returned pose exposes `props.owner` (table, both, hand), `props.grip`, `props.angle` and `props.socket`. Use `pose.stage(pose.props.socket)` for the canvas point before the camera. The gallery example lives under `hareket-prova/tezgah`.
+
 ### Stage combat, acting and automatic framing
 
 Use `StickStage.draw` for a complete take in the current template. Pair scenes draw both actors. Coordinates are in thousandths of scale, y points down, and t is shot-local seconds. Draw the ground at y, except when the take supplies its own stairs or water.
