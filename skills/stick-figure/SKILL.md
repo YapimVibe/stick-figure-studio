@@ -36,6 +36,8 @@ The starter includes the director rig and creates a local copy of the engine. Us
 
 For K01–K20, read [channels.md](channels.md) and use the matching shot preset. Compile once and draw at shot-local time. Reuse the source clock for freezes, the announced cues for contact timing and the supplied voice mapping for cast turns. In K13, K19 and K20, set `to` on the speaking role to direct the gaze and gesture, and `reaction` for that listener. Use `follow:true` on K19 for automatic framing of the exchange. Keep screen captions outside the shot's camera transform.
 
+For K09, K11, K14, K16 and K17, enable `performance:true` for the flinch, hide and escape, border crossing, coin throws or assisted rise. Use `at` to retime named events. Keep the default overlay if the scene already stages its own performers.
+
 ## Optional narrated template
 
 Only for a requested voice workflow, install the optional voice tools. They download about 1 GB. Use Bash and Python 3.10–3.13.
@@ -61,7 +63,7 @@ A reel is one folder:
 
 ## Walking and running on level ground
 
-The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, `pitch.js`, `desk.js`, `approach.js`, `desk-art.js`, `conversation.js`, `cast.js`, `channel-art.js`, `water.js`, `cue-clock.js`, `channels.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
+The local template loads `lib.js`, `locomotion.js`, `acting.js`, `acting-props.js`, `sequence.js`, `daily.js`, `daily-props.js`, `ring.js`, `stunts.js`, `dynamics.js`, `workshop.js`, `workshop-art.js`, `vendor/matter.min.js`, `rigid.js`, `contact-lab.js`, `contact-art.js`, `flow.js`, `harbor.js`, `harbor-art.js`, `drama.js`, `drama-art.js`, `cinema.js`, `pickup.js`, `delivery.js`, `social-plan.js`, `social.js`, `social-art.js`, `football.js`, `pitch.js`, `desk.js`, `approach.js`, `desk-art.js`, `conversation.js`, `cast.js`, `channel-art.js`, `water.js`, `cue-clock.js`, `performance.js`, `channels.js`, then `chars.js`. For new side-view travel shots, use the built-in gait with shot-local time. The pirate demo's older `walkLegs` and `walkArms` only serve the original example.
 
 ```js
 const actor = drawStick(ctx, {

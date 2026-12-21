@@ -24,16 +24,41 @@ const SHOTS=[{start:0,end:plan.duration,tr:'cut',
 | K08 | İsteğe bağlı geri sarma ve kırmızı kalemle hatayı daireye alma | `rewind` saniyesi boyunca önceki çizimi `source` ile geri oynat |
 | K09 | Yanan ampul ve patlama sonrası düşen parçalar | `burst` patlama anıdır |
 | K10 | Mavi ve kırmızı bölünmüş ekran, iki seçenek | `choices` ve `answer` ver |
-| K11 | Projektör taraması | Kaçış sahnesini ışığın altında çiz |
+| K11 | Projektör taraması | Saklanıp kaçmak için `performance:true` seç |
 | K12 | Şişeye yaklaşma, kaldırma, inceleme ve bırakma | `pickup.steps` ve `pickup.hold` ile süreyi ayarla |
 | K13 | Karakterin omuz hareketini izleyen küçük mor iç ses | Karakter 0, iç ses 1 |
 | K14 | Zeminde çizilen sınır ve iki renkli zemin | `borderX` ile sınırı konumlandır. Haritayı ayrıca çizmek gerekmez |
 | K15 | Özel isimden sözcüğe geçiş | `name` zorunlu. `word` verilmezse Türkçe küçük harfe dönüştürülür |
-| K16 | Bir noktadan diğerine üç jeton aktarımı | `arrivals` varış zamanlarını verir. İki ucu sahneye göre etiketle |
-| K17 | Karanlıkta sıcak ışık, ardından rengin geri gelişi | `state.color` 0'dan 1'e gider |
+| K16 | Üç jeton aktarımı, isteğe bağlı elden ele atış | `arrivals` varış zamanlarını verir. İki ucu sahneye göre etiketle |
+| K17 | Karanlıkta sıcak ışık, isteğe bağlı yardımla doğrulma | `state.color` 0'dan 1'e gider |
 | K18 | Tokmak vuruşu veya belgeye mühür | `stamp:true` mührü seçer. `strike` temas anıdır |
 | K19 | Aynı beş karakterle konuşma ve dinleme | `cast.actors` sırasını bölümler arasında koru |
 | K20 | Klaket, iki kişilik karşılıklı konuşma | `take:1` kaçamak, `take:2` sert, `take:3` net. Her prova için ayrı plan oluştur |
+
+## Olayı karakterlerle oynatma
+
+K09, K11, K14, K16 ve K17'de karakter hareketlerini `performance:true` ile aç. Ayarı vermediğinde önceki efekt katmanı korunur. Örneğin, birinin elinden tutup ayağa kaldırıldığı planda temasın ilk anını ve rengin geri dönmeye başladığı anı anlatıma göre seçebilirsin.
+
+```js
+const plan=StickChannels.compile('K17',{
+  performance:true,
+  duration:4.8,
+  at:{clasp:1.3,restore:2.7}
+});
+```
+
+| Kanal | Karakter hareketi | Zaman işaretleri |
+| --- | --- | --- |
+| K09 | Ampule bakar, patlamadan sonra gözlerini kapatır, dizlerini kırıp kolunu kaldırır ve toparlanır. | `notice`, `burst`, `shield`, `recover` |
+| K11 | Sandığın arkasına geçip çömelir. Işık geçene kadar saklanır, sonra doğrulup hızlanır. | `duck`, `hidden`, `clear`, `escape`, `land` |
+| K14 | Çizginin iki yanında birer ayağıyla durur, aşağı bakar ve diğer tarafa geçer. `borderX` için 220–860 aralığını kullan. | `line`, `stop`, `check`, `cross`, `land` |
+| K16 | İlk karakter üç jetonu tek tek atar. Diğeri her yakalamada avucunu indirerek ağırlığı karşılar. | `toss1`–`toss3`, `catch1`–`catch3` |
+| K17 | İkinci karakter elini uzatır, ilk karakter kavrar. Birlikte doğrulup ellerini ayırırlar. | `offer`, `clasp`, `pull`, `restore`, `stand`, `release` |
+
+- `performance:{flip:-1,actors:[{cols:['#267188','#27929b']},{}]}` yönü ve kıyafetleri değiştirir. Oyuncuların dizideki sırası aynalamada değişmez. Konum, ölçek ve temaslar hareket tarafından belirlenir. Yönetmen çizicisi yüklüyse aynı nesneye `drawActor:drawDirectedStick` ekleyebilirsin.
+- `at` ile seçtiğin işaretleri planın içindeki saniyelere bağla. Olay sırasını koru. Aynı zaman dönüşümü oyuncuyu, nesneleri ve ışığı birlikte sürer. K16'da uçuş kaynak zamanında paraboliktir. Bir uçuşun ortasında hızı değiştirirsen ekrandaki hızı da değişir.
+- `plan.sample(t).performance` pozları ve olay durumunu verir. K16'da `coins[i].center` ekran koordinatıdır. `owner` ilk elde 0, havada `null`, ikinci elde 1 olur. Tüm atış ve yakalama zamanları `plan.cues.departures` ve `plan.cues.arrivals` dizilerindedir. K17'de `linked` doğruyken iki bilek de `anchor` noktasındadır.
+- `plan.draw(ctx,t)` sonucunda `cast` çizilen oyuncuları içerir. Kendi dekorunu üçüncü bağımsız değişkenle çizdiğinde zemin yüksekliğini `state.performance.actors[0].y` üzerinden al. Sandık ve projektör gibi eylemin parçalarını motor çizer.
 
 ## Pozisyonu ve kararı aynı saate bağla
 

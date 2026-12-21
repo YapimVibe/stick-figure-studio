@@ -104,7 +104,14 @@ const StickChannels=(()=>{
     else if(kind==='rescue')cues.restore=duration*.57;
     else if(kind==='border')cues.line=duration*.21;
     else if(kind==='coins')cues.arrivals=[.58,.75,.92].map(v=>duration*v);
-    if(!desk&&o.at!==undefined)throw RangeError('Named time targets require a desk action');
+    let performance;
+    if(o.performance!==undefined&&o.performance!==false){
+      performance=StickPerformance.compile(kind,o);
+      clock=performance.clock;
+      duration=clock.duration;
+      cues=clock.cues;
+    }
+    if(!desk&&!performance&&o.at!==undefined)throw RangeError('Named time targets require a desk action or performance');
     if(!Number.isFinite(duration)||duration<=0)throw RangeError('Invalid shot duration');
     function spanCall(t){
       return ease(clamp((t-cues.listen+.15)/.15))*ease(clamp((cues.lower+.15-t)/.15));
@@ -130,7 +137,8 @@ const StickChannels=(()=>{
         state.call={...voice,amount:spanCall(t)};
         state.speaker=voice.who<0?null:voice.who;
       }
-      if(kind==='rescue')state.color=ease(clamp((u-.57)/.32));
+      if(performance)state.performance=performance.frame(state.source);
+      if(kind==='rescue')state.color=ease(clamp(((state.performance?.phase??u)-.57)/.32));
       if(cast)state.speaker=t<offset?null:cast.lines.find(l=>state.local>=l.start&&state.local<l.end)?.actor??null;
       if(camera)state.camera=camera(state.local);
       return state;
@@ -157,6 +165,10 @@ const StickChannels=(()=>{
             t:q.u*pickup.seconds,physics:pickup},o.art);
         }
         if(cast)q.cast=StickCast.draw(c,cast,q.local,o.cast).cast;
+        if(performance){
+          StickChannelArt.stage(c,q,o,!scene);
+          q.cast=performance.draw(c,q.performance,q.source);
+        }
         StickChannelArt.draw(c,q,o);
       }finally{c.restore()}
       return q;

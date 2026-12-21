@@ -15,6 +15,8 @@ K01–K20 kodu veya bölüm kimliği verildiğinde önce [kanal hareketlerine](s
 
 K02, K03, K04, K08 ve K18'de yürüyüşle masa başı eylemini birleştirirken `approach` kullan. Kalem, mühür veya tokmak masadan alınacaksa karakter zaten yerindeyken `approach:{steps:0}` seç. İstenen temasları `at` ile plan zamanına bağla. Telefon konuşmasında `callBeats` için 0 ekrandaki kişi, 1 karşı taraftır.
 
+K09'da irkilme, K11'de saklanıp kaçma, K14'te sınırı geçme, K16'da elden ele jeton atma ve K17'de elinden tutup kaldırma için `performance:true` seç. Hareket ile ışık ve nesne zamanlarını `at` üzerinden birlikte ayarla. Sahnedeki karakterleri kendin çiziyorsan yalnız efekt katmanını kullan.
+
 ## Hareket ve kamera
 
 - 1080 × 1920, 30 kare/sn. `SHOTS` içinde planları sıralı ve boşluksuz tut. `draw(ctx, lt, t)` içindeki `lt` planın, `t` filmin saniyesidir. Tüm eklem ve nesneleri aynı zamandan örnekle.
