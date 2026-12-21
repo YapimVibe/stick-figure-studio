@@ -314,6 +314,36 @@ const SHOTS = [{
 
 For the default letter, the timeline lasts 240 frames at 30 fps. The events in `take.cues` are in seconds. Use `touch`, `lift`, `depart`, `arrive`, `offer`, `contact`, `loaded`, `release` and `inspect` for edits or sound cues. `StickDelivery.sample(t,physics)` returns the two local poses and shared prop. The sender owns the left socket. The receiver uses the far socket, mirrored about its own origin. A custom `drawObject(ctx,props)` uses local grip points at (0, 0) and (take.span, 0) with the base at y=72. For camera framing and live controls see `hareket-prova/teslim/stage.js`.
 
+### Two-person meetings, speech gestures and timed contact
+
+Use `StickSocial.compile` once per list, then call `StickMeet.render` for the complete set or `StickMeet.draw` to place the actors inside your own environment. Four example lists are in `StickSocial.presets` under `visit`, `friends`, `advice` and `welcome`.
+
+```js
+const meeting = StickSocial.compile([
+  'enter', 'shake',
+  {action:'ask', actor:0, beats:[[.32,.14,31],[.69,.18,44],[1.13,.16,24]]},
+  {action:'explain', actor:1, speed:.8},
+  'agree', {action:'pat', actor:1}, 'wave'
+]);
+const SHOTS = [{
+  start:0, end:meeting.duration, tr:'cut',
+  draw(ctx,lt) {
+    StickMeet.render(ctx,meeting,lt,{drawActor:drawDirectedStick});
+  }
+}];
+```
+
+| Actions | Timing and placement |
+| --- | --- |
+| `enter` | Actor 0 knocks twice, pulls the sliding door, walks through and stops. The door closes automatically. Use this once at the beginning or omit it for a meeting already in progress. |
+| `wave`, `beckon`, `bow` | Choose actor 0 or 1 for the greeting. The other actor responds. |
+| `shake`, `bump`, `five` | Shared hand contact for a handshake, fist bump or high five. |
+| `hug`, `pat` | Both actors step in, touch and step back. Actor selects the upper arm in the hug or the giver of the shoulder pats. |
+| `explain`, `ask`, `point`, `shrug`, `laugh` | Actor selects the speaker. Optional `beats` are triples of peak time, half-width in local seconds and mouth opening from 0 to 55. Use the actual clip duration after speed changes. Sample beats have no audio. |
+| `agree`, `refuse`, `wait` | Nod, shake the head or hold both people at rest. |
+
+The default actor is 0. Set speed between 0.65 and 1.5 per action. The compiled timeline exposes `frames`, `duration`, `clips` and `events`. Clip starts and counts are in frames. Event times are in seconds. Use the compiled clock once, including for out-of-order rendering. `StickSocial.sample(meeting,t)` returns the local poses, current clip and door state. `StickMeet.draw(ctx,meeting,t,{x,y,s,flip,actors,drawActor,drawDoor})` draws only the cast and optional door, with floor at y. The second actor faces inward at local x=570. Reserve space to the left of x for the entrance. Keep the original script dependency order in the template.
+
 ### Stage combat, acting and automatic framing
 
 Use `StickStage.draw` for a complete take in the current template. Pair scenes draw both actors. Coordinates are in thousandths of scale, y points down, and t is shot-local seconds. Draw the ground at y, except when the take supplies its own stairs or water.
