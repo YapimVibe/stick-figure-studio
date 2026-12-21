@@ -45,6 +45,14 @@ const StickConversation=(()=>{
     }
     return {opening,shape,amount};
   }
+  function applyLips(face,lips){
+    face.acting[8]=lips.opening;
+    if(lips.shape){
+      const rounded='oöuü'.includes(lips.shape);
+      face.acting[6]=lerp(face.acting[6],rounded?21:'eiı'.includes(lips.shape)?47:40,lips.amount);
+      face.round=rounded?lips.amount:0;
+    }
+  }
   // A turn starts with the eyes, then the face and finally the body. Resolve
   // direction in actor space before choosing the gesturing hand.
   function attention(plan,t,i,flip){
@@ -140,12 +148,7 @@ const StickConversation=(()=>{
     face.yaw=clamp(yaw,-1,1);
     face.look[1]=clamp(face.look[1],-1,1);
     const lips=speaker?speech(current,t):{opening:0};
-    face.acting[8]=lips.opening;
-    if(lips.shape){
-      const rounded='oöuü'.includes(lips.shape);
-      face.acting[6]=lerp(face.acting[6],rounded?21:'eiı'.includes(lips.shape)?47:40,lips.amount);
-      face.round=rounded?lips.amount:0;
-    }
+    applyLips(face,lips);
     const hip=[clamp(shift,-13,13),-304+2.3*breath+drop];
     const props={hands:{},speaking:speaker,vowel:lips.shape??null};
     const pose=body(hip,lean,intent,props,breath);
@@ -175,5 +178,5 @@ const StickConversation=(()=>{
     const line=plan.lines.find(q=>q.start<=t&&t<q.end);
     return {speaker:line?.actor??null,actors:Array.from({length:plan.count},(_,i)=>animate(plan,t,i,line))};
   }
-  return Object.freeze({prepare,sample});
+  return Object.freeze({prepare,sample,speech,applyLips});
 })();

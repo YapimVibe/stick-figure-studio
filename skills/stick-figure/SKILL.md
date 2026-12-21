@@ -32,6 +32,10 @@ npm run render -- my-film
 
 The starter includes the director rig and creates a local copy of the engine. Use SHOTS in scene.js. The preview plays automatically when opened in a browser. The exporter drives renderFrame at 30 fps. No voice model or API key is needed.
 
+## Continuous scenes
+
+Use [StickScene.compile](scenes.md) for one shot spanning several actions. It preserves actor marks, object ownership and desk results. Compile once outside the draw loop. Use parallel for concurrent actors, watch for moving gaze targets and plan.cues for contacts. Inspect plan.sample(t).props before and after a handoff. The linked example runs as a complete scene.js in a new project.
+
 ## Channel motion presets
 
 For K01–K20, read [channels.md](channels.md) and use the matching shot preset. Compile once and draw at shot-local time. Reuse the source clock for freezes, the announced cues for contact timing and the supplied voice mapping for cast turns. In K13, K19 and K20, set `to` on the speaking role to direct the gaze and gesture, and `reaction` for that listener. Use `follow:true` on K19 for automatic framing of the exchange. Keep screen captions outside the shot's camera transform.
