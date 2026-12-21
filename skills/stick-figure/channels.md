@@ -55,17 +55,29 @@ K07'de `swim:{x:540,y:1040,s:640,physics:{move:'signal',drift:24}}` eklenebilir.
 ## Rol, bakış ve ağız hareketi
 
 ```js
-const plan=StickChannels.compile('K19',{speech:{
+const plan=StickChannels.compile('K19',{follow:true,speech:{
   voices:{ANLATICI:null,YÖNETİCİ:0,KOMŞU:2},
-  roles:[{voice:'ANLATICI'},{voice:'YÖNETİCİ',action:'ask',to:2},{voice:'KOMŞU'}],
-  lines:[{s:0,e:1},{s:1,e:2,words:[{s:1.1,e:1.6,w:'Neden'}]},
-    {s:2.2,e:3.6,beats:[[.3,.12,28],[.76,.15,36]]}]
+  roles:[
+    {voice:'ANLATICI'},
+    {voice:'YÖNETİCİ',action:'ask',to:2,reaction:'shake'},
+    {voice:'KOMŞU',text:'Ben görmedim.',action:'shrug',reaction:'doubt'}
+  ],
+  lines:[{s:0,e:1},{s:1,e:2,words:[{s:1.1,e:1.6,w:'Neden'}]},{s:2.2,e:3.6}]
 }});
 ```
 
-`roles` ve `lines` bire bir aynı sırada olmalı. Ses adını oyuncu numarasıyla eşleştir. Görünmeyen anlatıcıyı `null` yap. Satırlar çakışmamalı. K20'de zamanlar klaketten sonraki konuşmaya göredir. `speech.origin` satır başlangıçlarından çıkarılır. Sözcük zamanları satırlarla aynı saat üzerindedir. Hece vurguları `beats` ise satıra göre [tepe saniyesi, yarı süre, açıklık] biçimindedir. Öncelik elle verilen vurgulardadır. Sözcük zamanlarından çıkarılan ağız hareketi yaklaşık bir ritimdir. Zamanlar yoksa örnek ritim kullanılır. Sessiz ağız için `beats:[]` ver.
+Yönetici soruyu komşuya sorar. Komşu başını iki yana sallar, ardından omuz silkerek cevap verir. Bu kez yönetici kuşkuyla bakar.
 
-Doğrudan `turns:[{actor:0,start:0,duration:1.6,action:'ask',to:1}]` da kullanılabilir. Jestler `ask`, `point`, `explain`, `shrug` ve `laugh`. Yüzleri ve kıyafetleri `cast.actors` ile özelleştir.
+- `roles` ve `lines` aynı sırada ve eşit uzunlukta olmalı. Zamanlar saniye cinsindendir. Satırlar çakışmamalı. `speech.origin` kaynak zamanından çıkarılır. K20'de konuşma klaketten 0,6 saniye sonra başlar. Görünmeyen anlatıcıyı `null` ile eşleştir. Son satırda veya tüm planda yalnızca anlatıcı varsa da süre korunur.
+- `to` oyuncunun numarasıdır ve sıfırdan başlar. Bakış, gövde dönüşü ve işaret eden el birlikte yönlenir. Hedef verilmezse konuşan önceki konuşmacıya yanıt verir. Arka arkaya kendi repliklerinde aynı kişiye bakar. İlk replikte sıradaki farklı konuşmacıya döner.
+- Konuşanın `action` seçenekleri `ask`, `point`, `explain`, `shrug` ve `laugh`. Karşısındaki kişinin `reaction` seçenekleri `nod` (onay), `shake` (ret), `doubt`, `surprise`, `smile` ve `none`. Tepki belirtilmezse soruya kuşku, kahkahaya gülümseme, diğerlerine başıyla onay gelir.
+- K19'da `follow:true` ile kamera konuşan ikiliye yaklaşır ve söz başka birine geçerken genişler. Varsayılan kadraj sabittir. Dekoru `plan.draw` içindeki sahne fonksiyonunda, sabit yazıları çağrıdan sonra çiz. Kamera merkezi ve yakınlaştırma oranı `plan.sample(t).camera` içinde `cx`, `cy`, `zoom` olarak gelir.
+
+Ağız hareketinde öncelik zaman satırındaki `beats` değerindedir. Örneğin `beats:[[.3,.12,28],[.76,.15,36]],shapes:['ü','e']` iki vurguyu ve dudak biçimlerini belirler. Her üçlü sırayla satıra göre tepe saniyesini, yarı süreyi ve açıklığı verir. `shapes` isteğe bağlıdır. Verilirse her vurguyla bir küçük Türkçe ünlü eşleşmelidir. Ağzı kapalı tutmak için `beats:[]` ver.
+
+Vurgu yoksa `words` içindeki sözcük aralıkları kullanılır. Bunlar satırlarla aynı kaynak saatindedir. Sözcükler de yoksa motor `roles[].text` içindeki ünlüler ve noktalama üzerinden ritmi tahmin eder. Metin de yoksa örnek ritim kullanır. Ses dosyası analiz edilmez.
+
+Rol eşleştirmesi olmadan `turns:[{actor:0,start:0,duration:1.6,action:'ask',to:1,reaction:'nod'}]` kullanılabilir. Yüzleri ve kıyafetleri `cast.actors` ile özelleştir.
 
 ## Nesne çizimini değiştirme
 

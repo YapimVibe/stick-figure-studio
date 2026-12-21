@@ -4,95 +4,118 @@ const StickCast=(()=>{
   'use strict';
   const palette=['#23776e','#c86b39','#4663a2','#994367','#e0a638'];
   const actions=['explain','ask','point','shrug','laugh'];
-  const smooth=u=>{u=clamp(u);return u*u*(3-2*u)};
+  function vowels(text){
+    return String(text).toLocaleLowerCase('tr-TR').match(/[aeıioöuü]/g)??['a'];
+  }
+  // Relative durations when a recording has only line times. Timed words
+  // take precedence and preserve every pause in the source.
+  function estimate(text,start,end){
+    const tokens=text.trim().split(/\s+/).filter(Boolean);
+    if(!tokens.length)return [];
+    const weights=tokens.map(w=>vowels(w).length+.22+(/[,.?!…]$/.test(w) ? .55:0));
+    const unit=(end-start)/weights.reduce((a,b)=>a+b,0);
+    let cursor=start;
+    return tokens.map((w,i)=>{
+      const s=cursor;
+      cursor+=unit*weights[i];
+      return {s,e:s+vowels(w).length*unit,w};
+    });
+  }
   // The role list may come from a separate script. Never assign a narrator
   // to a visible speaker or guess which character an unknown voice belongs to.
   function fromLines(roles,timing,voices,{origin=0}={}){
     if(!Array.isArray(roles)||!Array.isArray(timing)||roles.length!==timing.length||
        !Number.isFinite(origin)||!voices)throw RangeError('Role and timing rows must match');
     const turns=[];
+    let previous=origin;
     for(const [i,role] of roles.entries()){
-      const {voice,action,to}=role;
+      const {voice,action,to,reaction}=role;
       if(!Object.hasOwn(voices,voice))throw RangeError('Unknown voice at line '+i);
       const actor=voices[voice];
-      if(actor===null)continue;
       const row=timing[i],start=row.start??row.s,end=row.end??row.e;
-      if(![start,end].every(Number.isFinite)||end<=start||start<origin)
+      if(![start,end].every(Number.isFinite)||end<=start||start<previous-1e-8||start<origin)
         throw RangeError('Invalid voice timing at line '+i);
+      previous=end;
+      if(actor===null)continue;
       let beats=row.beats;
-      if(!beats&&Array.isArray(row.words)){
+      const words=row.words??(role.text?estimate(role.text,start,end):null);
+      const shapes=beats?(row.shapes??[]):[];
+      if(!beats&&Array.isArray(words)){
         beats=[];
-        for(const word of row.words){
+        for(const word of words){
           const a=word.s??word.start,b=word.e??word.end;
           if(![a,b].every(Number.isFinite)||b<=a||a<start-1e-6||b>end+1e-6)
             throw RangeError('Word outside turn at line '+i);
-          const vowels=String(word.w??word.text??word.word??'').toLocaleLowerCase('tr-TR').match(/[aeıioöuü]/g)??['a'];
-          const step=(b-a)/vowels.length;
-          vowels.forEach((v,j)=>beats.push([a-start+(j+.5)*step,Math.min(.115,.47*step),
-            'ae'.includes(v)?40:'oöuü'.includes(v)?29:22]));
+          const sounds=vowels(word.w??word.text??word.word??'');
+          const step=(b-a)/sounds.length;
+          sounds.forEach((v,j)=>{
+            shapes.push(v);
+            beats.push([a-start+(j+.5)*step,Math.min(.115,.47*step),
+              'ae'.includes(v)?40:'oöuü'.includes(v)?29:22]);
+          });
         }
       }
-      turns.push({actor,start:start-origin,duration:end-start,action,to,beats});
+      turns.push({actor,start:start-origin,duration:end-start,action,to,beats,shapes,reaction});
     }
     return turns;
   }
-  function compile({count=2,turns,inner=false,tone=0}){
-    if(![0,1,2,3].includes(tone)||!Number.isInteger(count)||count<2||count>5||(inner&&count!==2)||!Array.isArray(turns)||!turns.length)
+  function compile({count=2,turns,inner=false,tone=0,trackEnd=0}){
+    if(![0,1,2,3].includes(tone)||!Number.isInteger(count)||count<2||count>5||(inner&&count!==2)||!Array.isArray(turns)||
+       !Number.isFinite(trackEnd)||trackEnd<0||(!turns.length&&!trackEnd))
       throw RangeError('Expected two to five actors and ordered turns');
     let end=0;
-    const lines=turns.map(({actor,start,duration,action='explain',beats,to},i)=>{
+    const lines=turns.map(({actor,start,duration,action='explain',beats,to,shapes=[],reaction},i)=>{
       if(!Number.isInteger(actor)||actor<0||actor>=count||![start,duration].every(Number.isFinite)||
-         start<end-1e-8||duration<.2||!actions.includes(action)||
+         start<end-1e-8||duration<=0||!actions.includes(action)||
          (to!=null&&(!Number.isInteger(to)||to===actor||to<0||to>=count)))
         throw RangeError('Invalid speaker or turn '+i);
       if(beats!==undefined&&(!Array.isArray(beats)||beats.some(q=>!Array.isArray(q)||q.length!==3||
         !q.every(Number.isFinite)||q[1]<=0||q[0]<q[1]||q[0]+q[1]>duration+1e-9||q[2]<0||q[2]>55)))
         throw RangeError('Invalid syllable in turn '+i);
+      if(!Array.isArray(shapes)||(shapes.length&&shapes.length!==beats?.length)||
+         shapes.some(s=>typeof s!=='string'||!/^[aeıioöuü]$/.test(s)))throw RangeError('Invalid vowel track');
       end=start+duration;
-      const clip={action,actor:0,start:0,count:duration*30,beats:beats?.map(v=>v.slice())};
-      return {actor,start,end,to:to??(actor===0?1:0),timeline:{clips:[clip],frames:clip.count}};
+      return {actor,start,end,action,to,reaction,beats:beats?.map((b,j)=>[...b,shapes[j]])};
     });
-    return {count,inner,lines,duration:end,tone};
+    return {count,inner,lines:StickConversation.prepare(lines),duration:Math.max(end,trackEnd),tone};
   }
-  function sample(plan,t){
-    if(!Number.isFinite(t))throw RangeError('Invalid cast time');
-    const {count,lines}=plan;
-    const line=lines.find(q=>q.start<=t&&t<q.end);
-    const pose=StickSocial.sample((line??lines[0]).timeline,line?t-line.start:0);
-    const actors=Array.from({length:count},(_,i)=>{
-      const speaking=i===line?.actor,slot=speaking?0:1;
-      // Stagger listeners inside each turn while preserving the boundary poses.
-      let base=pose.pair[slot];
-      if(line&&!speaking&&count>2){
-        const u=(t-line.start)/(line.end-line.start);
-        const skew=(.094-.039*i)*Math.sin(Math.PI*u)**2;
-        base=StickSocial.sample(line.timeline,(u+skew)*(line.end-line.start)).pair[1];
+  const sample=StickConversation.sample;
+  // Each pair must be in frame for its entire exchange. Start widening
+  // ahead of the next turn and hold the previous pair through the handoff.
+  function framing(plan,{x=540,y=1340,s=1600/plan.count,flip=1}={}){
+    const slot=i=>x+flip*(i-(plan.count-1)/2)*.61*s;
+    const margin=1.12,events=new Map(),active=new Set(),keys=[];
+    for(const line of plan.lines){
+      for(const at of [line.start-margin,line.end+margin]){
+        if(!events.has(at))events.set(at,[]);
+        events.get(at).push(line);
       }
-      const face={...base.face,acting:base.face.acting.slice()};
-      const flip=i<(count/2)?1:-1;
-      let gaze=.52*flip;
-      for(const q of lines){
-        const delay=i===q.actor?-.09:.06+.025*i;
-        if(t<q.start+delay)continue;
-        const who=i===q.actor?q.to:q.actor;
-        gaze=lerp(gaze,.9*Math.sign(who-i),smooth((t-q.start-delay)/.18));
+    }
+    let previous=[1,540,960];
+    for(const at of [...events.keys()].sort((a,b)=>a-b)){
+      for(const line of events.get(at)){
+        if(active.has(line))active.delete(line);
+        else active.add(line);
       }
-      face.look=[gaze*flip,plan.inner?(i ? .42:-.17):face.look[1]];
-      face.yaw=face.look[0]*.64;
-      if(!speaking)face.acting[8]=0;
-      const cycle=(Math.max(t,0)+i*.61)%3.3;
-      face.blink=Math.max(face.blink??0,cycle>2.9&&cycle<3.06?Math.sin(Math.PI*(cycle-2.9)/.16)**2:0);
-      const tone=speaking&&i===0?plan.tone:0;
-      const emphasis=tone?Math.sin(Math.PI*(t-line.start)/(line.end-line.start))**2:0;
-      if(tone){
-        const mood=StickAct.face(0,[[0,['calm','doubt','angry','focus'][tone],0]]);
-        for(let j=0;j<8;j++)face.acting[j]=lerp(face.acting[j],mood.acting[j],emphasis);
-        if(tone===1){face.look[1]+=.62*emphasis;face.yaw-=.74*emphasis}
+      const marks=[...active].flatMap(q=>[slot(q.actor),slot(q.to)]);
+      const left=Math.min(...marks),right=Math.max(...marks);
+      const z=active.size?clamp(1080/(right-left+.72*s),1,2.5):1;
+      const cx=active.size?clamp((left+right)/2,540/z,1080-540/z):540;
+      const cy=clamp(y-.55*s,960/z,1920-960/z);
+      // Blend screen transforms directly so even overlapping moves stay in bounds.
+      const next=[z,cx*z,cy*z];
+      keys.push({at,delta:next.map((v,i)=>v-previous[i])});
+      previous=next;
+    }
+    return t=>{
+      let zoom=1,dx=540,dy=960;
+      for(const {at,delta} of keys){
+        if(t<at-margin)break;
+        const u=clamp(.5+(t-at)/(2*margin)),w=u*u*(3-2*u);
+        zoom+=delta[0]*w;dx+=delta[1]*w;dy+=delta[2]*w;
       }
-      const nod=line&&!speaking ? .064*Math.sin(6*(t-line.start)-.41*i)*Math.sin(Math.PI*(t-line.start)/(line.end-line.start))**2:0;
-      return {flip,pose:{...base,face,tilt:base.tilt+nod+emphasis*[0,.15,-.13,-.035][tone]}};
-    });
-    return {speaker:line?.actor??null,actors};
+      return {cx:dx/zoom,cy:dy/zoom,zoom};
+    };
   }
   function style(i,face){
     const col=palette[i],out={hat:'none',cols:[col,col],belt:false};
@@ -134,15 +157,20 @@ const StickCast=(()=>{
       }
       const design=small?{hat:'none',belt:false,shadow:false,cols:['#854db3','#a678ce']}:style(i,pose.face);
       cast.push(drawActor(c,{...design,...actors[i],s:small?s*.295:s,x:ix,y:iy,
-        t,flip:flip*dir,sequence:'social',partner:false,physics:{pair:[pose]},
+        t,flip:flip*dir,sequence:'conversation',physics:{pose},
         hand(ctx,k,end){
           ctx.save();ctx.translate(...end);ctx.rotate(-pose.lean);ctx.scale(.001,.001);
-          const p=pose.props;
-          if(k==='R')StickMeet.palm(ctx,p);else StickStage.hand(ctx,.83,-.35);
+          const h=pose.props.hands[k];
+          if(k==='L')ctx.scale(-1,1);
+          ctx.rotate(h.turn);
+          const point=clamp(h.point);
+          if(point>0)for(const [width,color] of [[22,INK],[12,'#fff5d9']])
+            line(ctx,-10,-12,-10,-12-70*point,width,color);
+          StickStage.hand(ctx,lerp(h.grip,1,point));
           ctx.restore();
         }}));
     }
     return {cast,speaker:state.speaker};
   }
-  return Object.freeze({fromLines,compile,sample,draw});
+  return Object.freeze({fromLines,compile,sample,framing,draw});
 })();

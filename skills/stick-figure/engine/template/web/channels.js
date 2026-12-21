@@ -21,7 +21,7 @@ const StickChannels=(()=>{
   function compile(id,options={}){
     if(!Object.hasOwn(profiles,id))throw RangeError('Unknown channel '+id);
     const [kind,base,accent]=profiles[id],o={...options};
-    let duration=o.duration??3,cues={},desk,pickup,cast,offset=0,clock,call;
+    let duration=o.duration??3,cues={},desk,pickup,cast,camera,offset=0,clock,call;
     if(o.callBeats!==undefined&&kind!=='phone')throw RangeError('Only a phone shot accepts callBeats');
     let staging;
     const pitch=id==='K01'&&o.pitch?StickPitch.compile(o.pitch):null;
@@ -84,12 +84,15 @@ const StickChannels=(()=>{
       }
       const count=kind==='meeting'?5:2;
       const actions=kind==='take'?['shrug','point','explain']:['ask','explain','shrug','point','laugh'];
-      const speech=o.speech;
+      const speech=o.turns==null?o.speech:null;
       const turns=o.turns??(speech?StickCast.fromLines(speech.roles,speech.lines,speech.voices,speech):undefined)??Array.from({length:count},(_,actor)=>({actor,start:actor*1.8,duration:1.65,
         action:kind==='take'?(actor?'ask':actions[o.take-1]):actions[actor]}));
       if(!Array.isArray(turns))throw RangeError('Invalid turns');
+      const last=speech?.lines.at(-1);
+      const trackEnd=last?(last.end??last.e)-(speech.origin??0):0;
       cast=StickCast.compile({turns:turns.map(v=>({...v,action:v.action??(kind==='take'&&v.actor===0?actions[o.take-1]:'explain')})),
-        count,inner:kind==='inner',tone:kind==='take'?o.take:0});
+        count,trackEnd,inner:kind==='inner',tone:kind==='take'?o.take:0});
+      if(kind==='meeting'&&o.follow)camera=StickCast.framing(cast,o.cast);
       duration=o.duration??offset+cast.duration+.2;
       if(duration<cast.duration+offset)throw RangeError('Speech exceeds shot duration');
       cues.turns=cast.lines.map(l=>l.start+offset);
@@ -129,12 +132,17 @@ const StickChannels=(()=>{
       }
       if(kind==='rescue')state.color=ease(clamp((u-.57)/.32));
       if(cast)state.speaker=t<offset?null:cast.lines.find(l=>state.local>=l.start&&state.local<l.end)?.actor??null;
+      if(camera)state.camera=camera(state.local);
       return state;
     }
     function draw(c,time,scene){
       const q=sample(time);
       c.save();
       try{
+        if(q.camera){
+          const {cx,cy,zoom}=q.camera;
+          c.translate(540,960);c.scale(zoom,zoom);c.translate(-cx,-cy);
+        }
         if(!scene)StickChannelArt.background(c,q,o);
         else{c.save();try{scene(c,q.source,q)}finally{c.restore()}}
         const style={x:o.actor?.flip===-1?700:380,y:1350,s:795,cols:[accent,accent],...staging,...o.actor};

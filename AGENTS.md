@@ -11,7 +11,7 @@ Bu klasör bağımsız bir animasyon projesidir. Komutları repo kökünden çal
 
 ## Kanal kodu
 
-K01–K20 kodu veya bölüm kimliği verildiğinde önce [kanal hareketlerine](skills/stick-figure/channels.md) bak. Koda uyan plan için `StickChannels.compile` kullan. Hareketi senaryonun uygun yerine yerleştir. Olay zamanlarını `plan.cues` üzerinden al. K13, K19 ve K20 için rol ve zaman satırlarını eşleştir. Anlatıcıyı görünür bir karaktere atama.
+K01–K20 kodu veya bölüm kimliği verildiğinde önce [kanal hareketlerine](skills/stick-figure/channels.md) bak. Koda uyan plan için `StickChannels.compile` kullan. Hareketi senaryonun uygun yerine yerleştir. Olay zamanlarını `plan.cues` üzerinden al. K13, K19 ve K20 için rol ve zaman satırlarını eşleştir. Anlatıcıyı görünür bir karaktere atama. Konuşanın rol satırında `to` ile baktığı kişiyi, `reaction` ile o kişinin tepkisini seç. K19'da ikiliyi yakından izlemek için `follow:true` kullan.
 
 K02, K03, K04, K08 ve K18'de yürüyüşle masa başı eylemini birleştirirken `approach` kullan. Kalem, mühür veya tokmak masadan alınacaksa karakter zaten yerindeyken `approach:{steps:0}` seç. İstenen temasları `at` ile plan zamanına bağla. Telefon konuşmasında `callBeats` için 0 ekrandaki kişi, 1 karşı taraftır.
 

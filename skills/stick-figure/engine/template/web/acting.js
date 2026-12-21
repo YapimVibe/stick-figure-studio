@@ -26,7 +26,7 @@ const StickAct = (() => {
     tired:    [41,20,.52,-13, .23, 5, 30,  8,  7, .07, 2,0]
   };
   function face(t,keys,look=[0,0],blink=0) {
-    let values=faces.calm;
+    let values=faces.calm.slice();
     for(const [at,name,duration=.18] of keys) {
       if(!Object.hasOwn(faces,name)) throw Error('Unknown expression '+name);
       if(t<at) break;
@@ -64,7 +64,7 @@ const StickAct = (() => {
     }
     c.translate(turn*.85+skew,77-open*.23);
     // Round the lips for surprise. The inner curve turns down in fear.
-    const round=clamp((open-24)/27)*clamp((42-w)/16);
+    const round=f.round??(clamp((open-24)/27)*clamp((42-w)/16));
     const corner=drop+round*open*.44;
     function lips() {
       c.beginPath();c.moveTo(-w,corner);
