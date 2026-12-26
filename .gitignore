@@ -19,3 +19,14 @@ dist/
 # Optional hybrid renderer generated artifacts
 hybrid/src/generated/
 hybrid/out/
+
+# Generated narration and audio stay local (existing tracked assets are preserved)
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.wma
+*.aiff
