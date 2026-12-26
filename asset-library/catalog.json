@@ -1,0 +1,1741 @@
+{
+  "schemaVersion": 2,
+  "assets": [
+    {
+      "id": "location.bridge-town",
+      "category": "location",
+      "name": "1831 Broughton köprüsü ve kasaba",
+      "source": "hybrid/src/bridge/world.ts",
+      "api": "createBridgeLocation",
+      "tags": [
+        "köprü",
+        "kasaba",
+        "nehir",
+        "şehir",
+        "town",
+        "bridge",
+        "19. yüzyıl"
+      ],
+      "quality": "reference-tested",
+      "notes": "Orijinal örnek referansı; kamera, ışık ve fizik hazır. Kendi hikâyende konumları uyarlamalısın.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.hanoi-street",
+      "category": "location",
+      "name": "1902 Hanoi sokak ve kolonyal mahalle",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "createHanoiLocation",
+      "tags": [
+        "sokak",
+        "şehir",
+        "hanoi",
+        "mahalle",
+        "street",
+        "market",
+        "pazar"
+      ],
+      "quality": "prototype",
+      "notes": "K09-03 testinde kullanıldı; kullanıcı temel çizimleri fazla düz buldu. Yeni filmde birebir kalite kontrolü ve görsel geliştirme gerekli.",
+      "license": "project-original / MIT base",
+      "variant": "street",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.hanoi-sewer",
+      "category": "location",
+      "name": "Taş kemerli kanalizasyon",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "createHanoiLocation",
+      "tags": [
+        "kanalizasyon",
+        "tünel",
+        "su",
+        "sewer"
+      ],
+      "quality": "prototype",
+      "notes": "K09-03 testinde kullanıldı; kullanıcı temel çizimleri fazla düz buldu. Yeni filmde birebir kalite kontrolü ve görsel geliştirme gerekli.",
+      "license": "project-original / MIT base",
+      "variant": "sewer",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.hanoi-office",
+      "category": "location",
+      "name": "Belediye / ödül ödeme ofisi",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "createHanoiLocation",
+      "tags": [
+        "ofis",
+        "belediye",
+        "masa",
+        "kasa",
+        "office",
+        "mahkeme"
+      ],
+      "quality": "prototype",
+      "notes": "K09-03 testinde kullanıldı; kullanıcı temel çizimleri fazla düz buldu. Yeni filmde birebir kalite kontrolü ve görsel geliştirme gerekli.",
+      "license": "project-original / MIT base",
+      "variant": "office",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.hanoi-farm",
+      "category": "location",
+      "name": "Ahşap depo / ahır",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "createHanoiLocation",
+      "tags": [
+        "ahır",
+        "depo",
+        "barn",
+        "farm",
+        "çiftlik"
+      ],
+      "quality": "prototype",
+      "notes": "K09-03 testinde kullanıldı; kullanıcı temel çizimleri fazla düz buldu. Yeni filmde birebir kalite kontrolü ve görsel geliştirme gerekli.",
+      "license": "project-original / MIT base",
+      "variant": "farm",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.civilian",
+      "category": "character",
+      "name": "Kasabalı sivil",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "townsfolk",
+      "tags": [
+        "sivil",
+        "insan",
+        "adam",
+        "kadın",
+        "townsfolk"
+      ],
+      "quality": "reference-tested",
+      "notes": "Orijinal referansın yüz, kıyafet, yan/ön görünüm ve mimik sistemi.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.rifleman",
+      "category": "character",
+      "name": "Tarihî üniformalı asker",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "soldier",
+      "tags": [
+        "asker",
+        "üniforma",
+        "tarih",
+        "soldier"
+      ],
+      "quality": "reference-tested",
+      "notes": "Orijinal referansın yüz, kıyafet, yan/ön görünüm ve mimik sistemi.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.officer",
+      "category": "character",
+      "name": "Subay",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "OFFICER",
+      "tags": [
+        "subay",
+        "komutan",
+        "officer"
+      ],
+      "quality": "reference-tested",
+      "notes": "Orijinal referansın yüz, kıyafet, yan/ön görünüm ve mimik sistemi.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.child",
+      "category": "character",
+      "name": "Çocuk",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "KID",
+      "tags": [
+        "çocuk",
+        "kid"
+      ],
+      "quality": "reference-tested",
+      "notes": "Orijinal referansın yüz, kıyafet, yan/ön görünüm ve mimik sistemi.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.parent",
+      "category": "character",
+      "name": "Ebeveyn",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "PARENT",
+      "tags": [
+        "anne",
+        "baba",
+        "parent"
+      ],
+      "quality": "reference-tested",
+      "notes": "Orijinal referansın yüz, kıyafet, yan/ön görünüm ve mimik sistemi.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.hanoi-clerk",
+      "category": "character",
+      "name": "Memur",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "actorTex",
+      "tags": [
+        "memur",
+        "işçi",
+        "ofis",
+        "clerk"
+      ],
+      "quality": "prototype",
+      "notes": "Görsel detay ve oyunculuk iyileştirilmeli. Mevcut kıyafet ve yüz varyantı yeniden kullanılabilir.",
+      "license": "project-original / MIT base",
+      "variant": "clerk",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.hanoi-worker",
+      "category": "character",
+      "name": "Mavi ceketli işçi",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "actorTex",
+      "tags": [
+        "işçi",
+        "köylü",
+        "worker"
+      ],
+      "quality": "prototype",
+      "notes": "Görsel detay ve oyunculuk iyileştirilmeli. Mevcut kıyafet ve yüz varyantı yeniden kullanılabilir.",
+      "license": "project-original / MIT base",
+      "variant": "worker",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.hanoi-worker2",
+      "category": "character",
+      "name": "Kahverengi ceketli işçi",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "actorTex",
+      "tags": [
+        "işçi",
+        "tüccar",
+        "worker"
+      ],
+      "quality": "prototype",
+      "notes": "Görsel detay ve oyunculuk iyileştirilmeli. Mevcut kıyafet ve yüz varyantı yeniden kullanılabilir.",
+      "license": "project-original / MIT base",
+      "variant": "worker2",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.hanoi-inspector",
+      "category": "character",
+      "name": "Müfettiş",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "actorTex",
+      "tags": [
+        "memur",
+        "müfettiş",
+        "inspector"
+      ],
+      "quality": "prototype",
+      "notes": "Görsel detay ve oyunculuk iyileştirilmeli. Mevcut kıyafet ve yüz varyantı yeniden kullanılabilir.",
+      "license": "project-original / MIT base",
+      "variant": "inspector",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.hanoi-woman",
+      "category": "character",
+      "name": "Yeşil kıyafetli kadın",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "actorTex",
+      "tags": [
+        "kadın",
+        "sivil",
+        "woman"
+      ],
+      "quality": "prototype",
+      "notes": "Görsel detay ve oyunculuk iyileştirilmeli. Mevcut kıyafet ve yüz varyantı yeniden kullanılabilir.",
+      "license": "project-original / MIT base",
+      "variant": "woman",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.hanoi-child",
+      "category": "character",
+      "name": "Kep takan çocuk",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "actorTex",
+      "tags": [
+        "çocuk",
+        "kid"
+      ],
+      "quality": "prototype",
+      "notes": "Görsel detay ve oyunculuk iyileştirilmeli. Mevcut kıyafet ve yüz varyantı yeniden kullanılabilir.",
+      "license": "project-original / MIT base",
+      "variant": "child",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.rat",
+      "category": "character",
+      "name": "Sıçan / fare",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "ratTex",
+      "tags": [
+        "sıçan",
+        "fare",
+        "kemirgen",
+        "rat",
+        "mouse",
+        "hayvan"
+      ],
+      "quality": "prototype",
+      "notes": "Kuyruklu/kuyruksuz varyant, 10 fazlı koşma. Çizim ve hareket iyileştirilmeli.",
+      "license": "project-original / MIT base",
+      "variant": "tail true/false",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.walk",
+      "category": "motion",
+      "name": "Yürüme / dolaşma",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodySide",
+      "tags": [
+        "yürümek",
+        "yürüme",
+        "walk",
+        "stroll"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.march",
+      "category": "motion",
+      "name": "Uygun adım yürüyüş",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodySide",
+      "tags": [
+        "asker",
+        "march",
+        "yürüme",
+        "adım"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.stand",
+      "category": "motion",
+      "name": "Duruş",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodyFront",
+      "tags": [
+        "durmak",
+        "duruş",
+        "stand"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.sit",
+      "category": "motion",
+      "name": "Oturma",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodyFront",
+      "tags": [
+        "oturmak",
+        "oturma",
+        "sit"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.fall",
+      "category": "motion",
+      "name": "Düşme",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodyFront",
+      "tags": [
+        "düşmek",
+        "düşme",
+        "fall"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.wave",
+      "category": "motion",
+      "name": "El sallama",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodyFront",
+      "tags": [
+        "el",
+        "el sallama",
+        "wave",
+        "selam"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.blink",
+      "category": "motion",
+      "name": "Göz kırpma",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodyFront",
+      "tags": [
+        "göz",
+        "mimik",
+        "blink"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.face",
+      "category": "motion",
+      "name": "Yüz ifadeleri",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "bodyFront",
+      "tags": [
+        "mimik",
+        "yüz",
+        "gülmek",
+        "gülümseme",
+        "şaşırma",
+        "korku",
+        "sinir",
+        "ifade",
+        "emotion",
+        "face"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.swing",
+      "category": "motion",
+      "name": "Salıncak hareketi",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "swingKid",
+      "tags": [
+        "salıncak",
+        "sallanma",
+        "swing"
+      ],
+      "quality": "reference-tested",
+      "notes": "Referans animasyon. Tavır ve fizik, sahnenin bağlamına göre uyarlanmalı.",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.rat-scurry",
+      "category": "motion",
+      "name": "Sıçanın koşması",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "ratTex",
+      "tags": [
+        "fare",
+        "sıçan",
+        "koşu",
+        "scurry"
+      ],
+      "quality": "prototype",
+      "notes": "Fazlı hareket var; ayak teması ve daha canlı oyunculuk geliştirilmeli.",
+      "license": "project-original / MIT base",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-coin-pile",
+      "category": "prop",
+      "name": "Madeni para yığını",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "para",
+        "madeni para",
+        "sikke",
+        "coin"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "coin-pile",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-street-coins",
+      "category": "prop",
+      "name": "Yerdeki madeni paralar",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "para",
+        "sikke",
+        "coin"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "street-coins",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-exchange-coins",
+      "category": "prop",
+      "name": "Elden ödeme para grubu",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "para",
+        "ödeme",
+        "coin"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "exchange-coins",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-tail-bundle",
+      "category": "prop",
+      "name": "İp görünümlü kuyruk demeti",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "kuyruk",
+        "ip",
+        "demet"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "tail-bundle",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-reward-poster",
+      "category": "prop",
+      "name": "Ödül ilanı",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "poster",
+        "ilan",
+        "tabela",
+        "ödül"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "reward-poster",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-poster-cancel-cross",
+      "category": "prop",
+      "name": "İptal işareti",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "iptal",
+        "çarpı",
+        "cancel"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "poster-cancel-cross",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-ledger",
+      "category": "prop",
+      "name": "Kayıt defteri",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "defter",
+        "kayıt",
+        "ledger",
+        "kitap"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "ledger",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-crates",
+      "category": "prop",
+      "name": "Ahşap kasalar ve kafes",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "ahşap",
+        "kasa",
+        "kafes",
+        "crate"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "crates",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-coin-plate",
+      "category": "prop",
+      "name": "Madeni para / yuvarlak tabak",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "para",
+        "sikke",
+        "tabak"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "coin-plate",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hanoi-sewer-water",
+      "category": "prop",
+      "name": "Kanalizasyon suyu",
+      "source": "hybrid/src/hanoi/World.ts",
+      "api": "cloneHanoiProp",
+      "tags": [
+        "su",
+        "kanalizasyon",
+        "water"
+      ],
+      "quality": "prototype",
+      "notes": "Hazır 3D sahne nesnesi; yeniden çizmek yerine klonlanabilir, gerekiyorsa yeni kalite sürümü eklenir.",
+      "license": "project-original / MIT base",
+      "variant": "sewer-water",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.house",
+      "category": "prop",
+      "name": "Boyanmış 3D ev",
+      "source": "hybrid/src/bridge/build.ts",
+      "api": "house",
+      "tags": [
+        "ev",
+        "bina",
+        "house",
+        "mekan"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.town-prop",
+      "category": "prop",
+      "name": "Kasaba aksesuarı / bitki / fener",
+      "source": "hybrid/src/bridge/build.ts",
+      "api": "prop",
+      "tags": [
+        "bitki",
+        "ağaç",
+        "fener",
+        "bayrak",
+        "prop"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.chain",
+      "category": "prop",
+      "name": "Zincir / bağlantı",
+      "source": "hybrid/src/bridge/build.ts",
+      "api": "Strand",
+      "tags": [
+        "zincir",
+        "demir",
+        "chain",
+        "bağlantı"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.sign",
+      "category": "prop",
+      "name": "Boyanmış tabela",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxSign",
+      "tags": [
+        "tabela",
+        "işaret",
+        "sign"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.plank",
+      "category": "prop",
+      "name": "Tahta",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxPlank",
+      "tags": [
+        "tahta",
+        "odun",
+        "wood"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.drum",
+      "category": "prop",
+      "name": "Davul",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxDrum",
+      "tags": [
+        "davul",
+        "drum"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.facade",
+      "category": "material",
+      "name": "Bina cephesi",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "facadeHD",
+      "tags": [
+        "bina",
+        "duvar",
+        "cephe"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.roof",
+      "category": "material",
+      "name": "Çatı yüzeyi",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "roofHD",
+      "tags": [
+        "çatı",
+        "kiremit"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.stone",
+      "category": "material",
+      "name": "Taş doku",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "stoneHD",
+      "tags": [
+        "taş",
+        "duvar"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.cobble",
+      "category": "material",
+      "name": "Arnavut kaldırımı",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "cobbleHD",
+      "tags": [
+        "zemin",
+        "yol",
+        "sokak",
+        "kaldırım"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.planks",
+      "category": "material",
+      "name": "Ahşap zemin",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "planksHD",
+      "tags": [
+        "tahta",
+        "ahşap",
+        "zemin"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.beam",
+      "category": "material",
+      "name": "Ahşap kiriş",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "beamHD",
+      "tags": [
+        "kiriş",
+        "ahşap"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.grass",
+      "category": "material",
+      "name": "Çimen",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "grassHD",
+      "tags": [
+        "çimen",
+        "ot",
+        "tarla"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.water",
+      "category": "material",
+      "name": "Su dalga dokusu",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "waterNear",
+      "tags": [
+        "su",
+        "nehir",
+        "dalga"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.cloud",
+      "category": "material",
+      "name": "Gökyüzü bulutu",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "cloudHD",
+      "tags": [
+        "bulut",
+        "gökyüzü"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "material.chain",
+      "category": "material",
+      "name": "Demir zincir dokusu",
+      "source": "hybrid/src/bridge/paint.ts",
+      "api": "chainHD",
+      "tags": [
+        "zincir",
+        "metal"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.splash",
+      "category": "effect",
+      "name": "Su sıçraması",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxSplash",
+      "tags": [
+        "su",
+        "sıçrama",
+        "splash"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.puff",
+      "category": "effect",
+      "name": "Toz/duman pufu",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxPuff",
+      "tags": [
+        "toz",
+        "duman",
+        "puff"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.burst",
+      "category": "effect",
+      "name": "Çarpma efekti",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxBurst",
+      "tags": [
+        "çarpma",
+        "vurgu",
+        "burst"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.stars",
+      "category": "effect",
+      "name": "Şaşkınlık yıldızları",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxStars",
+      "tags": [
+        "şaşkınlık",
+        "yıldız"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.contact",
+      "category": "effect",
+      "name": "Temas gölgesi",
+      "source": "hybrid/src/bridge/toon.ts",
+      "api": "fxContact",
+      "tags": [
+        "gölge",
+        "temas",
+        "shadow"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.ink",
+      "category": "effect",
+      "name": "Kenar çizgisi post efekti",
+      "source": "hybrid/src/bridge/ink.ts",
+      "api": "InkPass",
+      "tags": [
+        "kontur",
+        "çizgi",
+        "ink"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.lens",
+      "category": "effect",
+      "name": "Lens derinliği",
+      "source": "hybrid/src/bridge/lensblur.ts",
+      "api": "LensBlur",
+      "tags": [
+        "kamera",
+        "odak",
+        "blur",
+        "depth"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.grade",
+      "category": "effect",
+      "name": "Renk düzenleme",
+      "source": "hybrid/src/bridge/grade.ts",
+      "api": "GradeEffect",
+      "tags": [
+        "renk",
+        "ışık",
+        "grade"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "effect.camera",
+      "category": "effect",
+      "name": "Kamera geçişleri / kaydırma",
+      "source": "hybrid/src/bridge/story.ts",
+      "api": "camAt",
+      "tags": [
+        "kamera",
+        "geçiş",
+        "kamera hareketi"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "three-remotion",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-walk-run",
+      "category": "motion",
+      "name": "Ayak temaslı yürüyüş ve koşu",
+      "source": "skills/stick-figure/engine/template/web/locomotion.js",
+      "api": "StickMotion.pose",
+      "tags": [
+        "yürüme",
+        "koşu",
+        "walk",
+        "run",
+        "gait",
+        "ayak"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-directed-expression",
+      "category": "motion",
+      "name": "Yönetmen mimikleri, bakış ve poz",
+      "source": "skills/stick-figure/engine/template/web/acting.js",
+      "api": "StickAct.face",
+      "tags": [
+        "mimik",
+        "yüz",
+        "bakış",
+        "face",
+        "emotion"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-continuous-scene",
+      "category": "motion",
+      "name": "Kesintisiz çok karakterli eylem planı",
+      "source": "skills/stick-figure/engine/template/web/stage-scene.js",
+      "api": "StickScene.compile",
+      "tags": [
+        "sahne",
+        "yürümek",
+        "konuşma",
+        "teslim",
+        "scene",
+        "continuity",
+        "handoff"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-pickup",
+      "category": "motion",
+      "name": "Masadan al, incele, bırak",
+      "source": "skills/stick-figure/engine/template/web/pickup.js",
+      "api": "StickPickup.draw",
+      "tags": [
+        "almak",
+        "nesne",
+        "masa",
+        "eşya",
+        "tutmak",
+        "pickup"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-delivery",
+      "category": "motion",
+      "name": "İki karakter arasında eşya teslimi",
+      "source": "skills/stick-figure/engine/template/web/delivery.js",
+      "api": "StickDelivery.draw",
+      "tags": [
+        "teslim",
+        "vermek",
+        "mektup",
+        "paket",
+        "handoff",
+        "contact"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-social",
+      "category": "motion",
+      "name": "Sosyal etkileşim, tokalaşma ve selam",
+      "source": "skills/stick-figure/engine/template/web/social.js",
+      "api": "StickMeet.draw",
+      "tags": [
+        "tokalaşma",
+        "sarılma",
+        "omuz",
+        "selam",
+        "giriş",
+        "social"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-conversation",
+      "category": "motion",
+      "name": "Konuşma, hece ve dudak hareketi",
+      "source": "skills/stick-figure/engine/template/web/conversation.js",
+      "api": "StickConversation.speech",
+      "tags": [
+        "konuşma",
+        "dudak",
+        "diyalog",
+        "speech",
+        "lip-sync"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-daily",
+      "category": "motion",
+      "name": "Günlük eylemler, oturma ve yardım",
+      "source": "skills/stick-figure/engine/template/web/daily.js",
+      "api": "drawDailyStick",
+      "tags": [
+        "oturmak",
+        "yardım",
+        "günlük",
+        "daily"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-ring",
+      "category": "motion",
+      "name": "Spor, gard ve ayak hareketleri",
+      "source": "skills/stick-figure/engine/template/web/ring.js",
+      "api": "StickRing.draw",
+      "tags": [
+        "spor",
+        "ring",
+        "hareket"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-stunts",
+      "category": "motion",
+      "name": "Tökezleme, sıçrama, basamak ve dönüş",
+      "source": "skills/stick-figure/engine/template/web/stunts.js",
+      "api": "StickStunts.draw",
+      "tags": [
+        "tökezleme",
+        "sıçrama",
+        "düşme",
+        "basamak",
+        "merdiven",
+        "dönüş"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-sequence",
+      "category": "motion",
+      "name": "Kesintisiz zamanlı pozlar",
+      "source": "skills/stick-figure/engine/template/web/sequence.js",
+      "api": "StickSequence.pose",
+      "tags": [
+        "poz",
+        "hareket",
+        "timing",
+        "sequence"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-desk",
+      "category": "motion",
+      "name": "Masa başı yazı ve mühür eylemleri",
+      "source": "skills/stick-figure/engine/template/web/desk.js",
+      "api": "StickDesk.sample",
+      "tags": [
+        "masa",
+        "yazı",
+        "kalem",
+        "mühür",
+        "office",
+        "desk"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-physics",
+      "category": "motion",
+      "name": "Katı cisim temas fiziği",
+      "source": "skills/stick-figure/engine/template/web/rigid.js",
+      "api": "StickWorld.bake",
+      "tags": [
+        "fizik",
+        "domino",
+        "denge",
+        "çarpışma",
+        "physics"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-camera",
+      "category": "motion",
+      "name": "Oyuncu takibi ve sinema kamera",
+      "source": "skills/stick-figure/engine/template/web/cinema.js",
+      "api": "StickCamera.bake",
+      "tags": [
+        "kamera",
+        "takip",
+        "camera"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.legacy-channel-plans",
+      "category": "motion",
+      "name": "20 kanal için mevcut eylemler",
+      "source": "skills/stick-figure/engine/template/web/channels.js",
+      "api": "StickChannels.compile",
+      "tags": [
+        "kanal",
+        "20 kanal",
+        "production"
+      ],
+      "quality": "reference-tested",
+      "notes": "Eski 2D motorunun testli kaynak kodu; hibrit işlem hattında yalnız StickScene planı ve ilgili eylemleri doğrudan entegre edildi, diğer API’ler eski 2D projelerde kullanılabilir.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-letter",
+      "category": "prop",
+      "name": "Mühürlü mektup",
+      "source": "skills/stick-figure/engine/template/web/pickup.js",
+      "api": "StickPickup.object",
+      "tags": [
+        "mektup",
+        "zarf",
+        "letter",
+        "envelope"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-parcel",
+      "category": "prop",
+      "name": "Kutu / hediye paketi",
+      "source": "skills/stick-figure/engine/template/web/pickup.js",
+      "api": "StickPickup.object",
+      "tags": [
+        "paket",
+        "kutu",
+        "hediye",
+        "package",
+        "parcel"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-vial",
+      "category": "prop",
+      "name": "İksir şişesi ve sıvı",
+      "source": "skills/stick-figure/engine/template/web/pickup.js",
+      "api": "StickPickup.object",
+      "tags": [
+        "şişe",
+        "sıvı",
+        "vial",
+        "bottle"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-glass",
+      "category": "prop",
+      "name": "Su bardağı",
+      "source": "skills/stick-figure/engine/template/web/pickup.js",
+      "api": "StickPickup.object",
+      "tags": [
+        "bardak",
+        "su",
+        "glass",
+        "cup"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-desk",
+      "category": "prop",
+      "name": "Masa ve çalışma araçları",
+      "source": "skills/stick-figure/engine/template/web/desk-art.js",
+      "api": "StickDeskArt.set",
+      "tags": [
+        "masa",
+        "çalışma",
+        "ofis",
+        "desk"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-daily",
+      "category": "prop",
+      "name": "Günlük yaşam eşyaları",
+      "source": "skills/stick-figure/engine/template/web/daily-props.js",
+      "api": "drawDailyStick",
+      "tags": [
+        "eşya",
+        "günlük",
+        "daily"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-workshop",
+      "category": "prop",
+      "name": "Atölye eşyaları ve makine dekoru",
+      "source": "skills/stick-figure/engine/template/web/workshop-art.js",
+      "api": "drawWorkshop",
+      "tags": [
+        "atölye",
+        "eşya",
+        "masa",
+        "workshop"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.legacy-harbor",
+      "category": "prop",
+      "name": "İskele ve liman dekoru",
+      "source": "skills/stick-figure/engine/template/web/harbor-art.js",
+      "api": "drawHarbor",
+      "tags": [
+        "liman",
+        "iskele",
+        "tekne",
+        "harbor"
+      ],
+      "quality": "reference-tested",
+      "notes": "",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.legacy-courier-workbench",
+      "category": "location",
+      "name": "İş tezgâhı ve oda",
+      "source": "hareket-prova/tezgah/stage.js",
+      "api": "StickPickup.draw",
+      "tags": [
+        "oda",
+        "atölye",
+        "tezgah",
+        "workbench"
+      ],
+      "quality": "reference-tested",
+      "notes": "2D prova ortamı; gerçek 3D versiyon olarak işaretlenmedi.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.legacy-harbor",
+      "category": "location",
+      "name": "İskele / liman",
+      "source": "hareket-prova/iskele/pier.js",
+      "api": "drawHarbor",
+      "tags": [
+        "iskele",
+        "liman",
+        "harbor"
+      ],
+      "quality": "reference-tested",
+      "notes": "2D prova ortamı; gerçek 3D versiyon olarak işaretlenmedi.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.legacy-station",
+      "category": "location",
+      "name": "İstasyon",
+      "source": "hareket-prova/istasyon/istasyon.js",
+      "api": "drawDailyStick",
+      "tags": [
+        "istasyon",
+        "station"
+      ],
+      "quality": "reference-tested",
+      "notes": "2D prova ortamı; gerçek 3D versiyon olarak işaretlenmedi.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.legacy-forest",
+      "category": "location",
+      "name": "Orman yolu",
+      "source": "hareket-prova/orman/orman.js",
+      "api": "StickSequence.pose",
+      "tags": [
+        "orman",
+        "forest"
+      ],
+      "quality": "reference-tested",
+      "notes": "2D prova ortamı; gerçek 3D versiyon olarak işaretlenmedi.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.legacy-ring",
+      "category": "location",
+      "name": "Spor salonu",
+      "source": "hareket-prova/ring/salon.js",
+      "api": "StickRing.draw",
+      "tags": [
+        "spor salonu",
+        "ring"
+      ],
+      "quality": "reference-tested",
+      "notes": "2D prova ortamı; gerçek 3D versiyon olarak işaretlenmedi.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "character.legacy-directed",
+      "category": "character",
+      "name": "Mimik ve rol kontrolleriyle çöp adam",
+      "source": "Stick-Figure-Director-Rig/director-rig.js",
+      "api": "drawDirectedStick",
+      "tags": [
+        "karakter",
+        "çöp adam",
+        "stick",
+        "oyuncu",
+        "insan",
+        "yüz"
+      ],
+      "quality": "reference-tested",
+      "notes": "Özgün eski karakter, hibrit katmanda değiştirilmeden kullanılıyor.",
+      "license": "MIT",
+      "engine": "stick-figure",
+      "version": "1.0.0"
+    },
+    {
+      "id": "location.hybrid-workroom",
+      "category": "location",
+      "name": "Dönem ofisi / mektup teslim odası (gerçek 3D)",
+      "source": "hybrid/src/hybrid/room.ts",
+      "api": "createCourierWorkroom",
+      "tags": [
+        "ofis",
+        "oda",
+        "tezgah",
+        "posta",
+        "mektup",
+        "office",
+        "room",
+        "3d"
+      ],
+      "quality": "prototype",
+      "notes": "Eski planın masa koordinatlarının 3D geometrisi. Hibrit prototip; görsel kullanıcı onayı henüz yok.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hybrid-contact-table",
+      "category": "prop",
+      "name": "Temas koordinatlarıyla eşleşen gerçek 3D masa",
+      "source": "hybrid/src/hybrid/room.ts",
+      "api": "createContactTable",
+      "tags": [
+        "masa",
+        "desk",
+        "table",
+        "temas",
+        "contact"
+      ],
+      "quality": "prototype",
+      "notes": "Yeni gerçek 3D, yeniden kullanılabilir parametreli fabrika.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hybrid-book-stack",
+      "category": "prop",
+      "name": "3D kitap yığını",
+      "source": "hybrid/src/hybrid/room.ts",
+      "api": "createBookStack",
+      "tags": [
+        "kitap",
+        "defter",
+        "book"
+      ],
+      "quality": "prototype",
+      "notes": "Yeni gerçek 3D, yeniden kullanılabilir parametreli fabrika.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "prop.hybrid-potted-plant",
+      "category": "prop",
+      "name": "3D saksılı bitki",
+      "source": "hybrid/src/hybrid/room.ts",
+      "api": "createPottedPlant",
+      "tags": [
+        "bitki",
+        "saksı",
+        "plant"
+      ],
+      "quality": "prototype",
+      "notes": "Yeni gerçek 3D, yeniden kullanılabilir parametreli fabrika.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    },
+    {
+      "id": "motion.hybrid-contact-plane",
+      "category": "motion",
+      "name": "Orijinal 2D planın 3D temas düzlemine aktarımı",
+      "source": "hybrid/src/hybrid/StageLayer.ts",
+      "api": "StageLayer",
+      "tags": [
+        "3d",
+        "hareket",
+        "temas",
+        "el",
+        "nesne",
+        "contact",
+        "hybrid"
+      ],
+      "quality": "prototype",
+      "notes": "Mekanik yeniden yazılmadı; eski plan.draw ve sample doğrudan çağrılır.",
+      "license": "MIT",
+      "engine": "hybrid",
+      "version": "1.0.0"
+    }
+  ]
+}

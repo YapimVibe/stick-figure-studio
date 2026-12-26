@@ -39,6 +39,22 @@ Motor ve galeri ZIP dosyasını tamamen çıkart. Kök klasördeki **index.html*
 | [Oyunculuk](hareket-prova/oyunculuk/) | Yazı yazma, kavrama, dövüş ve yüz ifadeleri |
 | [Sahil](hareket-prova/) | Yürüme ve koşu |
 
+## Hibrit 3D üretim ve ortak varlık kütüphanesi
+
+Eski Canvas hareket, mimik, ayak ve el-nesne temas sistemini koruyan bağımsız Three.js + Remotion üretim yolu eklendi. Eski `npm run new` ve `npm run render` komutları aynen çalışmaya devam eder. Hibrit sürüm mevcut `StickScene` planını gerçek 3D ortam, masa, ışık ve kamera içinde çalıştırır.
+
+```bash
+npm run hybrid:setup
+npm run hybrid:demo
+npm run hybrid:new -- film-01
+npm run hybrid:render -- film-01
+npm run hybrid:test
+npm run assets:find -- mektup
+npm run assets:check
+```
+
+Yeni varlık üretmeden önce [ortak katalogda](asset-library/README.md) ara; varsa yeniden kullan. Yeni mekân, karakter, hareket, eşya, doku veya efekti sonra kataloğa kaydet. [Hibrit teknik rehber](hybrid/README.md) şu anki 2D temas düzlemi sınırını, dosya formatını ve kalite kontrolünü açıklar.
+
 ## Kendi videonu üret
 
 Node.js 20+ ve npm kurulu olmalı. MP4 için FFmpeg'in `libx264` desteğiyle terminalden çalışması gerekir. İlk kurulumda internet bağlantısı kullanılır.

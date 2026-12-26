@@ -1,0 +1,27 @@
+{
+  "name": "stick-figure-studio-hybrid",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:legacy": "node ../scripts/build-hybrid-runtime.mjs",
+    "still": "npm run build:legacy && remotion still src/hybrid/index.tsx HybridDelivery out/hybrid-still.png --frame=240 --gl=angle-egl --is-production=false",
+    "render": "npm run build:legacy && remotion render src/hybrid/index.tsx HybridDelivery out/hybrid-delivery.mp4 --gl=angle-egl --concurrency=1 --is-production=false --codec=h264 --crf=20 --timeout=60000"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/three": "^4.0.551",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "three": "^0.188.0"
+  },
+  "private": true
+}

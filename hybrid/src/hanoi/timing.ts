@@ -1,0 +1,5 @@
+export const DURATION=51.2;
+export const CUTS=[0,5.25,7.38,12.16,15.15,20.56,25.14,30.13,33.40,37.15,42.29,44.38,51.2];
+export const CAPTIONS:[number,number,string][]=[
+[0,1.90,'Bu sıçanın kuyruğu yok.'],[1.90,5.25,'Çünkü kuyruğu paraya dönüştü.'],[5.25,7.38,'1902 · Hanoi'],[7.38,9.78,'Fransız sömürge yönetimi'],[9.78,12.16,'sıçanları azaltmak istiyor.'],[12.16,15.15,'Öldürülen sıçanlara para veriyorlar.'],[15.15,17.78,'Daha kolay bir kanıt seçiyorlar:'],[17.78,20.56,'HER KUYRUĞA ÖDÜL'],[20.56,23.00,'Tezgâha yüzlerce kuyruk yığılıyor.'],[23,25.14,'Memurlar çok memnun.'],[25.14,27.64,'Ama sokakta tuhaf bir şey var.'],[27.64,30.13,'KUYRUKSUZ SIÇANLAR!'],[30.13,33.40,'Hayvanları canlı bırakmışlar.'],[33.40,37.15,'Para kazanmak için sıçan yetiştirenler.'],[37.15,39.72,'Sıçanları azaltacaklardı…'],[39.72,42.29,'Tam tersine teşvik yarattılar.'],[42.29,44.38,'ÖDÜL İPTAL'],[44.38,48.29,'Ölçtüğün şey, davranışı değiştirir.'],[48.29,51.20,'Sen ödülü nasıl tasarlardın?']];
+export const slot=(t:number)=>Math.max(0,Math.min(CUTS.length-2,CUTS.findIndex((x,i)=>i>0&&t<x)-1));

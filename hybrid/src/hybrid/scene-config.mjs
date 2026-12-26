@@ -1,0 +1,7 @@
+// Existing StickScene plan. This is a test of actual continuous actor-to-actor prop contact, not new animation math.
+export const demoPlan={actors:[{x:-615,flip:1,style:{role:'courier',cols:['#387a76','#ffe0a9'],vest:'#284d4a'}},{x:1475,flip:-1,style:{role:'operator',cols:['#9a5644','#f8d8a4'],vest:'#77403a'}}],tables:{start:320,finish:750},props:[{id:'letter',item:'letter',table:'start',weight:.25}],actions:[{id:'approach',action:'walk',to:'start',watch:'letter'},{id:'get',action:'take',prop:'letter'},{id:'inspect',action:'inspect',expression:'doubt'},{parallel:[{id:'go',action:'walk',meet:1,text:'Bu mektup sana gelmiş.',watch:1},{actor:1,action:'nod',watch:'letter',delay:.21,duration:1.2}]},{id:'give',action:'give',to:1},{parallel:[{action:'walk',to:-155},{actor:1,action:'inspect',expression:'joy'}]},{actor:1,action:'walk',to:'finish'},{actor:1,id:'put',action:'place',table:'finish'},{actor:1,action:'wave'}],duration:16,at:{'give.contact':8.1,'give.release':8.7},follow:true};
+export const defaultScene={title:'Mektubun Teslimi',location:'location.hybrid-workroom',camera:'cinematic',plan:demoPlan,showCues:true};
+export const SCALE=.00216;
+export const worldPoint=(x,y,z=.075)=>[x*SCALE,-y*SCALE,z];
+// Plan projection is inverted exactly before the original draw routine is called.
+export function inverseDrawTransform(ctx,camera,bounds,pixelsPerUnit){ctx.setTransform(pixelsPerUnit,0,0,pixelsPerUnit,-bounds.minX*pixelsPerUnit,-bounds.minY*pixelsPerUnit);ctx.translate(camera.cx,camera.cy);ctx.scale(1/camera.z,1/camera.z);ctx.translate(-540,-960);}

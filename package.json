@@ -4,14 +4,26 @@
   "version": "1.0.0",
   "description": "Canvas stick-figure animation, acting, physics and offline rehearsal players",
   "license": "MIT",
-  "engines": {"node": ">=20"},
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "setup": "node scripts/setup.cjs",
     "new": "node scripts/studio.cjs new",
     "render": "node scripts/studio.cjs render",
     "demo": "node scripts/studio.cjs demo",
     "smoke": "node scripts/smoke.cjs",
-    "test": "node scripts/test.cjs"
+    "test": "node scripts/test.cjs",
+    "assets:find": "node scripts/assets.mjs find",
+    "assets:check": "node scripts/assets.mjs check",
+    "assets:add": "node scripts/assets.mjs add",
+    "hybrid:setup": "node scripts/hybrid-studio.mjs setup",
+    "hybrid:new": "node scripts/hybrid-studio.mjs new",
+    "hybrid:render": "node scripts/hybrid-studio.mjs render",
+    "hybrid:demo": "node scripts/hybrid-studio.mjs demo",
+    "hybrid:test": "node scripts/test-hybrid.mjs"
   },
-  "dependencies": {"playwright":"1.66.1"}
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
 }

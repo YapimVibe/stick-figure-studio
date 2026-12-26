@@ -15,3 +15,7 @@ dist/
 **/stills/
 *.mp4
 *.part
+
+# Optional hybrid renderer generated artifacts
+hybrid/src/generated/
+hybrid/out/

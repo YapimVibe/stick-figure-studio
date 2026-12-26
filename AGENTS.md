@@ -39,3 +39,9 @@ K05 ve K15'te isim geçişini `lettering:true` ile aç. K07 ve K10'da seçenekle
 - Motor değişikliğinde `npm test` çalıştır. İlgili klasörün `paketle.py` dosyası varsa bağımsız `izle.html` oynatıcısını Python 3 ile yeniden oluştur.
 
 Varsayılan çıktı sessizdir. Seslendirme talep edilirse kılavuzdaki ayrı anlatımlı şablona geç. Yeni projeleri ve anahtarları Git'e ekleme. Bir araç çalışmıyorsa hangi adımda durduğunu ve hangi çıktıları doğruladığını belirt.
+
+## Ortak varlık kütüphanesi ve hibrit 3D
+
+Her yeni video öncesinde ihtiyaç listesini `asset-library/catalog.json` ile eşleştir; `npm run assets:find -- <kelime>` komutuyla mevcut mekân, hareket, karakter, eşya, malzeme ve efektleri ara. Varsa yeniden çizme. Yoksa bağımsız tekrar kullanılabilir modül oluştur, `reuseReview` gerekçesiyle `npm run assets:add` ve `npm run assets:check` çalıştır. Kullanıcı onayı almayan prototipleri onaylı diye yeniden kullanma. Yeni kalite varyantı eski sahneyi değiştirmemeli.
+
+Hibrit 3D için `npm run hybrid:new -- <proje>` ve `npm run hybrid:render -- <proje>` kullan. Eski `StickScene.compile` oyunculuğu ve nesne sürekliliğini koru, 3D ortamı katalogdan seç. İş bitince `npm run hybrid:test` ve görsel/temas QA yap. VoysLity V4 Turbo tercih edilir; API anahtarlarını repo veya katalog kaydına koyma.
