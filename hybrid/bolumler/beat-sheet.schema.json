@@ -211,6 +211,8 @@
               "fire",
               "question",
               "bang",
+              "rain",
+              "water",
               "surpriseJump",
               "jawDrop",
               "freeze",
@@ -3065,6 +3067,7 @@
                     "pushFall",
                     "chase",
                     "hug",
+                    "handshake",
                     "highFiveMiss",
                     "dragArm",
                     "carryBack",
@@ -3091,7 +3094,8 @@
                     "eat",
                     "sleep",
                     "pack",
-                    "plug"
+                    "plug",
+                    "greet"
                   ]
                 },
                 "motion": {
@@ -3423,6 +3427,7 @@
         "pushFall",
         "chase",
         "hug",
+        "handshake",
         "highFiveMiss",
         "dragArm",
         "carryBack",
@@ -3449,7 +3454,8 @@
         "eat",
         "sleep",
         "pack",
-        "plug"
+        "plug",
+        "greet"
       ]
     }
   }

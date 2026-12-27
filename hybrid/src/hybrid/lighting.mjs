@@ -7,20 +7,28 @@ const temp = new THREE.Vector3();
 const TINTS = {
   day: {room: [1, 1, 1], window: [1, 1, 1], practical: '#ffe3ae'},
   evening: {room: [1.08, .86, .70], window: [1.22, .84, .52], practical: '#ffb45f'},
-  night: {room: [.34, .43, .72], window: [1.48, .91, .50], practical: '#ffc46d'},
+  night: {room: [.52, .62, .92], window: [1.48, .91, .50], practical: '#ffc46d'},
   dramatic: {room: [.55, .59, .78], window: [1.16, .68, .45], practical: '#ff815d'},
 };
 
 function tintFor(preset) { return TINTS[preset] ?? TINTS.day; }
 
-function materialTint(object, preset) {
+// Sets built from ordinary lit materials already darken with the lights. The
+// two-tone library sets do not, so only those take the full room tint.
+const PLAIN_LIGHT = {
+  evening: {tint: .35, key: .8, fill: .8, color: '#c9a7a0'},
+  night: {tint: .35, key: .55, fill: .95, color: '#7f9be0'},
+  dramatic: {tint: .35, key: .75, fill: .6, color: '#6f86c4'},
+};
+
+function materialTint(object, preset, share = 1) {
   const material = object.material;
   if (!material?.color) return;
   material.userData ??= {};
   material.userData.hybridBaseColor ??= material.color.clone();
   const tint = tintFor(preset);
   const mappedBackdrop = Boolean(material.map) && object.getWorldPosition(temp).y > 1.45;
-  const multiplier = mappedBackdrop && preset !== 'day' ? tint.window : tint.room;
+  const multiplier = (mappedBackdrop && preset !== 'day' ? tint.window : tint.room).map(v => 1 + (v - 1) * share);
   material.color.copy(material.userData.hybridBaseColor).multiply(new THREE.Color(...multiplier));
   if (material.emissive) {
     material.userData.hybridBaseEmissive ??= material.emissive.clone();
@@ -44,6 +52,7 @@ function addPracticalLights(room) {
 export function applyLocationLighting(room, light, preset) {
   const tint = tintFor(preset);
   const practical = addPracticalLights(room);
+  const plain = room.userData.plainLit ? PLAIN_LIGHT[preset] : null;
   room.traverse(object => {
     if (object.isLight) {
       const source = object;
@@ -54,16 +63,16 @@ export function applyLocationLighting(room, light, preset) {
         source.intensity = source.userData.baseIntensity * (preset === 'night' ? .72 : preset === 'evening' ? .48 : preset === 'dramatic' ? .28 : 0);
       } else if (source.isDirectionalLight) {
         source.color.set(light.key);
-        source.intensity = source.userData.baseIntensity * (light.keyIntensity / 2.4);
+        source.intensity = source.userData.baseIntensity * (plain?.key ?? light.keyIntensity / 2.4);
       } else if (source.isHemisphereLight) {
-        source.color.set(light.fill);
+        source.color.set(plain?.color ?? light.fill);
         source.groundColor.set(preset === 'night' ? '#101a38' : light.fill);
-        source.intensity = source.userData.baseIntensity * (light.fillIntensity / .9);
+        source.intensity = source.userData.baseIntensity * (plain?.fill ?? light.fillIntensity / .9);
       } else {
         source.intensity = source.userData.baseIntensity * (light.keyIntensity / 2.4);
       }
     } else if (object.isMesh) {
-      materialTint(object, preset);
+      materialTint(object, preset, plain?.tint);
     }
   });
   // A little warm light behind the cast makes windows and practicals read as

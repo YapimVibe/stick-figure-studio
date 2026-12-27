@@ -235,7 +235,8 @@ const StickSceneMotion=(()=>{
         const props=active?actors[cmd.actor].pose.props:StickDesk.sample(t<start?0:native,physics).props;
         return {x,flip,props,actor:active?cmd.actor:null};
       });
-      return {source:t,actors,props,stations,interactions};
+      const state={source:t,actors,props,stations,interactions};
+      return typeof StickAlive==='undefined'?state:StickAlive.apply(plan,time,state);
     };
     return {sceneActor:(t,{physics})=>physics.pose};
   });

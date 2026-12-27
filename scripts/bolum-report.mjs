@@ -17,25 +17,29 @@ const cast = (source.cast ?? []).map((actor, index) => {
   const style = actor.style ?? actor;
   return {index, character: style.character ?? 'unknown', view: style.view ?? 'front'};
 });
-const actions = (source.beats ?? []).flatMap(beat => beat.actions ?? []);
+const flatten = action => [action, ...(action.parallel ?? []).flatMap(flatten)];
+const actions = (source.beats ?? []).flatMap(beat => beat.actions ?? []).flatMap(flatten);
+// Beats carry their own place, light, camera and effects. The compiled episode
+// holds all of them, including the automatic shots.
+const locations = unique([compiled.location, ...(compiled.locationCues ?? []).map(cue => cue.location)]);
 const report = {
   file: path.relative(root, file),
   title: compiled.title ?? source.title ?? 'İsimsiz bölüm',
   duration: Number(compiled.plan.duration.toFixed(3)),
   beats: (source.beats ?? []).length,
   cast,
-  locations: unique([source.location, ...(source.locationCues ?? []).map(cue => cue.location)]),
-  lighting: unique([source.lighting, ...(source.lightingCues ?? []).map(cue => cue.preset ?? cue.lighting)]),
-  shots: unique((source.shots ?? []).map(shot => shot.type)),
+  locations,
+  lighting: unique([compiled.lighting, ...(compiled.lightingCues ?? []).map(cue => cue.preset)]),
+  shots: unique((compiled.shots ?? []).map(shot => shot.type)),
   actions: unique(actions.map(action => action.action ?? action.type)),
   motions: unique(actions.map(action => action.motion)),
-  effects: unique((source.fxCues ?? []).map(cue => cue.type)),
+  effects: unique((compiled.fxCues ?? []).map(cue => cue.type)),
   props: unique((source.props ?? []).map(prop => prop.comicItem ?? prop.item ?? prop.type)),
   catalogCoverage: {
     knownCharacters: cast.filter(actor => catalog.characters.includes(actor.character)).length,
     totalCharacters: cast.length,
-    knownLocations: unique([source.location, ...(source.locationCues ?? []).map(cue => cue.location)])
-      .filter(location => catalog.locations.includes(location)).length,
+    knownLocations: locations.filter(location => catalog.locations.includes(location)).length,
+    totalLocations: locations.length,
   },
 };
 console.log(JSON.stringify(report, null, 2));

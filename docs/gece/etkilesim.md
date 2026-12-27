@@ -69,7 +69,7 @@ Kontakt sayfası en-boy oranını korur ve her klibi çizilen piksellere göre s
 
 ### El sıkışma
 
-İki oyuncu yaklaşır, elleri gerçek temas noktasında birleşir ve kısa bir el sıkışma ritmi oynar.
+İki oyuncu yolun yarısına kadar yürür, elleri ortak bir noktada birleşir ve birlikte sallanır. Mesafe ne olursa olsun eller buluşur; `check-interactions.cjs` bunu ölçer.
 
 ```json
 {"action":"interaction","motion":"handshake","actor":0,"to":1}

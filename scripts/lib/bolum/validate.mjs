@@ -296,6 +296,11 @@ export function validateEpisode(input, catalog = loadCatalog()) {
       if (camera.focus != null && typeof camera.focus !== 'string' && (typeof camera.focus !== 'object' || !Number.isFinite(camera.focus.x) || !Number.isFinite(camera.focus.y))) {
         push(errors, `${path}.camera.focus`, 'odak x/y veya prop adı olmalı.');
       }
+      for (const key of ['prop', 'focusProp', 'focus']) {
+        if (typeof camera[key] === 'string' && !propIds.has(camera[key])) push(errors, `${path}.camera.${key}`, `bilinmeyen eşya "${camera[key]}".`, [...propIds]);
+      }
+      const shown = flattenActions(beat).some(action => action?.prop != null);
+      if (camera.type === 'insert' && camera.prop == null && !shown) push(errors, `${path}.camera.prop`, 'insert planı bir eşya kimliği ister.');
       if (camera.move != null && !catalog.cameraMoves.includes(camera.move)) {
         push(errors, `${path}.camera.move`, `bilinmeyen kamera hareketi "${camera.move}".`, catalog.cameraMoves);
       }

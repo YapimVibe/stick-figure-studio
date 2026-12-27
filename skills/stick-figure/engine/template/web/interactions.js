@@ -236,14 +236,17 @@ const StickInteractions=(()=>{
       }};
     }},
     handshake:{n:3.2,marks:[.5,.92,1.28,2.8],run(t,K){
-      const m=K.g/2, meet=gait(t,[{a:.08,b:.82,to:m,lift:70}]), ax=track(t,[[0,0],[.82,m-28],[2.48,m-28],[3.2,0]]), bx=track(t,[[0,0],[.82,m+28-K.g],[2.48,m+28-K.g],[3.2,0]]), shake=pulse(t,.98,1.08,2.32,2.52), bob=sin((t-1.1)*34)*shake;
-      const A={x:ax,y:-322-meet.bob,lean:.03-.08*shake,tilt:-.04*shake,stretch:1,feet:stand(ax),
-        R:[[0,REST.R],[.35,m=>m.face(220,-35),'b'],[.82,m=>at(m.chest,-m.f*110,15)],[2.48,m=>at(m.chest,-m.f*110,15)],[2.85,REST.R]],L:[[0,REST.L],[2.85,REST.L]],
-        front:'R',size:{R:1.25,L:1.25},grip:{R:.35,L:.1},face:[[0,'calm',.1],[.76,'happy',.12],[1.0,'smug',.12],[2.6,'happy',.2]]};
-      const B={x:bx,y:-322-meet.bob,lean:.03+.08*shake,tilt:.04*shake,stretch:1,feet:stand(bx),
-        R:[[0,REST.R],[.35,m=>m.face(220,-35),'b'],[.82,m=>at(m.chest,-m.f*110,15)],[2.48,m=>at(m.chest,-m.f*110,15)],[2.85,REST.R]],L:[[0,REST.L],[2.85,REST.L]],
-        front:'R',size:{R:1.25,L:1.25},grip:{R:.35,L:.1},face:[[0,'calm',.1],[.76,'happy',.12],[1.0,'proud',.12],[2.6,'happy',.2]]};
-      return {A,B,props:P=>{const a=P.A.hand.R,b=P.B.hand.R;return t>.82&&t<2.55?[{art:'ring',x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,r:40+25*shake,alpha:.7,front:true}]:[]}};
+      // Both walk half way. Each hand aims at one shared point between the chests.
+      const D=max(0,K.g-500),to=D/2,g=gait(t,[{a:.08,b:.8,to},{a:2.5,b:3.08,to:0}]);
+      const grip=pulse(t,.82,.94,2.34,2.48),bob=sin((t-.98)*17)*pulse(t,.98,1.08,2.2,2.36);
+      const clasp=(m,o)=>[(m.chest[0]+o.chest[0])/2-m.f*14,(m.chest[1]+o.chest[1])/2+40+46*bob];
+      const side=(face,s)=>({x:g.x,y:-322-g.bob-8*bob,feet:g.feet,lean:track(t,[[0,.03],[.2,.12],[.75,.10],[.95,.16],[2.3,.14],[2.7,-.04],[3.2,.03]])+.03*bob*s,
+        tilt:-.05*grip+.05*bob,stretch:1+.03*bob,
+        R:[[0,REST.R],[.4,[.5,1.5]],[.9,clasp],[2.36,clasp],[2.8,REST.R]],L:[[0,REST.L],[.6,HIP],[2.4,HIP],[2.85,REST.L]],
+        front:'R',size:{R:1.35},grip:{R:.35+.5*grip},face});
+      const A=side([[0,'calm',.1],[.45,'happy',.15],[1.0,'laugh',.12],[2.6,'happy',.2]],1);
+      const B=side([[0,'calm',.1],[.6,'happy',.15],[1.1,'proud',.15],[2.6,'happy',.2]],-1);
+      return {A,B,props:P=>{const u=(t-.9)/.3,a=P.A.hand.R,b=P.B.hand.R;return u>0&&u<1?[{art:'ring',x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,r:70+170*u,alpha:1-u,front:true}]:[]}};
     }},
     highFiveMiss:{n:3.4,marks:[.5,.8,1.35,3.05],run(t,K){
       const go=K.d(690),hit=.86,land=K.g-590,g=gait(t,[{a:.02,b:.44,to:go}]);
@@ -656,7 +659,7 @@ const StickInteractions=(()=>{
   function extent(name,gap=760){
     const n=resolve(name),g=gap;
     const x={slipperThrow:[-420,g+960],slapBonk:[-420,g+560],pushFall:[-380,g+1230],chase:[min(-330,g/2-980),max(g+330,g/2+980)],hug:[-380,g+380],highFiveMiss:[-560,g+560],dragArm:[-620,g+520],carryBack:[-760,g+400],whisper:[-380,g+480],tugOfWar:[-1080,g+1080],
-      runCircles:[-340,1120],hide:[-380,900],sitEat:[-430,720],sleepJolt:[-880,760],packSuitcase:[-940,1080],plugSocket:[-960,900],handshake:[-380,760]}[n]??[-380,g+380];
+      runCircles:[-340,1120],hide:[-380,900],sitEat:[-430,720],sleepJolt:[-880,760],packSuitcase:[-940,1080],plugSocket:[-960,900],handshake:[-380,g+380]}[n]??[-380,g+380];
     return {x,top:{hug:-1330,whisper:-1330,carryBack:-1330,sleepJolt:-1450,packSuitcase:-1500,highFiveMiss:-1250,pushFall:-1200,slipperThrow:-1180,hide:-1330}[n]??-1130};
   }
 

@@ -9,10 +9,22 @@ assert.ok(grips>100&&feet>100&&dual>10);assert.equal(plan.sample(8.1).props[0].h
 const staged=stageCast([{x:-1600,style:{character:'teyze'}},{x:1600,style:{character:'kral'}}],{warn:false});assert.ok(staged.changed);assert.ok(Math.abs(staged.actors[1].x-staged.actors[0].x)<=1200);
 const cameraState=plan.sample(8.1);for(const type of ['wide','medium','close','two-shot','insert','reaction']){const shot={type,actor:0,actors:[0,1],...(type==='insert'?{prop:'letter'}:{})};const frame=frameShot(shot,cameraState);assert.ok(frame.height>0&&frame.height<=(type==='wide'?6000:2200),`${type} kamera seti dikey kadraja sığdırmıyor: ${frame.height}`);assert.ok(Number.isFinite(frame.cx)&&Number.isFinite(frame.cy));
 const focused=frameShot({type:'close',actor:0,focus:{x:320,y:-640}},cameraState);assert.equal(focused.cx,320);assert.equal(focused.cy,-640);}
+// The renderer reads these from the bundle; a missing name silently drew nothing.
+for(const name of ['StickComicFx','StickComicProps','GagMotions','StickInteractions','StickStage'])assert.ok(Legacy[name],`legacy.mjs ${name} vermiyor`);
+for(const name of ['dust','smoke','speedLines','confetti','heart','sweat','question','bang','mark','angerSteam','fire','sparkle','impactStar'])assert.equal(typeof Legacy.StickComicFx[name],'function',`efekt yok: ${name}`);
+// Painted extents: nothing that belongs to the pose may leave a full shot.
+{const box={left:-900,right:700,top:-1500,bottom:20};for(const type of ['wide','medium','two-shot']){const f=frameShot({type,actor:0,actors:[0,1]},cameraState,{box}),half=f.height*9/32;
+ assert.ok(f.cx-half<=box.left&&f.cx+half>=box.right&&f.cy-f.height/2<=box.top&&f.cy+f.height/2>=box.bottom,`${type} ölçülen alanı kesiyor`);}
+ const lying={left:-1100,right:-200,top:-320,bottom:0},f=frameShot({type:'close',actor:0},cameraState,{box:lying});assert.ok(f.cy+f.height/2<=261,'yakın plan yerdeki oyuncuyu üstte bırakıyor');
+ const insert=frameShot({type:'insert',prop:'letter'},cameraState);assert.ok(insert.height<800,'insert planı eşyaya yaklaşmıyor');}
+{const s=Legacy.StickScene.compile({actors:[{x:0}],actions:[{id:'g',action:'gag',motion:'slipFall'}]}),[c]=s.commands;assert.equal(c.motion,'slipFall');assert.equal(c.start,0);assert.ok(Math.abs(c.duration-s.duration)<1e-9);}
+{const held=Legacy.StickScene.compile({...demoPlan,at:{},props:[{...demoPlan.props[0],half:14}]}),t=(held.cues['give.contact']+held.cues['give.release'])/2,q=held.sample(t);
+ assert.equal(q.props[0].holders.length,2);for(const j of [0,1]){const a=q.actors[j],h=a.pose.arms.R.end;near(a.x+a.flip*h[0],q.props[0].center[0]-a.flip*14*Math.cos(q.props[0].angle),1e-3);}}
 assert.notEqual(LIGHTING_PRESETS.night.background,LIGHTING_PRESETS.day.background);assert.equal(LIGHTING_PRESETS.night.grade,'night');assert.equal(LIGHTING_PRESETS.dramatic.grade,'dramatic');
 const wardrobe=Legacy.StickWardrobe;const crownFrame=frameShot({type:'close',actor:1},cameraState,{wardrobe});const haloState={...cameraState,actors:cameraState.actors.map((actor,index)=>index===1?{...actor,style:{...actor.style,hat:'halo'}}:actor)};const haloFrame=frameShot({type:'close',actor:1},haloState,{wardrobe});assert.ok(crownFrame.cy<haloFrame.cy,'taç için üst boşluk ayrılmadı');
 const tenLocations=['living-room.mjs','kitchen.mjs','bedroom.mjs','apartment-stairwell.mjs','street.mjs','park.mjs','classroom.mjs','office.mjs','cave.mjs','ancient-rome.mjs'];const generated=fs.readFileSync(new URL('../hybrid/src/generated/locations.mjs',import.meta.url),'utf8');for(const file of tenLocations)assert.match(generated,new RegExp(file.replace('.', '\\.'), 'u'),`Mekân kayıtlı değil: ${file}`);
 // Verify the inverse camera transformation with a simple affine matrix matching Canvas2D multiplication.
 class Matrix{constructor(){this.a=1;this.d=1;this.e=0;this.f=0;}setTransform(a,b,c,d,e,f){Object.assign(this,{a,d,e,f});}translate(x,y){this.e+=this.a*x;this.f+=this.d*y;}scale(x,y){this.a*=x;this.d*=y;}}
 const b={minX:-1000,minY:-1200},ppu=.7;for(const t of [0,4,8,12,15.9]){const camera=plan.camera(t),m=new Matrix();inverseDrawTransform(m,camera,b,ppu);m.translate(540,960);m.scale(camera.z,camera.z);m.translate(-camera.cx,-camera.cy);near(m.a,ppu);near(m.d,ppu);near(m.e,-b.minX*ppu);near(m.f,-b.minY*ppu);}
-console.log(`Hybrid checks: 961 samples, ${grips} hand-grip contacts, ${feet} grounded foot anchors, ${dual} shared-hand samples; fixed 3D transform and random access passed.`);
+const {checkSets}=await import('./check-sets.mjs');const sets=await checkSets();
+console.log(`Hybrid checks: ${sets} sets, 961 samples, ${grips} hand-grip contacts, ${feet} grounded foot anchors, ${dual} shared-hand samples; fixed 3D transform and random access passed.`);

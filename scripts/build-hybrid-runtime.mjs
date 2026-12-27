@@ -13,7 +13,7 @@ const parts=[];for(const file of scripts){let source=fs.readFileSync(path.join(w
  parts.push(`const Matter=(()=>{const module={exports:{}}; const exports=module.exports; const define=undefined;\n${source}\nreturn module.exports;})();`);
  }else parts.push(`\n// legacy source ${file}\n${source}`);}
 const director=fs.readFileSync(path.join(root,'Stick-Figure-Director-Rig/director-rig.js'),'utf8');
-fs.writeFileSync(output,`// Generated from the existing Stick Figure Studio scripts. Do not hand-edit.\nconst Legacy=(()=>{\n${parts.join('\n')}\n${director}\nreturn Object.freeze({StickScene,StickScenePlan,StickSceneMotion,StickCamera,StickPickup,StickStage,StickSequence,StickAct,StickExpressions,StickWardrobe,StickMotion,GagMotions,StickInteractions,StickDesk,StickCast,StickConversation,StickChannels,StickComicProps,drawStick,drawDirectedStick:globalThis.drawDirectedStick,StickDirection:globalThis.StickDirection});\n})();\nexport default Legacy;\n`);
+fs.writeFileSync(output,`// Generated from the existing Stick Figure Studio scripts. Do not hand-edit.\nconst Legacy=(()=>{\n${parts.join('\n')}\n${director}\nreturn Object.freeze({StickScene,StickScenePlan,StickSceneMotion,StickCamera,StickPickup,StickStage,StickSequence,StickAct,StickExpressions,StickWardrobe,StickMotion,GagMotions,StickInteractions,StickDesk,StickCast,StickConversation,StickChannels,StickComicProps,StickComicFx,drawStick,drawDirectedStick:globalThis.drawDirectedStick,StickDirection:globalThis.StickDirection});\n})();\nexport default Legacy;\n`);
 console.log(`${scripts.length} legacy engine files -> ${path.relative(root,output)}`);
 
 // Bundle static imports so adding a location needs no edit to the renderer.

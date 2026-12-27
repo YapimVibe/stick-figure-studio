@@ -59,6 +59,10 @@ const {openEngine}=require(path.resolve(__dirname,'../../../../Stick-Figure-Dire
         }
         if(name==='highFiveMiss')check(low(0,330)>.2&&low(1,330)===0,tag+' wrong person falls');
         if(name==='hug')check(min(q=>Math.abs(q.actors[0].x-q.actors[1].x))<330&&min(q=>q.actors[1].pose.hip[1])<-370,tag+' no embrace');
+        if(name==='handshake'){
+          for(const t of [1,1.4,1.9,2.3]){const q=s.sample(t);check(dist(hand(q.actors[0],'R'),hand(q.actors[1],'R'))<40,tag+' hands do not meet at '+t)}
+          check(min(q=>Math.abs(q.actors[0].x-q.actors[1].x))<=Math.min(gap,510),tag+' nobody walks up');
+        }
         if(name==='dragArm')for(const t of [.7,1,1.6,2.2,2.7]){const q=s.sample(t);check(dist(hand(q.actors[0],'R'),hand(q.actors[1],'R'))<2,tag+' grip breaks at '+t)}
         if(name==='dragArm')check(low(1,360)>.25,tag+' victim is not dragged');
         if(name==='tugOfWar')for(const t of [.7,1.2,1.8,2.4]){const q=s.sample(t),p=q.interactions.find(p=>p.art==='rope');check(dist(p.a,hand(q.actors[0],'R'))<1&&dist(p.b,hand(q.actors[1],'R'))<1&&Math.abs(q.actors[0].pose.lean)>.4,tag+' rope or lean at '+t)}

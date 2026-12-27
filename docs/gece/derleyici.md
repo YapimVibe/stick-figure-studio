@@ -8,7 +8,7 @@ Bu kılavuz beat sheet yazan ajan içindir. Motor dosyasına dokunma. Geçerli a
 npm run bolum -- hybrid/bolumler/ornek-kisa.beat.json
 ```
 
-Sıra: doğrula → derle → lint → `flock /tmp/sfs-render.lock` ile hibrit render → çevrimdışı ses. Çıktı `projects/bolum-<id>/`. Yalnız derlemek için `--compile-only`, sessiz bırakmak için `--no-sound`, kısa prova için `--720p`.
+Sıra: doğrula → derle → lint → `flock /tmp/sfs-render.lock` ile hibrit render → çevrimdışı ses. Komut zaten bu kilidin altında başlatıldıysa ikinci kez beklemez. Çıktı `projects/bolum-<id>/`. Yalnız derlemek için `--compile-only`, sessiz bırakmak için `--no-sound`, kısa prova için `--720p`.
 
 Şema: `npm run bolum:schema` → `hybrid/bolumler/beat-sheet.schema.json`.
 Doğrulama: `node scripts/bolum-compile.mjs <beat.json> --validate`.
@@ -50,7 +50,8 @@ Doğrulama: `node scripts/bolum-compile.mjs <beat.json> --validate`.
 - **Eldeki eşya:** sahne prop'u `comicItem` ile kütüphane kimliği alır (`charger`, `simit`, `medal`…). Oyuncu üstünde `carry` / `held`.
 - **Mekân ve ışık:** kökte veya beat içinde `location` / `lighting`. Çoklu kesme: `locationCues`, `lightingCues`.
 - **Kamera:** `wide|medium|close|two-shot|insert|reaction`. Geçiş: `whip|iris|smash|zoomPunch|glide`. Hareket: `crashZoom|slowPush`.
-- **Efekt:** beat `fx` veya kök `fxCues`.
+- **Efekt:** beat `fx` veya kök `fxCues`. Beat `fx` içindeki `x`, `y`, `scale`, `seed` korunur; `rain` ve `water` bütün sahneye uygulanır.
+- **Odak:** `camera.prop`, `camera.focusProp` ve `camera.focus` plana aynen geçer. `insert` bir eşya ister.
 - **Ses:** `sound.music`, `sound.mute`, `sound.cues`, `sound.remove`. Konuşma mırıltıdır; gerçek seslendirme yok.
 
 ## Süre

@@ -24,12 +24,14 @@ const StickScenePlan=(()=>{
     const held=i=>items.find(p=>p.actor===i);
     const on=k=>items.find(p=>p.table===k);
     const items=[];
-    for(const {id,item,actor,table,weight=item==='parcel' ? .9 : .25} of props){
+    for(const {id,item,actor,table,weight=item==='parcel' ? .9 : .25,half=widths[item]/2} of props){
       check(valid(id)&&!items.some(p=>p.id===id)&&Object.hasOwn(widths,item),'invalid prop '+id);
       check(Number.isFinite(weight)&&weight>=0&&weight<=1,'weight outside 0..1');
+      // Distance from the centre to each hand. Small drawings need a closer grip.
+      check(Number.isFinite(half)&&half>0&&half<=120,'half outside 0..120');
       check(actor==null?counters.has(table)&&!on(table):isActor(actor)&&!held(actor)&&table==null,
         'expected one free actor or table for '+id);
-      items.push({id,item,weight,half:widths[item]/2,actor:actor??null,table:table??null});
+      items.push({id,item,weight,half,actor:actor??null,table:table??null});
     }
     let start=0,serial=0;
     for(const entry of actions){

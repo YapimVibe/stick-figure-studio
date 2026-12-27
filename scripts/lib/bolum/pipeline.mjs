@@ -12,6 +12,20 @@ function run(cmd, args, opts = {}) {
   if (result.status !== 0) throw new Error(`${cmd} ${args.join(' ')} exited ${result.status}`);
 }
 
+const RENDER_LOCK = '/tmp/sfs-render.lock';
+
+/** True when this command was itself started under `flock`: waiting for the same lock would never end. */
+export function lockHeldByParent(lock = RENDER_LOCK) {
+  try {
+    for (let pid = process.ppid; pid > 1;) {
+      const [command, ...args] = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').split('\0');
+      if (path.basename(command) === 'flock' && args.includes(lock)) return true;
+      pid = Number(fs.readFileSync(`/proc/${pid}/stat`, 'utf8').replace(/^.*\) /s, '').split(' ')[1]);
+    }
+  } catch { /* No /proc here: take the lock as usual. */ }
+  return false;
+}
+
 function slug(value) {
   return String(value ?? 'bolum')
     .toLocaleLowerCase('tr-TR')
@@ -95,7 +109,9 @@ export function runPipeline(beatFile, options = {}) {
   const result = {project, projectDir, configPath, hybridPath, lintFindings, video: null, sound: null};
   if (options.compileOnly) return result;
 
-  run('flock', ['/tmp/sfs-render.lock', process.execPath, 'scripts/hybrid-studio.mjs', 'render', project]);
+  const render = [process.execPath, 'scripts/hybrid-studio.mjs', 'render', project];
+  if (lockHeldByParent()) run(render[0], render.slice(1));
+  else run('flock', [RENDER_LOCK, ...render]);
   result.video = latestVideo(projectDir);
   if (!result.video) throw new Error('Render hybrid.mp4 üretmedi.');
 

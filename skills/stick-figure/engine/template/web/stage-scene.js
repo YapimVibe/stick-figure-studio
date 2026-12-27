@@ -40,7 +40,8 @@ const StickScene=(()=>{
     return out;
   }
   function render(c,state,plan,camera,{flip=1,drawActor=drawStick,drawSet=room,
-    drawTable=table,drawObject=StickPickup.object}={}){
+    drawTable=table,drawObject=StickPickup.object,
+    drawEffect=(c,p)=>(p.origin?GagMotions:StickInteractions).draw(c,p)}={}){
     if(![1,-1].includes(flip))throw RangeError('Expected flip 1 or -1');
     const {cx,cy,z}=camera;
     c.save();
@@ -63,7 +64,7 @@ const StickScene=(()=>{
           drawObject(c,p);
         }finally{c.restore()}
       }
-      for(const p of state.interactions??[])if(!p.foreground)(p.origin?GagMotions:StickInteractions).draw(c,p);
+      for(const p of state.interactions??[])if(!p.foreground)drawEffect(c,p);
       const matrix=c.getTransform();
       // Interactions may move an actor in depth. Equal depths keep cast order.
       for(const [i,a] of [...state.actors.entries()].sort(([,p],[,q])=>(p.z??0)-(q.z??0))){
@@ -83,7 +84,7 @@ const StickScene=(()=>{
             StickStage.hand(ctx,h.grip,h.turn,{point:h.point??0,pose:h.pose});ctx.restore();
           }});
       }
-      for(const p of state.interactions??[])if(p.foreground)(p.origin?GagMotions:StickInteractions).draw(c,p);
+      for(const p of state.interactions??[])if(p.foreground)drawEffect(c,p);
     }finally{c.restore()}
   }
   function compile(options){
@@ -117,7 +118,14 @@ const StickScene=(()=>{
       }
       camera=()=>({...fixed});
     }
-    return Object.freeze({duration:clock.duration,frames,cues:clock.cues,sample,camera,
+    // Who does what and when, on the scene clock, for renderers that add layers.
+    const commands=Object.freeze(plan.beats.flatMap(b=>b.commands.map(c=>{
+      const {id,action,actor,to,motion,interaction,distance}=c,from=b.actors[actor];
+      const start=clock.cues[id+'.start'],duration=clock.cues[id+'.end']-start;
+      return Object.freeze({id,action,actor,to,motion,interaction,distance,start,duration,from,
+        gap:to==null?undefined:Math.abs(b.actors[to].x-from.x)});
+    })));
+    return Object.freeze({duration:clock.duration,frames,cues:clock.cues,commands,sample,camera,
       draw(ctx,time,options){
         const state=sample(time);
         render(ctx,{...state,time},plan,camera(time),options);

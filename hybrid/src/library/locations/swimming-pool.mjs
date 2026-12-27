@@ -49,7 +49,7 @@ export default location('swimming-pool', (d) => {
     }
   }
 
-  lounger(d, 1.15, 1.15);
+  lounger(d, 2.75, -.55); // beside the cast, not in front of their feet
   box('#c9b48a', -2.05, .24, .7, .72, .48, .72);
   cylinder('#7aa8b8', -2.05, .54, .7, .2, .22, .16);
   cylinder(METAL, -2.55, 1.2, -.15, .055, .065, 2.4);

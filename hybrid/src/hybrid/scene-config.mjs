@@ -39,6 +39,6 @@ export function inverseDrawTransform(ctx,camera,bounds,pixelsPerUnit){ctx.setTra
 export const LIGHTING_PRESETS = {
   day: {background:'#e4c79f', grade:'day', key:'#ffe1ac', fill:'#cfe3ee', keyIntensity:2.4, fillIntensity:.9},
   evening: {background:'#9c6256', grade:'golden', key:'#ffad68', fill:'#6f668d', keyIntensity:1.65, fillIntensity:.52},
-  night: {background:'#08132e', grade:'night', key:'#8ea9ee', fill:'#1b2b58', keyIntensity:.38, fillIntensity:.18},
+  night: {background:'#08132e', grade:'night', key:'#8ea9ee', fill:'#1b2b58', keyIntensity:.75, fillIntensity:.5},
   dramatic: {background:'#170f1c', grade:'dramatic', key:'#ff704f', fill:'#1b3769', keyIntensity:1.8, fillIntensity:.16},
 };

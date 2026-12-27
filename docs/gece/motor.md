@@ -3,7 +3,9 @@
 ## Eklenenler
 
 - `scripts/lib/bolum/compiler.mjs` oyuncu x konumlarını okunaklı genişliğe otomatik taşır. İnsan oyuncular için en az 520, canlı eşya oyuncuları için 850 birim aralık korunur. Çözülemeyen genişlik `stagingWarnings` ile raporlanır.
-- `hybrid/src/hybrid/StageLayer.ts` derlenmiş kadroyu kontrol eder ve `fxCues`, `impacts` ile gag hareketlerinden `StickComicFx` katmanını üretir. `impactStar`, `speedLines`, `dust`, `sweat`, `heart`, `smoke` ve `confetti` otomatik eşlenir.
+- `hybrid/src/hybrid/StageLayer.ts` `fxCues` listesini `StickComicFx` ile çizer. İlk on altı gag'in tozu, hız çizgisi ve konfetisi otomatiktir; sonraki gag'ler ve etkileşimler kendi efektini taşır. `shake` kamerayı sarsar, `vignette` kenarları karartır. Tutulan eşya, onu tutan elden hemen önce çizilir; duvak, pelerin ve geniş gövde eşyayı örtmez.
+- Mekân kurulurken oyuncuların altındaki zemin ölçülür ve set o kadar indirilir. Yeni mekân için `node scripts/check-sets.mjs` oyun alanını ve zemini denetler (`npm run hybrid:test` içinde de çalışır).
+- `node scripts/hybrid-frames.mjs <proje>[@t1,t2] --every 1` gerçek hibrit render'dan kare ve kontak sayfası çıkarır; ayrıntı `uretim-testi.md` içinde.
 - `hybrid/src/hybrid/camera.mjs` `whip`, `iris`, `smash`, `zoomPunch` geçişlerini ve `crashZoom`, `slowPush` kamera hareketlerini destekler.
 - Caption satırları `words`, `speaker`, `captionStyle` ile kelime vurgusu ve konuşmacı rengi alır. Varsayılan alt güvenli bölge, yüzler aşağı yaklaştığında artırılır.
 - `node scripts/lint-sahne.mjs <project>` envelope fallback prop'larını, kadraj dışı ve çakışan oyuncuları, üç saniyeden uzun statik aralıkları ve aynı görünüm imzalarını raporlar.

@@ -151,7 +151,7 @@ export function loadCatalog() {
     shots: [...SHOT_TYPES],
     transitions: [...TRANSITIONS],
     cameraMoves: [...CAMERA_MOVES],
-    fx: unique([...fxNames(engine.StickComicFx), ...gagMotions, 'give', 'take', 'place', 'walk']),
+    fx: unique([...fxNames(engine.StickComicFx), 'rain', 'water', ...gagMotions, 'give', 'take', 'place', 'walk']),
     sfx: [...SFX_NAMES],
     music: [...MUSIC_NAMES],
     legacyItems: ['letter', 'parcel', 'vial'],

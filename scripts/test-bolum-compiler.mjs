@@ -96,4 +96,23 @@ assert.ok(schema.properties.beats);
 assert.ok(schema.$defs.gagMotion.enum.includes('jawDrop'));
 assert.ok(schema.properties.location.enum.includes('location.bathroom'));
 
+// Camera focus, world effects and impact timing must survive compilation.
+const world = compileEpisode({
+  cast: [{x: -350, style: {character: 'bakkal'}}, {x: 340, facing: -1, style: {character: 'gelin'}}],
+  tables: {sol: -30, sag: 10}, props: [{id: 'nesne', comicItem: 'simit', table: 'sol'}],
+  beats: [
+    {duration: 2, camera: {type: 'close', focus: 'nesne'}, fx: {type: 'rain', x: 40, scale: 2, seed: 5}, actions: [{action: 'take', actor: 0, prop: 'nesne'}]},
+    {duration: 2, camera: {type: 'medium', focus: {x: 0, y: -500}}, actions: [{action: 'place', actor: 0, table: 'sol'}]},
+    {duration: 3, actions: [{action: 'gag', motion: 'slipFall', actor: 1}]},
+  ],
+});
+assert.equal(world.shots[0].focus, 'nesne');
+assert.deepEqual(world.shots[1].focus, {x: 0, y: -500});
+assert.deepEqual(world.fxCues, [{type: 'rain', x: 40, scale: 2, seed: 5, at: 0, actor: 0, duration: 2}]);
+assert.equal(world.impacts.length, 1);
+assert.ok(world.impacts[0].at > 4.2 && world.impacts[0].at < 6, 'sarsıntı düşme anında değil');
+const noProp = validateEpisode({cast: [{style: {character: 'genc'}}], beats: [{duration: 2, camera: {type: 'insert'}, actions: [{action: 'nod', actor: 0}]}, {duration: 2, camera: {type: 'close', focus: 'yok'}, actions: [{action: 'nod', actor: 0}]}]});
+assert.match(noProp.errors.join('\n'), /insert planı/);
+assert.match(noProp.errors.join('\n'), /bilinmeyen eşya "yok"/);
+
 console.log('Bolum compiler checks passed.');

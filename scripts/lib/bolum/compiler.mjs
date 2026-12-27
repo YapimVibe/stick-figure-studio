@@ -13,6 +13,10 @@ const ITEM_ALIASES = new Map([
 const PUNCH_ACTIONS = new Set(['gag', 'give', 'place', 'take', 'inspect', 'interaction']);
 const SHOT_TYPES = new Set(['wide', 'medium', 'close', 'two-shot', 'insert', 'reaction']);
 
+const WORLD_FX = new Set(['rain', 'water', 'vignette', 'fire']);
+const HARD_GAGS = new Set(['slipFall', 'laughFall', 'faint', 'stompAngry', 'sneezeLaunch', 'pushUpFail', 'carryOverhead', 'liftFail', 'knockDoor', 'kickHurt', 'duckExplosion', 'hammerThumb']);
+const HARD_INTERACTIONS = {slipperThrow: 'impact', slapBonk: 'impact', pushFall: 'impact', highFiveMiss: 'reaction', tugOfWar: 'reaction', sleepJolt: 'impact', packSuitcase: 'reaction', plugSocket: 'impact'};
+
 const asFinite = (value, fallback) => Number.isFinite(value) ? value : fallback;
 const words = text => String(text ?? '').trim().split(/\s+/u).filter(Boolean);
 
@@ -168,7 +172,7 @@ function automaticShot(beat, start, castCount, propIds) {
   if (type === 'reaction') shot.actor = Number.isInteger(beat.reactionActor) ? beat.reactionActor : (actor + 1) % castCount;
   if ((type === 'insert' || prop) && propIds.has(prop)) shot.prop = prop;
   if (beat.camera && typeof beat.camera === 'object') {
-    for (const key of ['angle', 'transition', 'duration', 'move', 'actors', 'actor']) {
+    for (const key of ['angle', 'transition', 'duration', 'move', 'actors', 'actor', 'prop', 'focus', 'focusProp']) {
       if (beat.camera[key] != null) shot[key] = beat.camera[key];
     }
   }
@@ -192,22 +196,23 @@ function collectAssets(location, locationCues, input) {
   return [...assets];
 }
 
+// The renderer adds the effects a clip needs by itself. Only authored cues go here.
 function fxFromBeat(beat, start) {
-  const cues = [];
   const authored = beat.fx == null ? [] : (Array.isArray(beat.fx) ? beat.fx : [beat.fx]);
-  for (const cue of authored) {
-    if (typeof cue === 'string') cues.push({at: start, type: cue, actor: beat.actor ?? 0, duration: 0.6});
-    else cues.push({at: cue.at ?? start, type: cue.type, actor: cue.actor ?? 0, duration: cue.duration ?? 0.6, strength: cue.strength, color: cue.color});
-  }
-  for (const command of flattenRawActions(beat)) {
-    if (command.action === 'gag' && command.motion) {
-      cues.push({at: start, type: command.motion, actor: command.actor ?? 0, duration: command.duration ?? beat.duration ?? 0.6});
-    }
-    if (command.action === 'interaction' && command.motion) {
-      cues.push({at: start, type: 'impactStar', actor: command.to ?? command.actor ?? 0, duration: 0.5});
-    }
-  }
-  return cues;
+  return authored.map(cue => typeof cue === 'string'
+    ? {at: start, type: cue, actor: beat.actor ?? 0, duration: WORLD_FX.has(cue) ? asFinite(beat.duration, 2.5) : 0.6}
+    : {...cue, at: cue.at ?? start + asFinite(cue.delay, 0), actor: cue.actor ?? beat.actor ?? 0,
+      duration: cue.duration ?? (WORLD_FX.has(cue.type) ? asFinite(beat.duration, 2.5) : 0.6)});
+}
+
+// The camera shakes when something actually lands, not at the start of the line.
+function impactsFromBeat(commands, start) {
+  const {GagMotions, StickInteractions} = loadEngineApis();
+  return commands.flatMap(command => {
+    const hit = command.action === 'interaction' ? HARD_INTERACTIONS[command.motion] && StickInteractions.markers(command.motion)[HARD_INTERACTIONS[command.motion]]
+      : command.action === 'gag' && HARD_GAGS.has(command.motion) ? GagMotions.markers(command.motion).hit ?? GagMotions.peak(command.motion) : null;
+    return hit == null || hit === false ? [] : [{at: start + asFinite(command.delay, 0) + hit * command.duration, duration: .4, strength: .5}];
+  });
 }
 
 export function compileEpisode(input) {
@@ -242,6 +247,7 @@ export function compileEpisode(input) {
   const lightingCues = [...(input.lightingCues ?? [])].map(cue => ({at: cue.at, preset: cue.preset ?? cue.lighting}));
   const locationCues = [...(input.locationCues ?? [])].map(cue => ({at: cue.at, location: locationId(cue.location)}));
   const fxCues = [...(input.fxCues ?? [])];
+  const impacts = [];
   let cursor = 0;
   for (const [index, beat] of beats.entries()) {
     const duration = asFinite(beat.duration, 2.5);
@@ -280,6 +286,7 @@ export function compileEpisode(input) {
     if (beat.lighting) lightingCues.push({at: cursor, preset: beat.lighting});
     if (beat.location) locationCues.push({at: cursor, location: locationId(beat.location)});
     fxCues.push(...fxFromBeat(beat, cursor));
+    impacts.push(...impactsFromBeat(commands, cursor));
     cursor += duration;
   }
 
@@ -314,12 +321,8 @@ export function compileEpisode(input) {
     lighting: firstLighting,
     lightingCues,
     shots,
-    impacts: input.impacts ?? beats.flatMap((beat, index) => flattenRawActions(beat).filter(command => (command.action ?? command.type) === 'gag' || command.action === 'interaction').map(command => ({
-      at: beats.slice(0, index).reduce((sum, item) => sum + asFinite(item.duration, 2.5), 0),
-      duration: command.duration ?? .6,
-      strength: .45,
-    }))),
-    fxCues: fxCues.length ? fxCues : (input.fxCues ?? []),
+    impacts: input.impacts ?? impacts,
+    fxCues,
     captions,
     audioFile: null,
     assetsUsed: collectAssets(firstLocation, locationCues, input),

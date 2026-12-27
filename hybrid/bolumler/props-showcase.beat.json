@@ -6,7 +6,7 @@
   "resolution": "720p",
   "cast": [
     {
-      "x": -420,
+      "x": -1090,
       "style": {
         "character": "kurye",
         "mood": "odak"
@@ -14,14 +14,14 @@
     }
   ],
   "tables": {
-    "t0": -700,
-    "t1": -500,
-    "t2": -300,
-    "t3": -100,
-    "t4": 100,
-    "t5": 300,
-    "t6": 500,
-    "t7": 700
+    "t0": -560,
+    "t1": -330,
+    "t2": -100,
+    "t3": 130,
+    "t4": 360,
+    "t5": 590,
+    "t6": 820,
+    "t7": 1050
   },
   "props": [
     {
@@ -67,23 +67,143 @@
   ],
   "beats": [
     {
-      "id": "catalog",
-      "duration": 2.5,
+      "id": "acilis",
+      "duration": 1.6,
       "caption": "Bütün eşyalar aynı kütüphaneden geliyor.",
+      "camera": {
+        "type": "medium"
+      },
       "actions": [
         {
-          "action": "wait",
+          "action": "nod",
           "actor": 0
         }
       ]
     },
     {
-      "id": "inspect",
-      "duration": 2.5,
-      "caption": "Her eşya sahnede yeniden kullanılabilir.",
+      "id": "map",
+      "duration": 1,
+      "caption": "Harita.",
+      "camera": {
+        "type": "insert",
+        "prop": "map",
+        "transition": "whip"
+      },
       "actions": [
         {
-          "action": "wait",
+          "action": "nod",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "extinguisher",
+      "duration": 1,
+      "caption": "Yangın tüpü.",
+      "camera": {
+        "type": "insert",
+        "prop": "extinguisher",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "shrug",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "duration": 1,
+      "caption": "Radyo.",
+      "camera": {
+        "type": "insert",
+        "prop": "radio",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "wave",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "headphones",
+      "duration": 1,
+      "caption": "Kulaklık.",
+      "camera": {
+        "type": "insert",
+        "prop": "headphones",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "nod",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "stretcher",
+      "duration": 1,
+      "caption": "Sedye.",
+      "camera": {
+        "type": "insert",
+        "prop": "stretcher",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "nod",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "plane",
+      "duration": 1,
+      "caption": "Uçak.",
+      "camera": {
+        "type": "insert",
+        "prop": "plane",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "shrug",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "boat",
+      "duration": 1,
+      "caption": "Tekne.",
+      "camera": {
+        "type": "insert",
+        "prop": "boat",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "wave",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "duration": 1,
+      "caption": "Kamyon.",
+      "camera": {
+        "type": "insert",
+        "prop": "truck",
+        "transition": "glide"
+      },
+      "actions": [
+        {
+          "action": "nod",
           "actor": 0
         }
       ]

@@ -30,7 +30,7 @@ export function frameShot(shot, state, options = {}) {
   const focusPoint = focusObject ? [...focusObject.center] : focus && typeof focus === 'object' && Number.isFinite(focus.x) && Number.isFinite(focus.y) ? [focus.x, focus.y] : null;
   const selected = type === 'wide' ? state.actors
     : type === 'two-shot' ? (actors ?? [0, 1]).map(i => state.actors[i]).filter(Boolean)
-    : lead ? [lead] : [];
+    : type !== 'insert' && lead ? [lead] : [];
   if (!selected.length && type !== 'insert') {
     throw new Error(`Kamera planında karakter bulunamadı: ${type}`);
   }
@@ -40,7 +40,12 @@ export function frameShot(shot, state, options = {}) {
   const xs = [];
   let top = Infinity;
   const wardrobe = options.wardrobe ?? state.wardrobe;
-  for (const a of selected) {
+  const box = options.box;
+  if (box && type !== 'insert') {
+    // Painted extent: bodies of any shape, hats, falls and the props of a clip.
+    xs.push(box.left - 45, box.right + 45);
+    top = box.top - 70;
+  } else for (const a of selected) {
     const [x, y] = headCenter(a);
     let head = 245;
     try {
@@ -56,8 +61,10 @@ export function frameShot(shot, state, options = {}) {
   }
   if (object) {
     const [x, y] = object.center;
-    xs.push(x - object.half - 65, x + object.half + 65);
-    const objectHeight = Number(object.height ?? object.radius ?? object.half * 2 ?? 0);
+    // The grip span can be tiny, the drawing is not.
+    const half = Math.max(object.half, 75);
+    xs.push(x - half - 65, x + half + 65);
+    const objectHeight = Number(object.height ?? object.radius ?? half * 2);
     top = Math.min(top, y - Math.max(135, objectHeight * .5 + 65));
   }
 
@@ -71,8 +78,8 @@ export function frameShot(shot, state, options = {}) {
     case 'wide':
       // Never squash the figures: a wide shot pulls back as far as the cast needs.
       // Keeping the cast close together is a staging job (actor x positions).
-      height = Math.max(2050, fit);
-      cy = -670 - Math.max(0, height - 2200) * .06;
+      height = Math.max(2050, fit, -top + 420);
+      cy = Math.min(-670 - Math.max(0, height - 2200) * .06, top + height * .46);
       break;
     case 'two-shot':
       height = Math.max(1580, fit, -top + 300);
@@ -83,13 +90,23 @@ export function frameShot(shot, state, options = {}) {
       cy = Math.min(-535, top + height * .43);
       break;
     case 'insert':
-      height = Math.max(630, fit);
+      height = Math.max(720, fit);
       cy = object.center[1] + 55;
       break;
     default: {
-      const [, faceY] = headCenter(lead);
-      height = Math.max(type === 'reaction' ? 1120 : 1250, fit, faceY - top + 480);
-      cy = top + height * .5;
+      const [headX, faceY] = headCenter(lead);
+      const base = type === 'reaction' ? 1120 : 1250;
+      if (box) {
+        // A close shot opens up for a wide pose, but only so far. Past that it
+        // holds on to the head and lets the far end of the pose go.
+        height = clamp(Math.max(base, fit, -top + 60), base, 1900);
+        const reach = height * ASPECT / 2 - 260;
+        cx = clamp(cx, headX - reach, headX + reach);
+        cy = Math.min(top + height * .5, 260 - height * .5);
+      } else {
+        height = Math.max(base, fit, faceY - top + 480);
+        cy = top + height * .5;
+      }
     }
   }
   if (focusPoint) { cx = focusPoint[0]; cy = focusPoint[1]; }
@@ -115,7 +132,41 @@ export function createCameraDirector(plan, props, options = {}) {
       angle: props.camera === 'flat' ? 0 : .075 * Math.sin(t * .55),
     };
   };
-  const at = (index, t, state) => index < 0 ? legacy(t) : frameShot(shots[index], state, options);
+  // Extents are sampled on a fixed grid, joined over a second and averaged, so
+  // the frame opens before a big move and never jitters. Any frame can be asked alone.
+  const RATE = 6, SPAN = 3;
+  function extent(index, t, state) {
+    if (!options.measure) return undefined;
+    const {type, actor, actors} = shots[index];
+    if (type === 'insert') return undefined;
+    const who = type === 'wide' ? state.actors.map((_, i) => i) : type === 'two-shot' ? actors ?? [0, 1] : [actor ?? 0];
+    const first = shots[index].start;
+    const last = Math.max(first, Math.min(plan.duration, shots[index + 1]?.start ?? Infinity) - 1 / 30);
+    const painted = k => options.measure(who, clamp(k / RATE, first, last));
+    const union = k => {
+      const boxes = [];
+      for (let j = -SPAN; j <= SPAN; j++) boxes.push(painted(k + j));
+      const seen = boxes.filter(Boolean);
+      return seen.length ? {
+        left: Math.min(...seen.map(b => b.left)), right: Math.max(...seen.map(b => b.right)),
+        top: Math.min(...seen.map(b => b.top)), bottom: Math.max(...seen.map(b => b.bottom)),
+      } : null;
+    };
+    const total = {left: 0, right: 0, top: 0, bottom: 0};
+    let weight = 0;
+    const center = t * RATE;
+    for (let k = Math.ceil(center - SPAN); k <= center + SPAN; k++) {
+      const w = 1 - Math.abs(k - center) / (SPAN + .001), box = union(k);
+      if (!box || w <= 0) continue;
+      for (const key in total) total[key] += box[key] * w;
+      weight += w;
+    }
+    if (!weight) return undefined;
+    for (const key in total) total[key] /= weight;
+    return total;
+  }
+  const at = (index, t, state) => index < 0 ? legacy(t)
+    : frameShot(shots[index], state, {...options, box: extent(index, t, state)});
   return (t, state = plan.sample(t)) => {
     const i = shots.findLastIndex(shot => t >= shot.start);
     const shot = shots[i];

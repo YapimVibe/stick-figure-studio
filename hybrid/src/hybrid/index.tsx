@@ -8,7 +8,7 @@ import {BlendFunction,BloomEffect} from 'postprocessing';
 import {ToneMappingEffect,ToneMappingMode} from 'postprocessing';
 import Legacy from '../generated/legacy.mjs';
 import {defaultScene,LIGHTING_PRESETS} from './scene-config.mjs';
-import {StageLayer} from './StageLayer';
+import {StageLayer,gripProps} from './StageLayer';
 import {buildLocation} from './locations';
 import {CAMERA_FOV,createCameraDirector,positionStageCamera} from './camera.mjs';
 import {InkPass,noInkFallback,NOINK} from '../bridge/ink';
@@ -25,7 +25,13 @@ export type SceneProps=typeof defaultScene & {
   fxCues?:{at:number;type:string;actor?:number;duration?:number;strength?:number;color?:string;x?:number;y?:number;scale?:number;seed?:number}[];
   captionStyle?:{fontFamily?:string;fontSize?:number;color?:string;highlightColor?:string;speakerColors?:Record<string,string>;position?:'top'|'bottom'};
 };
-function compile(props:SceneProps){return Legacy.StickScene.compile(stagePlan(props.plan,{warn:true}));}
+function compile(props:SceneProps){
+  const plan={...props.plan,props:gripProps(props.plan.props as any)} as typeof props.plan;
+  // Compiled episodes are staged already. Moving the cast again would pull
+  // tables and hand-overs out of reach.
+  if((props as any).metadata?.format?.startsWith?.('bolum'))return Legacy.StickScene.compile(plan);
+  return Legacy.StickScene.compile(stagePlan(plan,{warn:true}));
+}
 
 export function resolveTimedCue<T extends {at:number}>(cues:T[]|undefined,t:number):T|undefined{
   let selected:T|undefined;
@@ -42,8 +48,11 @@ function tablesForScene(plan:SceneProps['plan']):Record<string,number>{
 
 const Inner=({plan,props}:{plan:ReturnType<typeof compile>;props:SceneProps})=>{
   const frame=useCurrentFrame(),t=frame/30,{camera,scene}=useThree();
-  const layer=useMemo(()=>new StageLayer(plan,(props.plan.props??[]) as Array<Record<string,unknown>>,{fxCues:resolveFxCues(props.fxCues,plan),impacts:resolveFxCues(props.impacts,plan)}),[plan,props.plan.props,props.fxCues,props.impacts]);
-  const director=useMemo(()=>createCameraDirector(plan,props,{wardrobe:Legacy.StickWardrobe}),[plan,props.shots,props.impacts,props.camera]);
+  const layer=useMemo(()=>new StageLayer(plan,(props.plan.props??[]) as Array<Record<string,unknown>>,{fxCues:resolveFxCues(props.fxCues,plan)}),[plan,props.plan.props,props.fxCues]);
+  const director=useMemo(()=>{
+    const shakes=resolveFxCues(props.fxCues,plan).filter(c=>c.type==='shake').map(c=>({at:c.at,duration:c.duration??.5,strength:c.strength??.8}));
+    return createCameraDirector(plan,{...props,impacts:[...(props.impacts??[]),...shakes]},{wardrobe:Legacy.StickWardrobe,measure:(who:number[],at:number)=>layer.measure(who,at)});
+  },[plan,layer,props.shots,props.impacts,props.fxCues,props.camera]);
   const cueLocations=useMemo(()=>[...(props.locationCues??[])].sort((a,b)=>a.at-b.at),[props.locationCues]);
   const cueLighting=useMemo(()=>[...(props.lightingCues??[])].sort((a,b)=>a.at-b.at),[props.lightingCues]);
   const tables=useMemo(()=>tablesForScene(props.plan),[props.plan]);
@@ -81,11 +90,12 @@ const HybridDelivery=(props:SceneProps)=>{
   const captionSize=props.resolution==='1080p'?84:60;
   const words=caption?.words?.length?caption.words:caption?.text?.split(/\s+/u).map((word,i,all)=>({text:word,start:caption.start+(caption.end-caption.start)*i/all.length,end:caption.start+(caption.end-caption.start)*(i+1)/all.length}));
   const style=props.captionStyle??{}; const faceState=plan.sample(t).actors; const facesLow=faceState.some(a=>(a.pose?.hip?.[1]??0)>-850); const captionBottom=style.position==='top'?undefined:(facesLow?150:116);
-  const captionContent=words?.map((word,i)=><span key={`${word.text}-${i}`} style={{color:i===words.findIndex(w=>t>=w.start&&t<w.end)?(style.highlightColor??'#ffd23a'):(style.speakerColors?.[caption.speaker??'']??style.color??'#fff9db'),margin:'0 .12em'}}>{word.text}</span>);
+  const captionContent=words?.map((word,i)=><React.Fragment key={`${word.text}-${i}`}>{i?' ':''}<span style={{color:i===words.findIndex(w=>t>=w.start&&t<w.end)?(style.highlightColor??'#ffd23a'):(style.speakerColors?.[caption.speaker??'']??style.color??'#fff9db')}}>{word.text}</span></React.Fragment>);
   const shot=props.shots?.slice().sort((a,b)=>resolveShotTime(a,plan)-resolveShotTime(b,plan)).findLast(s=>t>=resolveShotTime(s,plan));
   const transition=shot?.transition; const td=Math.max(.1,shot?.duration??.5); const tu=Math.max(0,Math.min(1,(t-resolveShotTime(shot,plan))/td));
-  const overlay=transition==='iris'?<div style={{position:'absolute',inset:0,background:'#17131b',clipPath:`circle(${Math.max(0,(1-tu)*160)}% at 50% 50%)`,pointerEvents:'none'}}/>:transition==='smash'&&tu<.3?<div style={{position:'absolute',inset:0,background:`rgba(255,247,213,${(1-tu/.3)*.7})`,pointerEvents:'none'}}/>:null;
-  return <AbsoluteFill><ThreeCanvas width={props.resolution==='1080p'?1080:720} height={props.resolution==='1080p'?1920:1280} shadows gl={{antialias:false,stencil:false,powerPreference:'high-performance',toneMappingExposure:1}} camera={{fov:CAMERA_FOV,near:.12,far:90}}><Inner plan={plan} props={props}/></ThreeCanvas>{overlay}{(!props.showCues&&caption)&&<div style={{position:'absolute',...(style.position==='top'?{top:116}:{bottom:captionBottom}),left:48,right:48,textAlign:'center',fontSize:style.fontSize??captionSize,fontFamily:style.fontFamily??'Arial',fontWeight:900,lineHeight:1.05,color:style.color??'#fff9db',WebkitTextStroke:'2px #352c30',textShadow:'0 3px 0 #352c30, 0 0 8px #352c30',padding:0,pointerEvents:'none'}}>{captionContent}</div>}{props.showTitle&&<><div style={{position:'absolute',top:64,left:35,padding:'8px 14px',background:'#d5a651',color:'#2b2528',fontFamily:'Arial',fontWeight:900,fontSize:18,borderRadius:5,border:'2px solid #342d2b'}}>STICK FIGURE STUDIO · 3D HİBRİT</div><div style={{position:'absolute',bottom:152,left:40,right:40,textAlign:'center',fontSize:31,fontFamily:'Arial',fontWeight:700,color:'#fff9db',textShadow:'0 2px 4px #292124',padding:14,borderRadius:12,background:'#352c30d9'}}>{label}</div></>}</AbsoluteFill>;
+  const overlay=transition==='iris'&&tu<1?<div style={{position:'absolute',inset:0,background:'#17131b',maskImage:`radial-gradient(circle at 50% 44%,transparent ${tu*100}%,#000 ${tu*100+.4}%)`,pointerEvents:'none'}}/>:transition==='smash'&&tu<.3?<div style={{position:'absolute',inset:0,background:`rgba(255,247,213,${(1-tu/.3)*.7})`,pointerEvents:'none'}}/>:null;
+  const vignette=resolveFxCues(props.fxCues,plan).filter(c=>c.type==='vignette').reduce((amount,c)=>{const u=(t-c.at)/Math.max(.1,c.duration??1);return u<0||u>1?amount:Math.max(amount,Math.min(1,u/.15,(1-u)/.15)*(c.strength??.7));},0);
+  return <AbsoluteFill><ThreeCanvas width={props.resolution==='1080p'?1080:720} height={props.resolution==='1080p'?1920:1280} shadows gl={{antialias:false,stencil:false,powerPreference:'high-performance',toneMappingExposure:1}} camera={{fov:CAMERA_FOV,near:.12,far:90}}><Inner plan={plan} props={props}/></ThreeCanvas>{vignette>0&&<div style={{position:'absolute',inset:0,background:`radial-gradient(circle at 50% 45%,transparent 32%,rgba(8,4,12,${vignette}) 78%)`,pointerEvents:'none'}}/>}{overlay}{(!props.showCues&&caption)&&<div style={{position:'absolute',...(style.position==='top'?{top:116}:{bottom:captionBottom}),left:48,right:48,textAlign:'center',fontSize:style.fontSize??captionSize,fontFamily:style.fontFamily??'Arial',fontWeight:900,lineHeight:1.05,textWrap:'balance',overflowWrap:'anywhere',color:style.color??'#fff9db',WebkitTextStroke:'2px #352c30',textShadow:'0 3px 0 #352c30, 0 0 8px #352c30',padding:0,pointerEvents:'none'}}>{captionContent}</div>}{props.showTitle&&<><div style={{position:'absolute',top:64,left:35,padding:'8px 14px',background:'#d5a651',color:'#2b2528',fontFamily:'Arial',fontWeight:900,fontSize:18,borderRadius:5,border:'2px solid #342d2b'}}>STICK FIGURE STUDIO · 3D HİBRİT</div><div style={{position:'absolute',bottom:152,left:40,right:40,textAlign:'center',fontSize:31,fontFamily:'Arial',fontWeight:700,color:'#fff9db',textShadow:'0 2px 4px #292124',padding:14,borderRadius:12,background:'#352c30d9'}}>{label}</div></>}</AbsoluteFill>;
 };
 function resolveShotTime(shot:any,plan:any){if(!shot)return Infinity;return typeof shot.at==='string'?plan.cues[shot.at]??0:Number.isFinite(shot.at)?shot.at:0;}
 function resolveFxCues(cues:any[]|undefined,plan:any){return (cues??[]).map(c=>({...c,at:typeof c.at==='string'?plan.cues[c.at]:c.at})).filter(c=>Number.isFinite(c.at));}
