@@ -46,6 +46,10 @@ Her yeni video öncesinde ihtiyaç listesini `asset-library/catalog.json` ile e�
 
 Hibrit 3D için `npm run hybrid:new -- <proje>` ve `npm run hybrid:render -- <proje>` kullan. Eski `StickScene.compile` oyunculuğu ve nesne sürekliliğini koru, 3D ortamı katalogdan seç. İş bitince `npm run hybrid:test` ve görsel/temas QA yap. VoysLity V4 Turbo tercih edilir; API anahtarlarını repo veya katalog kaydına koyma.
 
+## Dizi videosunda karakteri kopyalama, `dizi/` kullan
+
+Dikey diyalog dizilerinde yüz, el, kıyafet ve poz kodunu bölüm dosyasına kopyalama. [Dizi kütüphanesini](dizi/README.md) yükle ve `DiziRig.person(ctx, who, options)` çağır. Karakteri `CAST` veya `style` ile özelleştir. Yeni ortak parçaları `dizi/` altında geliştir. `node dizi/galeri.mjs` ile yüzleri ve büyütülmüş el, dirsek ve eşya temaslarını kontrol et. `node dizi/sina.mjs` ile çizim testini çalıştır.
+
 ## Komedi kütüphanesi: karakter, yüz, hareket, eşya, mekân
 
 Sahne kurmadan önce buradakileri kullan; aynısını yeniden çizme.
