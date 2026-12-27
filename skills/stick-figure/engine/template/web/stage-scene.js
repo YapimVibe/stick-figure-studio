@@ -22,6 +22,23 @@ const StickScene=(()=>{
     rrect(c,x-187,-354,374,43,10);fillStroke(c,'#d69556',8,INK);
     line(c,x-170,-342,x+170,-342,5,'#ffe0a2');
   }
+  // How firmly each hand is committed to an object. Body types may move free
+  // hands with the shoulders but must leave a committed hand where it is.
+  function contacts(state,a,desk){
+    const out={L:a.pose.contact?.L??0,R:a.pose.contact?.R??0};
+    for(const k of ['L','R']){
+      const [u,v]=a.pose.arms[k].end,x=a.x+a.flip*u;
+      for(const p of state.props){
+        const dx=p.half*Math.cos(p.angle),dy=p.half*Math.sin(p.angle);
+        for(const s of [-1,1]){
+          const w=clamp((190-Math.hypot(x-p.center[0]-s*dx,v-p.center[1]-s*dy))/140);
+          out[k]=Math.max(out[k],w*w*(3-2*w));
+        }
+      }
+    }
+    if(desk)out.R=Math.max(out.R,clamp(a.pose.props.reach??1));
+    return out;
+  }
   function render(c,state,plan,camera,{flip=1,drawActor=drawStick,drawSet=room,
     drawTable=table,drawObject=StickPickup.object}={}){
     if(![1,-1].includes(flip))throw RangeError('Expected flip 1 or -1');
@@ -46,11 +63,13 @@ const StickScene=(()=>{
           drawObject(c,p);
         }finally{c.restore()}
       }
+      for(const p of state.interactions??[])if(!p.foreground)(p.origin?GagMotions:StickInteractions).draw(c,p);
       const matrix=c.getTransform();
-      for(const [i,a] of state.actors.entries()){
+      // Interactions may move an actor in depth. Equal depths keep cast order.
+      for(const [i,a] of [...state.actors.entries()].sort(([,p],[,q])=>(p.z??0)-(q.z??0))){
         const desk=state.stations.find(s=>s.actor===i);
         drawActor(c,{hat:'none',belt:false,cols:[palette[i%palette.length],'#fff1d2'],...a.style,
-          x:a.x,y:0,s:1000,flip:a.flip,t:state.source,sequence:'sceneActor',physics:{pose:a.pose},
+          x:a.x,y:a.y??0,s:1000*(a.scale??1),flip:a.flip,t:state.source,time:state.time,sceneCues:plan.clock.cues,contact:contacts(state,a,desk),sequence:'sceneActor',physics:{pose:a.pose},
           armInFront:a.action==='phone'||a.action==='wave',
           prop(ctx,k){
             if(desk&&k==='R'){
@@ -60,9 +79,11 @@ const StickScene=(()=>{
           hand(ctx,k,end){
             const h=a.pose.props.hands[k];
             ctx.save();ctx.translate(...end);ctx.rotate(-a.pose.lean);ctx.scale(.001,.001);
-            StickStage.hand(ctx,h.grip,h.turn);ctx.restore();
+            if(h.size){const z=1+(h.size-1)*.62;ctx.scale(z,z)}
+            StickStage.hand(ctx,h.grip,h.turn,{point:h.point??0,pose:h.pose});ctx.restore();
           }});
       }
+      for(const p of state.interactions??[])if(p.foreground)(p.origin?GagMotions:StickInteractions).draw(c,p);
     }finally{c.restore()}
   }
   function compile(options){
@@ -82,12 +103,24 @@ const StickScene=(()=>{
         ...plan.counters.values(),...plan.stations.map(s=>s.center)];
       const min=Math.min(...xs),max=Math.max(...xs);
       const fixed={cx:(min+max)/2,cy:-470,z:Math.min(1.4,970/(max-min+740))};
+      // Leaps and falls need more room than a standing figure.
+      const gags=plan.beats.flatMap(b=>b.commands.filter(c=>c.motion).map(c=>{
+        const a=b.actors[c.actor],e=GagMotions.extent(c.motion,c.distance,a.style);
+        return {x:e.x.map(v=>a.x+a.flip*v),top:e.top};
+      }).concat(b.commands.filter(c=>c.interaction).map(c=>{
+        const a=b.actors[c.actor],e=StickInteractions.extent(c.interaction,c.to==null?undefined:Math.abs(b.actors[c.to].x-a.x));
+        return {x:e.x.map(v=>a.x+a.flip*v),top:e.top};
+      })));
+      if(gags.length){
+        const lo=Math.min(min-370,...gags.flatMap(g=>g.x)),hi=Math.max(max+370,...gags.flatMap(g=>g.x));
+        fixed.cx=(lo+hi)/2;fixed.z=Math.min(fixed.z,970/(hi-lo),930/(-Math.min(...gags.map(g=>g.top))-470));
+      }
       camera=()=>({...fixed});
     }
     return Object.freeze({duration:clock.duration,frames,cues:clock.cues,sample,camera,
       draw(ctx,time,options){
         const state=sample(time);
-        render(ctx,state,plan,camera(time),options);
+        render(ctx,{...state,time},plan,camera(time),options);
         return state;
       }});
   }

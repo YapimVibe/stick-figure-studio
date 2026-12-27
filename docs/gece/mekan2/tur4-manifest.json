@@ -1,0 +1,175 @@
+{
+  "round": "tur4",
+  "ids": [
+    "location.swimming-pool",
+    "location.mars-surface",
+    "location.courtroom",
+    "location.elevator",
+    "location.submarine",
+    "location.bank",
+    "location.hospital",
+    "location.market"
+  ],
+  "frames": [
+    {
+      "id": "location.swimming-pool",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-swimming-pool-wide.png"
+    },
+    {
+      "id": "location.swimming-pool",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-swimming-pool-medium.png"
+    },
+    {
+      "id": "location.swimming-pool",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-swimming-pool-close.png"
+    },
+    {
+      "id": "location.swimming-pool",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-swimming-pool-two-shot.png"
+    },
+    {
+      "id": "location.mars-surface",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-mars-surface-wide.png"
+    },
+    {
+      "id": "location.mars-surface",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-mars-surface-medium.png"
+    },
+    {
+      "id": "location.mars-surface",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-mars-surface-close.png"
+    },
+    {
+      "id": "location.mars-surface",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-mars-surface-two-shot.png"
+    },
+    {
+      "id": "location.courtroom",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-courtroom-wide.png"
+    },
+    {
+      "id": "location.courtroom",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-courtroom-medium.png"
+    },
+    {
+      "id": "location.courtroom",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-courtroom-close.png"
+    },
+    {
+      "id": "location.courtroom",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-courtroom-two-shot.png"
+    },
+    {
+      "id": "location.elevator",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-elevator-wide.png"
+    },
+    {
+      "id": "location.elevator",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-elevator-medium.png"
+    },
+    {
+      "id": "location.elevator",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-elevator-close.png"
+    },
+    {
+      "id": "location.elevator",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-elevator-two-shot.png"
+    },
+    {
+      "id": "location.submarine",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-submarine-wide.png"
+    },
+    {
+      "id": "location.submarine",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-submarine-medium.png"
+    },
+    {
+      "id": "location.submarine",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-submarine-close.png"
+    },
+    {
+      "id": "location.submarine",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-submarine-two-shot.png"
+    },
+    {
+      "id": "location.bank",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-bank-wide.png"
+    },
+    {
+      "id": "location.bank",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-bank-medium.png"
+    },
+    {
+      "id": "location.bank",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-bank-close.png"
+    },
+    {
+      "id": "location.bank",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-bank-two-shot.png"
+    },
+    {
+      "id": "location.hospital",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-hospital-wide.png"
+    },
+    {
+      "id": "location.hospital",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-hospital-medium.png"
+    },
+    {
+      "id": "location.hospital",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-hospital-close.png"
+    },
+    {
+      "id": "location.hospital",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-hospital-two-shot.png"
+    },
+    {
+      "id": "location.market",
+      "shot": "wide",
+      "file": "docs/gece/mekan2/tur4-market-wide.png"
+    },
+    {
+      "id": "location.market",
+      "shot": "medium",
+      "file": "docs/gece/mekan2/tur4-market-medium.png"
+    },
+    {
+      "id": "location.market",
+      "shot": "close",
+      "file": "docs/gece/mekan2/tur4-market-close.png"
+    },
+    {
+      "id": "location.market",
+      "shot": "two-shot",
+      "file": "docs/gece/mekan2/tur4-market-two-shot.png"
+    }
+  ]
+}

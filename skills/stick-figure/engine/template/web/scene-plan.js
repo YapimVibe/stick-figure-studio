@@ -50,7 +50,7 @@ const StickScenePlan=(()=>{
         check(Number.isFinite(delay)&&delay>=0,'invalid delay');
         check(watch==null||(isActor(watch)&&watch!==actor)||items.some(p=>p.id===watch),'invalid gaze target');
         const cmd={id,actor,action,expression,delay,watch};
-        check(expression==null||StickAct.expressions.includes(expression),'unknown expression');
+        check(expression==null||StickAct.hasExpression(expression),'unknown expression');
         let seconds=lengths[action],markers=events[action]??{};
         const prop=action==='take'?items.find(p=>p.id===q.prop):held(actor);
         if(action==='walk'){
@@ -97,6 +97,40 @@ const StickScenePlan=(()=>{
           check(!stations.some(s=>Math.abs(s.center-center)<440)&&
             ![...counters.values()].some(x=>Math.abs(x-center)<405),'overlapping workstations');
           stations.push({center,start:start+delay,cmd});
+        }else if(action==='interaction'||action==='interact'||StickInteractions.has(action)){
+          const interaction=StickInteractions.resolve(q.motion??q.interaction??q.type??q.name??((action==='interaction'||action==='interact')?null:action));
+          check(StickInteractions.has(interaction),'unknown interaction '+(q.motion??q.interaction??q.type??action));
+          check(to!=null||StickInteractions.solo(interaction),interaction+' needs a partner in `to`');
+          check(!held(actor)&&(to==null||!held(to)),'interaction requires free hands');
+          cmd.interaction=interaction;
+          if(to!=null){
+            check(isActor(to)&&to!==actor&&cast[to].flip===-a.flip,'interaction needs an opposite-facing partner');
+            cmd.to=to;
+            const gap=(cast[to].x-a.x)*a.flip;
+            check(gap>=420&&gap<=1200,'interaction partners are out of reach');
+            reserve(to);
+          }
+          seconds=StickInteractions.duration(interaction);
+          markers=StickInteractions.markers(interaction);
+          // Profiles read best for contact. An authored view wins.
+          for(const who of to==null?[a]:[a,cast[to]])if((q.view??'side')!=='front'&&who.style.view==null)
+            who.style.views=[...(who.style.views??[]),{during:id,view:q.view??'side'}];
+        }else if(action==='gag'){check(typeof q.motion==='string'&&GagMotions.names.includes(q.motion),'unknown gag motion');
+          cmd.motion=q.motion;
+          // Travelling gags may leave the actor at a new mark, like a walk.
+          if(to!=null){
+            check(GagMotions.travels(q.motion),'gag motion cannot travel '+q.motion);
+            const x=counters.has(to)?counters.get(to)-a.flip*320:to;
+            check(Number.isFinite(x)&&x!==a.x,'invalid gag destination');
+            cmd.distance=(x-a.x)*a.flip;cmd.x=x;
+            writes.push(()=>{a.x=x});
+          }
+          seconds=GagMotions.duration(q.motion,cmd.distance);
+          markers=GagMotions.markers(q.motion);
+          check(!held(actor)||!GagMotions.usesHands(q.motion),'gag requires free hands '+q.motion);
+          // Clips that read best in profile turn the actor. An authored view wins.
+          const view=q.view??GagMotions.view(q.motion);
+          if(view!=='front'&&a.style.view==null)a.style.views=[...(a.style.views??[]),{during:id,view}];
         }else check(Object.hasOwn(lengths,action),'unknown action '+action);
         const d=cmd.duration=q.duration??seconds;
         check(Number.isFinite(d)&&d>0,'invalid duration');

@@ -161,12 +161,8 @@ const StickCast=(()=>{
         hand(ctx,k,end){
           ctx.save();ctx.translate(...end);ctx.rotate(-pose.lean);ctx.scale(.001,.001);
           const h=pose.props.hands[k];
-          if(k==='L')ctx.scale(-1,1);
-          ctx.rotate(h.turn);
           const point=clamp(h.point);
-          if(point>0)for(const [width,color] of [[22,INK],[12,'#fff5d9']])
-            line(ctx,-10,-12,-10,-12-70*point,width,color);
-          StickStage.hand(ctx,lerp(h.grip,1,point));
+          StickStage.hand(ctx,lerp(h.grip,1,point),k==='L'?-h.turn:h.turn,{point});
           ctx.restore();
         }}));
     }

@@ -1,0 +1,55 @@
+{
+  "id": "ornek-kisa",
+  "title": "Kısa kütüphane duman testi",
+  "location": "location.bedroom",
+  "lighting": "night",
+  "resolution": "720p",
+  "cast": [
+    {
+      "x": -420,
+      "style": {
+        "character": "teyze",
+        "mood": "supheli",
+        "view": "front",
+        "face": {"nose": "patates", "head": "armut"},
+        "views": [{"during": "git", "view": "side"}]
+      }
+    },
+    {
+      "x": 480,
+      "facing": -1,
+      "style": {"character": "sarjAleti", "mood": "kizgin", "carry": "bavul"}
+    }
+  ],
+  "beats": [
+    {
+      "id": "p01",
+      "duration": 2.2,
+      "caption": "Teyze kabloya bakıyor.",
+      "location": "location.living-room",
+      "lighting": "evening",
+      "camera": {"type": "two-shot", "transition": "whip"},
+      "actions": [{"id": "git", "action": "walk", "actor": 0, "to": -380}]
+    },
+    {
+      "id": "p02",
+      "duration": 3.4,
+      "caption": "Kablo fısıldıyor.",
+      "punchline": true,
+      "camera": {"type": "two-shot", "transition": "iris"},
+      "actions": [{"action": "interaction", "motion": "whisper", "actor": 0, "to": 1}],
+      "fx": "impactStar"
+    },
+    {
+      "id": "p03",
+      "duration": 2.2,
+      "caption": "İkisi de donuyor.",
+      "actions": [{"action": "gag", "motion": "freeze", "actor": 1, "expression": "yanbakis"}]
+    }
+  ],
+  "sound": {
+    "music": "bed-night",
+    "mute": ["whooshCut"],
+    "cues": [{"t": 0.15, "sfx": "ding", "gain": 0.45}]
+  }
+}

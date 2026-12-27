@@ -240,9 +240,7 @@ const StickPerformance=(()=>{
             const {grip,turn}=pose.props.hands[k];
             if(k==='R'&&pose.props.tray){
               // Horizontal pad at y=-28 in wrist space.
-              for(const [width,col] of [[31,INK],[20,'#fff5d9']]){
-                line(ctx,-9,-13,57,-13,width,col);line(ctx,-8,-9,18,8,width,col);
-              }
+              ctx.translate(0,2);StickHands.slab(ctx,1,true);
             }else StickStage.hand(ctx,grip,turn);
             ctx.restore();
           }});

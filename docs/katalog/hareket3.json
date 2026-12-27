@@ -1,0 +1,599 @@
+[
+  {
+    "id": "motion.gag-eatHungrily",
+    "category": "motion",
+    "name": "Obur gibi yeme",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "yemek",
+      "but",
+      "açlık"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'eatHungrily'. But yutulur, kemik omuzdan geriye atılır, karın ovulur. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "eatHungrily"
+  },
+  {
+    "id": "motion.gag-spitTake",
+    "category": "motion",
+    "name": "İçeceği püskürtme",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "içecek",
+      "şaşkınlık",
+      "kupa"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'spitTake'. Kupadan içer, duyduğuna inanamaz ve püskürtür. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "spitTake"
+  },
+  {
+    "id": "motion.gag-sneezeLaunch",
+    "category": "motion",
+    "name": "Geri uçuran hapşırık",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "hapşırık",
+      "uçma",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'sneezeLaunch'. Üç kez gerilir, hapşırıkla geriye uçup sırtüstü düşer. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sneezeLaunch"
+  },
+  {
+    "id": "motion.gag-sweepFloor",
+    "category": "motion",
+    "name": "Süpürme",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "süpürge",
+      "temizlik",
+      "halı"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'sweepFloor'. Tozu halının altına süpürür, halı kabarır. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sweepFloor"
+  },
+  {
+    "id": "motion.gag-halay",
+    "category": "motion",
+    "name": "Halay",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "dans",
+      "mendil",
+      "davul"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'halay'. Mendil sallar, davul eşliğinde zıplar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "halay"
+  },
+  {
+    "id": "motion.gag-bellyDance",
+    "category": "motion",
+    "name": "Göbek dansı",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "dans",
+      "göbek",
+      "kemer"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'bellyDance'. Pullu kemerle kalça atar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "bellyDance"
+  },
+  {
+    "id": "motion.gag-robotDance",
+    "category": "motion",
+    "name": "Robot dansı",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "dans",
+      "robot"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'robotDance'. Kesik kesik pozlar, tepede yanıp sönen anten. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "robotDance"
+  },
+  {
+    "id": "motion.gag-flossDance",
+    "category": "motion",
+    "name": "Floss dansı",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "dans",
+      "kol sallama"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'flossDance'. Kollar kalçanın iki yanına savrulur, yüz donuk. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "flossDance"
+  },
+  {
+    "id": "motion.gag-pushUpFail",
+    "category": "motion",
+    "name": "Başarısız şınav",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "spor",
+      "şınav",
+      "yorgunluk"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'pushUpFail'. Titreyerek iner, yere yapışır, beyaz bayrak çeker. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "pushUpFail"
+  },
+  {
+    "id": "motion.gag-phoneScroll",
+    "category": "motion",
+    "name": "Telefona dalma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "telefon",
+      "kaydırma",
+      "şok"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'phoneScroll'. Kamburlaşıp kaydırır, gördüğüyle beyni patlar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "phoneScroll"
+  },
+  {
+    "id": "motion.gag-selfie",
+    "category": "motion",
+    "name": "Özçekim",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "telefon",
+      "fotoğraf",
+      "poz"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'selfie'. Üç poz, üç flaş; sonucu görünce yüzü ekşir. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "selfie"
+  },
+  {
+    "id": "motion.gag-pray",
+    "category": "motion",
+    "name": "Dua",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "dua",
+      "diz çökme",
+      "ışık"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'pray'. Diz çöker, bulut açılır, sonra ışık söner. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "pray"
+  },
+  {
+    "id": "motion.gag-binoculars",
+    "category": "motion",
+    "name": "Dürbünle bakma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "dürbün",
+      "gözetleme",
+      "şaşkınlık"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'binoculars'. Etrafı tarar, dürbün uzar, havaya sıçrar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "binoculars"
+  },
+  {
+    "id": "motion.gag-sleepStanding",
+    "category": "motion",
+    "name": "Ayakta uyuma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "uyku",
+      "rüya balonu",
+      "irkilme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'sleepStanding'. Öne devrilecek kadar eğilir, balon patlar, irkilir. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sleepStanding"
+  },
+  {
+    "id": "motion.gag-carryOverhead",
+    "category": "motion",
+    "name": "Baş üstünde kasa",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "ağır yük",
+      "kasa",
+      "ezilme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'carryOverhead'. Kasayı kaldırıp taşır, altında ezilir. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "carryOverhead"
+  },
+  {
+    "id": "motion.gag-liftFail",
+    "category": "motion",
+    "name": "Kaldıramama",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "halter",
+      "güç",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'liftFail'. Halter kıpırdamaz, eli kayar, geriye uçar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "liftFail"
+  },
+  {
+    "id": "motion.gag-bow",
+    "category": "motion",
+    "name": "Reverans",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "selam",
+      "gül",
+      "sahne"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'bow'. Yerlere kadar eğilir, güller yağar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "bow"
+  },
+  {
+    "id": "motion.gag-salute",
+    "category": "motion",
+    "name": "Asker selamı",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "selam",
+      "asker",
+      "madalya"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'salute'. Topuk vurup selam durur, madalyalar belirir. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "salute"
+  },
+  {
+    "id": "motion.gag-knockDoor",
+    "category": "motion",
+    "name": "Kapı çalma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "kapı",
+      "yumruk",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'knockDoor'. Önce kibar, sonra öfkeli çalar; kapıyla birlikte devrilir. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "knockDoor"
+  },
+  {
+    "id": "motion.gag-peekCorner",
+    "category": "motion",
+    "name": "Köşeden gözetleme",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "duvar",
+      "saklanma",
+      "gözetleme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'peekCorner'. Duvarın önce bir, sonra öbür yanından bakar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "peekCorner"
+  },
+  {
+    "id": "motion.gag-shiverFreeze",
+    "category": "motion",
+    "name": "Donma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "soğuk",
+      "buz",
+      "titreme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'shiverFreeze'. Titrer, buz kalıbına döner, buz çatlar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "shiverFreeze"
+  },
+  {
+    "id": "motion.gag-meltHeat",
+    "category": "motion",
+    "name": "Sıcaktan erime",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "sıcak",
+      "güneş",
+      "erime"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'meltHeat'. Güneş altında su birikintisine dönüşür. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "meltHeat"
+  },
+  {
+    "id": "motion.gag-jumpJoy",
+    "category": "motion",
+    "name": "Sevinç zıplaması",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "sevinç",
+      "zıplama",
+      "konfeti"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'jumpJoy'. Topuklarını havada çarparak zıplar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "jumpJoy"
+  },
+  {
+    "id": "motion.gag-kickHurt",
+    "category": "motion",
+    "name": "Taşa tekme",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "tekme",
+      "taş",
+      "acı"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'kickHurt'. Kayaya vurur, şişen ayağını tutar ve ağlar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "kickHurt"
+  },
+  {
+    "id": "motion.gag-slowClap",
+    "category": "motion",
+    "name": "Ağır alkış",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "alkış",
+      "alay"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'slowClap'. Bıkkın yüzle ağır ağır alkışlar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "slowClap"
+  },
+  {
+    "id": "motion.gag-duckExplosion",
+    "category": "motion",
+    "name": "Patlamadan kaçma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "bomba",
+      "patlama",
+      "yere yatma"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'duckExplosion'. Yere atlar, bomba patlar, başına saksı düşer. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "duckExplosion"
+  },
+  {
+    "id": "motion.gag-umbrellaWind",
+    "category": "motion",
+    "name": "Rüzgâra kapılma",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "şemsiye",
+      "rüzgâr",
+      "uçma"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'umbrellaWind'. Şemsiye ters döner, onu havaya kaldırır. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "umbrellaWind"
+  },
+  {
+    "id": "motion.gag-airGuitar",
+    "category": "motion",
+    "name": "Süpürgeyle gitar",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "müzik",
+      "gitar",
+      "süpürge"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'airGuitar'. Dizlerinin üstünde kayarak süpürge çalar. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "airGuitar"
+  },
+  {
+    "id": "motion.gag-hammerThumb",
+    "category": "motion",
+    "name": "Parmağa çekiç",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "çekiç",
+      "çivi",
+      "acı"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'hammerThumb'. Çiviyi ıskalar, başparmağı balon gibi şişer. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "hammerThumb"
+  },
+  {
+    "id": "motion.gag-yawnStretch",
+    "category": "motion",
+    "name": "Esneme",
+    "source": "skills/stick-figure/engine/template/web/gag-motions.js",
+    "api": "StickScene action:'gag' / GagMotions.apply",
+    "tags": [
+      "tek karakter",
+      "komedi",
+      "uyku",
+      "esneme",
+      "gerinme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'gag', motion:'yawnStretch'. Kocaman esneyip gerinir, uykusu geçmez. Eller boş olmalı.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "yawnStretch"
+  }
+]

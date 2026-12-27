@@ -34,6 +34,19 @@ const StickAct = (() => {
     }
     return {acting:values,look,blink};
   }
+  // Extra expressions may use longer vectors. Existing ones are padded with
+  // zeros, so every blend stays numeric and the original art is unchanged.
+  const names=Object.keys(faces);
+  function extendFaces(more,length,alias={}) {
+    for(const v of Object.values(faces)) while(v.length<length) v.push(0);
+    for(const [k,v] of Object.entries(more)) {
+      if(Object.hasOwn(faces,k)||v.length!==length||!v.every(Number.isFinite)) throw Error('Invalid expression '+k);
+      faces[k]=v.slice();names.push(k);
+    }
+    // Aliases resolve everywhere but are not listed as separate faces.
+    for(const [k,v] of Object.entries(alias)) if(!Object.hasOwn(faces,k)) faces[k]=faces[v];
+    return {...faces};
+  }
   // The centre and corners of the mouth in head coordinates. Props
   // touching the face must use the same offsets as the drawing path.
   function mouth(f,side=0){
@@ -42,7 +55,8 @@ const StickAct = (() => {
     const round=f.round??(clamp((open-24)/27)*clamp((42-width)/16));
     return [turn*.85+skew+side*width,77-open*.23+(side?drop+round*open*.44:0)];
   }
-  function drawFaceArt(c,hx,hy,f) {
+  function drawFaceArt(c,hx,hy,f,t=0,look) {
+    if(typeof StickExpressions!=='undefined'&&(look||f.acting[12]>0)) return StickExpressions.draw(c,hx,hy,f,t,look);
     const [rx,ry,pupil,up,angle,offset,w,drop,open,blush,,happy]=f.acting;
     const [dx,dy]=f.look, yaw=f.yaw??0, turn=f.yaw==null?dx*28:52*yaw;
     c.save(); c.translate(hx,hy); c.scale(.001,.001);
@@ -211,5 +225,5 @@ const StickAct = (() => {
     q.face=face(t,[[0,'calm',0],[.1,'focus'],[1.15,'effort'],[1.65,'calm'],[2.24,'focus'],[2.99,'relief']],gaze(q,[socket[0]+77,socket[1]-57]),pulse(t,1.54,1.61,1.63,1.71));
     return {...q,socket,closed,lift};
   }
-  return Object.freeze({pose,chain,face,mouth,drawFaceArt,gaze,spar,gap,glove,strikes,trace,write,hold,expressions:Object.keys(faces)});
+  return Object.freeze({pose,chain,face,mouth,drawFaceArt,gaze,spar,gap,glove,strikes,trace,write,hold,extendFaces,hasExpression:n=>Object.hasOwn(faces,n),expressions:names});
 })();

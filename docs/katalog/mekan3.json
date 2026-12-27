@@ -1,0 +1,436 @@
+[
+ {
+  "id": "location.bathroom",
+  "category": "location",
+  "name": "Banyo",
+  "source": "hybrid/src/library/locations/bathroom.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "banyo",
+   "küvet",
+   "duş",
+   "sifon",
+   "klozet",
+   "ördek",
+   "ayna",
+   "hamam",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Ayaklı küvet ve perde, duş, zincirli rezervuar, klozet, oval ayna, lastik ördek; sabun köpükleri uçuşur. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.balcony",
+  "category": "location",
+  "name": "Balkon",
+  "source": "hybrid/src/library/locations/balcony.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "balkon",
+   "çamaşır",
+   "kedi",
+   "tente",
+   "apartman",
+   "saksı",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Çizgili tente, çamaşır ipi, korkulukta uyuyan kedi, karşı apartmanlar, çanak anten, sardunyalar; çamaşır sallanır. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.rooftop",
+  "category": "location",
+  "name": "Çatı katı",
+  "source": "hybrid/src/library/locations/rooftop.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "çatı",
+   "dam",
+   "güneş enerjisi",
+   "anten",
+   "baca",
+   "gün batımı",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Güneş enerjisi ve su tankı, tuğla baca, anten ormanı, ampul dizisi, mor gün batımı silueti; baca tüter. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.barber-shop",
+  "category": "location",
+  "name": "Berber dükkânı",
+  "source": "hybrid/src/library/locations/barber-shop.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "berber",
+   "kuaför",
+   "berber koltuğu",
+   "ayna",
+   "berber direği",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Kırmızı berber koltuğu, dönen berber direği, ampullü aynalar, saç modeli portreleri, dama zemin, dökülmüş saçlar. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.coffee-house",
+  "category": "location",
+  "name": "Kahvehane",
+  "source": "hybrid/src/library/locations/coffee-house.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "kahvehane",
+   "çay ocağı",
+   "okey",
+   "semaver",
+   "tavla",
+   "maç",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Semaver, okey masası, tavla, tüplü televizyonda maç, çay bardağı rafı, sarkaçlı saat. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.wedding-hall",
+  "category": "location",
+  "name": "Düğün salonu",
+  "source": "hybrid/src/library/locations/wedding-hall.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "düğün",
+   "nikah",
+   "gelin",
+   "damat",
+   "pasta",
+   "salon",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Gül kemeri, üç katlı pasta ve gelin-damat figürü, kırmızı halı, avize, kalp balonlar, konfeti. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.bazaar",
+  "category": "location",
+  "name": "Çarşı pazarı",
+  "source": "hybrid/src/library/locations/bazaar.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "çarşı",
+   "pazar",
+   "kapalıçarşı",
+   "baharat",
+   "kilim",
+   "fener",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Kademeli çizgili kemerler, renkli cam fenerler, baharat çuvalları, kilimler, kavanoz rafları. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.village-square",
+  "category": "location",
+  "name": "Köy meydanı",
+  "source": "hybrid/src/library/locations/village-square.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "köy",
+   "meydan",
+   "çeşme",
+   "traktör",
+   "tavuk",
+   "çınar",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Taş çeşme ve akan su, traktör, tavuklar, çınar altı kahve sandalyesi, kiremit damlar, bayrak dizisi. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.gym",
+  "category": "location",
+  "name": "Spor salonu",
+  "source": "hybrid/src/library/locations/gym.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "spor salonu",
+   "halter",
+   "kum torbası",
+   "dambıl",
+   "fitness",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Yüklü halter sehpası, kum torbası, dambıl rafı, jimnastik halkaları, neon işaretler, tuğla duvar. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.restaurant",
+  "category": "location",
+  "name": "Restoran",
+  "source": "hybrid/src/library/locations/restaurant.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "restoran",
+   "lokanta",
+   "aşçı",
+   "menü",
+   "mum",
+   "masa",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Açık mutfak penceresinde alevli tava tutan aşçı, tebeşir menü, kareli örtülü mumlu masalar, şarap rafı. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.police-station",
+  "category": "location",
+  "name": "Karakol",
+  "source": "hybrid/src/library/locations/police-station.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "karakol",
+   "polis",
+   "nezarethane",
+   "parmaklık",
+   "ipucu panosu",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Parmaklık arkasında çizgili mahkûm, boy ölçme cetveli, kırmızı ipli ipucu panosu, siren, pranga; resmî arma yok. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.bus-interior",
+  "category": "location",
+  "name": "Otobüs içi",
+  "source": "hybrid/src/library/locations/bus-interior.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "otobüs",
+   "toplu taşıma",
+   "durak",
+   "tutamaç",
+   "koltuk",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Kayan LED durak yazısı, sallanan tutamaçlar, desenli koltuklar, sarı direkler, pencerede akan şehir. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.plane-cabin",
+  "category": "location",
+  "name": "Uçak kabini",
+  "source": "hybrid/src/library/locations/plane-cabin.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "uçak",
+   "kabin",
+   "koridor",
+   "servis arabası",
+   "hostes",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Koridora açılan koltuk sıraları, bulutlu pencereler, taşan baş üstü dolabı, ikaz ışıkları, servis arabası. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.beach",
+  "category": "location",
+  "name": "Sahil",
+  "source": "hybrid/src/library/locations/beach.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "sahil",
+   "plaj",
+   "deniz",
+   "şemsiye",
+   "kumdan kale",
+   "yelkenli",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Dalgalı deniz, şemsiye ve şezlong, kumdan kale, yelkenli, cankurtaran kulesi, martılar. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.mountain-snow",
+  "category": "location",
+  "name": "Karlı dağ",
+  "source": "hybrid/src/library/locations/mountain-snow.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "kar",
+   "dağ",
+   "kayak",
+   "kardan adam",
+   "teleferik",
+   "kulübe",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Kardan adam, karlı zirveler, teleferik, ahşap kulübe ve buz sarkıtları, kayaklar, yağan kar. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.desert",
+  "category": "location",
+  "name": "Çöl",
+  "source": "hybrid/src/library/locations/desert.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "çöl",
+   "piramit",
+   "deve",
+   "kaktüs",
+   "vaha",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Piramitler, geviş getiren deve, kaktüs, vaha ve palmiyeler, yol tabelası, kurumuş kafatası, daire çizen kuş. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.forest-night",
+  "category": "location",
+  "name": "Gece ormanı",
+  "source": "hybrid/src/library/locations/forest-night.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "orman",
+   "gece",
+   "kamp ateşi",
+   "baykuş",
+   "çadır",
+   "ay",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Kamp ateşi, dolunay, baykuş, ağaç kovuğunda gözler, ateş böcekleri, çadır, dev mantarlar. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.genie-lamp-interior",
+  "category": "location",
+  "name": "Cin lambası içi",
+  "source": "hybrid/src/library/locations/genie-lamp-interior.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "cin",
+   "sihirli lamba",
+   "lamba içi",
+   "hazine",
+   "uçan halı",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Lamba boynuna daralan altın iç duvar, mor duman, hazine yığını, uçan halı, cinin portresi, minderler. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.spaceship-bridge",
+  "category": "location",
+  "name": "Uzay gemisi köprüsü",
+  "source": "hybrid/src/library/locations/spaceship-bridge.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "uzay gemisi",
+   "köprü",
+   "gezegen",
+   "hologram",
+   "konsol",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Halkalı gezegen gören ön cam, dönen hologram küre, konsollar, kaptan koltukları, ışıklı zemin. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.inside-fridge",
+  "category": "location",
+  "name": "Buzdolabı içi",
+  "source": "hybrid/src/library/locations/inside-fridge.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "buzdolabı",
+   "süt",
+   "ketçap",
+   "peynir",
+   "dev yiyecek",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Dev süt kutusu, ketçap, peynir, domates, turşu kavanozu, cam raf, yumurtalar, kar taneleri ve soğuk buhar. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ },
+ {
+  "id": "location.stadium",
+  "category": "location",
+  "name": "Stadyum",
+  "source": "hybrid/src/library/locations/stadium.mjs",
+  "api": "location.build(THREE)",
+  "tags": [
+   "stadyum",
+   "futbol",
+   "kale",
+   "tribün",
+   "maç",
+   "skor",
+   "3d"
+  ],
+  "quality": "prototype",
+  "notes": "Fileli kale, Meksika dalgası yapan tribün, skor tabelası, bayraklar, kurgusal reklam panoları, top. Canlı (update(t)). Kullanıcı onayı yok; kareler docs/gece/mekan3/.",
+  "license": "MIT",
+  "engine": "hybrid",
+  "version": "2.0.0"
+ }
+]

@@ -14,6 +14,7 @@ function drawStick(ctx, o) {
   if (o.acting) o = {...o,face:o.face ?? o.acting.face,headTilt:o.headTilt ?? o.acting.tilt};
   const motion = o.sequence ? StickSequence.pose(o) : o.acting ? StickAct.pose(o) : o.gait ? StickMotion.pose(o) : null;
   if (o.sequence) o = {...o,face:{...motion.face,...o.face},headTilt:o.headTilt ?? motion.tilt};
+  if (!o.sil && typeof StickWardrobe !== 'undefined' && StickWardrobe.wants(o)) return StickWardrobe.draw(ctx, o, motion);
   const s = o.s || 400, flip = o.flip || 1;
   const sil = o.sil; // silhouette colour or undefined
   const lw = .017, limbW = .028;
@@ -68,13 +69,17 @@ function drawStick(ctx, o) {
     if (o.propBehind) o.propBehind(ctx, k, p[2], p[3], side);
     strokeLimb(k,p);
     if (o.prop) o.prop(ctx, k, p[2], p[3], side);
-    if (o.hand) o.hand(ctx,k,p[2],p[3],side);
-    else if (o.sequence && !sil) StickSequence.drawHand(ctx,motion,k,p[2]);
-    else { circle(ctx, p[2][0], p[2][1], .03); ctx.fillStyle = ink; ctx.fill(); }
+    StickHands.on(ctx, { joint: p[1], end: p[2], side, sil, skin: o.gloves ?? o.skin ?? (motion && k === 'L' ? '#e4ded4' : HEAD), pose: o.handPose?.[k] }, () => {
+      if (o.hand) o.hand(ctx,k,p[2],p[3],side);
+      else if (o.sequence) StickSequence.drawHand(ctx,motion,k,p[2]);
+      else StickHands.at(ctx, p[2]);
+    });
   }
-  if (motion) drawArm('L', -1);
+  // Optional cartoon rig: torso stretch, head squash and arms over the face.
+  const layers = motion?.layers || {}, tall = motion?.stretch ?? 1;
+  if (motion && !layers.L) drawArm('L', -1);
   // torso (bean)
-  const tw = motion ? .208 : .25, tTop = -.62, tBot = -.27;
+  const tw = (motion ? .208 : .25) / Math.sqrt(tall), tTop = -.3 - .32 * tall, tBot = -.27;
   const torso = () => { ctx.beginPath(); ctx.roundRect(-tw / 2, tTop, tw, tBot - tTop, [.1, .1, .12, .12]); };
   const cols = o.cols || PAL.red;
   if (sil) { torso(); ctx.fillStyle = sil; ctx.fill(); }
@@ -92,10 +97,11 @@ function drawStick(ctx, o) {
   }
   if (!motion) drawArm('L', -1);
   if (o.acting && o.beforeNearArm) o.beforeNearArm(ctx, motion);
-  if (!o.armInFront) drawArm('R', 1);
+  if (layers.L === 'body') drawArm('L', -1);
+  if (!o.armInFront && layers.R !== 'front') drawArm('R', 1);
   // head
-  const hr = .19, hx = 0, hy = -.765;
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.headTilt ?? (motion ? -.75 * motion.lean : 0)); ctx.translate(-hx, -hy);
+  const hr = .19, hx = (motion?.headShift?.[0] ?? 0) / 1000, hy = tTop - .145 + (motion?.headShift?.[1] ?? 0) / 1000;
+  ctx.save(); ctx.translate(hx, hy); ctx.rotate(o.headTilt ?? (motion ? -.75 * motion.lean : 0)); if (motion?.headScale) ctx.scale(...motion.headScale); ctx.translate(-hx, -hy);
   if (sil) { circle(ctx, hx, hy, hr); ctx.fillStyle = sil; ctx.fill(); }
   else {
     circle(ctx, hx, hy, hr); ctx.fillStyle = HEAD; ctx.fill();
@@ -116,7 +122,8 @@ function drawStick(ctx, o) {
   drawFace(ctx, hx, hy, hr, o.face || {}, o, sil);
   if (!sil && o.faceOverlay) o.faceOverlay(ctx,hx,hy,hr);
   ctx.restore();
-  if (o.armInFront) drawArm('R', 1);
+  if (layers.L === 'front') drawArm('L', -1);
+  if (o.armInFront || layers.R === 'front') drawArm('R', 1);
   ctx.restore();
   if (motion) return motion;
 }
@@ -152,7 +159,7 @@ function drawCaptainHat(ctx, hx, hy, hr, lw) {
   ctx.beginPath(); ctx.moveTo(hx - hr * 1.2, top + .0); ctx.quadraticCurveTo(hx, top + .04, hx + hr * 1.2, top); ctx.lineWidth = .012; ctx.strokeStyle = '#e8c04a'; ctx.stroke();
 }
 function drawFace(ctx, hx, hy, hr, f, o, sil) {
-  if (f.acting && !sil) return StickAct.drawFaceArt(ctx,hx,hy,f);
+  if (f.acting && !sil) return StickAct.drawFaceArt(ctx,hx,hy,f,o.time ?? o.t);
   const turn = f.turn || 0;
   const ex = .072, ey = hy - .005, er = f.eyeR || .042;
   const look = f.look || [0, 0];

@@ -21,7 +21,11 @@
     "hybrid:new": "node scripts/hybrid-studio.mjs new",
     "hybrid:render": "node scripts/hybrid-studio.mjs render",
     "hybrid:demo": "node scripts/hybrid-studio.mjs demo",
-    "hybrid:test": "node scripts/test-hybrid.mjs"
+    "hybrid:test": "node scripts/test-hybrid.mjs",
+    "bolum": "node scripts/bolum.mjs",
+    "bolum:compile": "node scripts/bolum-compile.mjs",
+    "bolum:schema": "node scripts/bolum-schema.mjs",
+    "hybrid:library": "node scripts/build-hybrid-runtime.mjs && cd hybrid && node check-library.mjs"
   },
   "dependencies": {
     "playwright": "1.66.1"

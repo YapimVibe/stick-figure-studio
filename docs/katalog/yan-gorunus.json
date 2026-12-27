@@ -1,0 +1,89 @@
+[
+  {
+    "id": "character.stick-view-side",
+    "category": "character",
+    "name": "Yandan görünüm (profil)",
+    "source": "skills/stick-figure/engine/template/web/views.js",
+    "api": "StickViews / style:{view:'side'}",
+    "tags": [
+      "yan",
+      "profil",
+      "side",
+      "çöp adam",
+      "karakter",
+      "görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Bütün karakter, saç, şapka, kıyafet, beden, gözlük ve sakallarla çalışır. Yürüme ve koşma gerçek profil adımıdır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "side"
+  },
+  {
+    "id": "character.stick-view-back",
+    "category": "character",
+    "name": "Arkadan görünüm",
+    "source": "skills/stick-figure/engine/template/web/views.js",
+    "api": "StickViews / style:{view:'back'}",
+    "tags": [
+      "arka",
+      "sırt",
+      "back",
+      "çöp adam",
+      "karakter",
+      "görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Her saç, şapka ve kıyafetin kendi arka çizimi vardır; pelerin, sırt çantası ve önlük fiyongu görünür. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "back"
+  },
+  {
+    "id": "character.stick-view-turn",
+    "category": "character",
+    "name": "Zamana bağlı dönüş",
+    "source": "skills/stick-figure/engine/template/web/views.js",
+    "api": "StickViews / style:{views:[{at,view,heading,turn},{during,view}]}",
+    "tags": [
+      "dönüş",
+      "dönmek",
+      "turn",
+      "views",
+      "sahne ipucu",
+      "çöp adam",
+      "karakter",
+      "görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Önce baş döner, gövde izler, ayaklar sırayla adım atar. at saniye veya sahne ipucu, during bir eylem boyunca. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "turn"
+  },
+  {
+    "id": "character.stick-view-heading",
+    "category": "character",
+    "name": "Ters yöne yürüyüş",
+    "source": "skills/stick-figure/engine/template/web/views.js",
+    "api": "StickViews / style:{view:{view:'side',heading:-1}}",
+    "tags": [
+      "geri dönmek",
+      "yön",
+      "heading",
+      "yürüyüş",
+      "çöp adam",
+      "karakter",
+      "görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Oyuncunun flip yönüne sırtını döner; ters giden sahne yürüyüşü geri geri değil ileri görünür. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "heading"
+  }
+]

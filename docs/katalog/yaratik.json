@@ -1,0 +1,292 @@
+[
+  {
+    "id": "character.creature-kedi",
+    "category": "character",
+    "name": "Kızgın kedi",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'kedi'}",
+    "tags": [
+      "yaratık",
+      "kedi",
+      "cat",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Sivri kulak, bıyık, korkunca kabaran kuyruk. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "kedi"
+  },
+  {
+    "id": "character.creature-kopek",
+    "category": "character",
+    "name": "Sadık köpek",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'kopek'}",
+    "tags": [
+      "yaratık",
+      "köpek",
+      "kopek",
+      "dog",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Dört ayak üstünde uzun alçak köpek; el gerekince kalkar, stand:true hep ayakta tutar. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "kopek"
+  },
+  {
+    "id": "character.creature-guvercin",
+    "category": "character",
+    "name": "Şehir güvercini",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'guvercin'}",
+    "tags": [
+      "yaratık",
+      "güvercin",
+      "guvercin",
+      "pigeon",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Küçük yuvarlak gövde, katlanıp açılan kanat. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "guvercin"
+  },
+  {
+    "id": "character.creature-keci",
+    "category": "character",
+    "name": "İnatçı keçi",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'keci'}",
+    "tags": [
+      "yaratık",
+      "keçi",
+      "keci",
+      "goat",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Dört ayak üstünde boynuzlu sakallı keçi; el gerekince kalkar, stand:true hep ayakta tutar. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "keci"
+  },
+  {
+    "id": "character.creature-balik",
+    "category": "character",
+    "name": "Karaya vurmuş balık",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'balik'}",
+    "tags": [
+      "yaratık",
+      "balık",
+      "balik",
+      "fish",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Yandan balık gövdesi, kuyruk ve yüzgeçler. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "balik"
+  },
+  {
+    "id": "character.creature-cin",
+    "category": "character",
+    "name": "Sakar cin",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'cin'}",
+    "tags": [
+      "yaratık",
+      "cin",
+      "genie",
+      "djinn",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Sarık, yelek, lambaya bağlı duman kuyruk. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "cin"
+  },
+  {
+    "id": "character.creature-uzayli-stajyer",
+    "category": "character",
+    "name": "Uzaylı stajyer",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'uzayliStajyer'}",
+    "tags": [
+      "yaratık",
+      "uzaylı",
+      "stajyer",
+      "alien",
+      "alienIntern",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Ters damla kafa, antenler, kravat ve yaka kartı. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "uzayliStajyer"
+  },
+  {
+    "id": "character.creature-hayalet",
+    "category": "character",
+    "name": "Utangaç hayalet",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'hayalet'}",
+    "tags": [
+      "yaratık",
+      "hayalet",
+      "ghost",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Kıvrık kuyruklu çarşaf, havada süzülür. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "hayalet"
+  },
+  {
+    "id": "character.creature-magara-baba",
+    "category": "character",
+    "name": "Mağara babası",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'magaraBaba'}",
+    "tags": [
+      "yaratık",
+      "mağara",
+      "baba",
+      "cavemanDad",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan iskeleti; geniş gövde, sakal, sopa. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "magaraBaba"
+  },
+  {
+    "id": "character.creature-magara-anne",
+    "category": "character",
+    "name": "Mağara annesi",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'magaraAnne'}",
+    "tags": [
+      "yaratık",
+      "mağara",
+      "anne",
+      "cavemanMom",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan iskeleti; ince uzun, kemikli topuz. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "magaraAnne"
+  },
+  {
+    "id": "character.creature-magara-cocuk",
+    "category": "character",
+    "name": "Mağara çocuğu",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'magaraCocuk'}",
+    "tags": [
+      "yaratık",
+      "mağara",
+      "çocuk",
+      "cavemanKid",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan iskeleti; küçük, kemikle bağlı saç. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "magaraCocuk"
+  },
+  {
+    "id": "character.creature-bebek",
+    "category": "character",
+    "name": "Huysuz bebek",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'bebek'}",
+    "tags": [
+      "yaratık",
+      "bebek",
+      "baby",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Koca kafa, tek bukle, bebek bezi. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "bebek"
+  },
+  {
+    "id": "character.creature-robot",
+    "category": "character",
+    "name": "Ev robotu",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'robot'}",
+    "tags": [
+      "yaratık",
+      "robot",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Ekran yüz, anten, kıskaç eller. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "robot"
+  },
+  {
+    "id": "character.creature-yatak-alti-canavar",
+    "category": "character",
+    "name": "Yatak altı canavarı",
+    "source": "skills/stick-figure/engine/template/web/creature-actors.js",
+    "api": "StickCreatures / style:{character:'yatakAltiCanavar'}",
+    "tags": [
+      "yaratık",
+      "canavar",
+      "monster",
+      "bedMonster",
+      "komedi",
+      "oyuncu"
+    ],
+    "quality": "prototype",
+    "notes": "Tüylü geniş gövde, boynuz, sap gözler. İnsan ve canlı eşya ile aynı StickScene API; ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "2.0.0",
+    "variant": "yatakAltiCanavar"
+  }
+]

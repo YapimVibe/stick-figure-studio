@@ -6,8 +6,8 @@ const StickConversation=(()=>{
   const smooth=u=>{u=clamp(u);return u*u*(3-2*u)};
   const rise=(t,a,b)=>smooth((t-a)/(b-a));
   const bell=(t,center,before,after)=>smooth(1-Math.abs(t-center)/(t<center?before:after));
-  const reactions=['nod','shake','doubt','surprise','smile','none'];
-  const moods={nod:'focus',shake:'doubt',doubt:'doubt',surprise:'surprise',smile:'relief',none:'calm'};
+  const reactions=['nod','shake','doubt','surprise','smile','laugh','panic','none'];
+  const moods={nod:'focus',shake:'doubt',doubt:'doubt',surprise:'surprise',smile:'relief',laugh:'joy',panic:'fear',none:'calm'};
   const styles={ask:'doubt',explain:'calm',point:'focus',laugh:'joy',shrug:'doubt'};
   const defaultBeats=d=>Array.from({length:Math.max(1,Math.round(d*3))},(_,j)=>{
     const step=d/Math.max(1,Math.round(d*3));

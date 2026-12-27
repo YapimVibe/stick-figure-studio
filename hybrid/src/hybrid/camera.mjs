@@ -1,0 +1,187 @@
+import {SCALE} from './scene-config.mjs';
+
+const ASPECT = 9 / 16;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const mix = (a, b, u) => a + (b - a) * u;
+const smooth = u => u * u * (3 - 2 * u);
+
+export const SHOT_TYPES = ['wide', 'medium', 'close', 'two-shot', 'insert', 'reaction'];
+export const TRANSITIONS = ['glide', 'whip', 'iris', 'smash', 'zoomPunch'];
+export const CAMERA_MOVES = ['crashZoom', 'slowPush'];
+
+// The original renderer places the head at (0, -765) relative to the
+// pelvis transform, with a radius of 190 in StickScene units.
+export function headCenter(actor) {
+  const { hip, lean } = actor.pose;
+  return [actor.x + actor.flip * (hip[0] + 465 * Math.sin(lean)), hip[1] - 465 * Math.cos(lean)];
+}
+
+function timeOf(value, plan) {
+  const time = typeof value === 'string' ? plan.cues[value] : value;
+  if (!Number.isFinite(time) || time < 0) throw new Error(`Geçersiz kamera zamanı: ${value}`);
+  return time;
+}
+
+export function frameShot(shot, state, options = {}) {
+  const { type, actor, actors, prop, focus, focusProp, angle } = shot;
+  const lead = state.actors[actor ?? 0];
+  const object = prop === undefined ? undefined : state.props.find(p => p.id === prop);
+  const focusObject = typeof focus === 'string' ? state.props.find(p => p.id === focus) : focusProp === undefined ? undefined : state.props.find(p => p.id === focusProp);
+  const focusPoint = focusObject ? [...focusObject.center] : focus && typeof focus === 'object' && Number.isFinite(focus.x) && Number.isFinite(focus.y) ? [focus.x, focus.y] : null;
+  const selected = type === 'wide' ? state.actors
+    : type === 'two-shot' ? (actors ?? [0, 1]).map(i => state.actors[i]).filter(Boolean)
+    : lead ? [lead] : [];
+  if (!selected.length && type !== 'insert') {
+    throw new Error(`Kamera planında karakter bulunamadı: ${type}`);
+  }
+  if (prop !== undefined && !object) throw new Error(`Kamera nesnesi bulunamadı: ${prop}`);
+  if (type === 'insert' && !object) throw new Error('Insert planı bir prop kimliği gerektirir.');
+
+  const xs = [];
+  let top = Infinity;
+  const wardrobe = options.wardrobe ?? state.wardrobe;
+  for (const a of selected) {
+    const [x, y] = headCenter(a);
+    let head = 245;
+    try {
+      const room = wardrobe?.headroom?.(a.style);
+      head = Math.max(head, Number(room?.signs ?? room?.hat ?? 245));
+    } catch { /* creature styles are allowed to omit wardrobe metadata */ }
+    const creatureHeight = Number(a.height ?? a.style?.height ?? 0);
+    head = Math.max(head, creatureHeight > 0 ? creatureHeight * .5 + 80 : 0);
+    const full = type === 'wide' || type === 'two-shot' || type === 'medium';
+    const hands = full ? Object.values(a.pose.arms).map(arm => a.x + a.flip * arm.end[0]) : [];
+    xs.push(x - 225, x + 225, ...hands.map(x => x - 65), ...hands.map(x => x + 65));
+    top = Math.min(top, y - head);
+  }
+  if (object) {
+    const [x, y] = object.center;
+    xs.push(x - object.half - 65, x + object.half + 65);
+    const objectHeight = Number(object.height ?? object.radius ?? object.half * 2 ?? 0);
+    top = Math.min(top, y - Math.max(135, objectHeight * .5 + 65));
+  }
+
+  const left = Math.min(...xs);
+  const right = Math.max(...xs);
+  let cx = (left + right) / 2;
+  const fit = (right - left) / (ASPECT * .89);
+  let cy;
+  let height;
+  switch (type) {
+    case 'wide':
+      // Never squash the figures: a wide shot pulls back as far as the cast needs.
+      // Keeping the cast close together is a staging job (actor x positions).
+      height = Math.max(2050, fit);
+      cy = -670 - Math.max(0, height - 2200) * .06;
+      break;
+    case 'two-shot':
+      height = Math.max(1580, fit, -top + 300);
+      cy = Math.min(-575, top + height * .43);
+      break;
+    case 'medium':
+      height = Math.max(1450, fit, -top + 300);
+      cy = Math.min(-535, top + height * .43);
+      break;
+    case 'insert':
+      height = Math.max(630, fit);
+      cy = object.center[1] + 55;
+      break;
+    default: {
+      const [, faceY] = headCenter(lead);
+      height = Math.max(type === 'reaction' ? 1120 : 1250, fit, faceY - top + 480);
+      cy = top + height * .5;
+    }
+  }
+  if (focusPoint) { cx = focusPoint[0]; cy = focusPoint[1]; }
+  return {cx, cy, height, angle: clamp(angle ?? 0, -.17, .17), shotType:type};
+}
+
+export function createCameraDirector(plan, props, options = {}) {
+  const shots = (props.shots ?? []).map(shot => {
+    if (!SHOT_TYPES.includes(shot.type)) throw new Error(`Bilinmeyen plan tipi: ${shot.type}`);
+    if (shot.transition && !TRANSITIONS.includes(shot.transition)) throw new Error(`Bilinmeyen geçiş: ${shot.transition}`);
+    if (shot.move && !CAMERA_MOVES.includes(shot.move)) throw new Error(`Bilinmeyen kamera hareketi: ${shot.move}`);
+    return {...shot, start: timeOf(shot.at ?? 0, plan)};
+  }).sort((a, b) => a.start - b.start);
+  const impacts = (props.impacts ?? []).map(event => ({
+    at: timeOf(event.at, plan),
+    duration: clamp(event.duration ?? .32, .1, 1),
+    strength: clamp(event.strength ?? .5, 0, 1),
+  }));
+  const legacy = t => {
+    const p = plan.camera(t);
+    return {
+      cx: p.cx, cy: p.cy, height: 1920 / Math.max(.25, p.z),
+      angle: props.camera === 'flat' ? 0 : .075 * Math.sin(t * .55),
+    };
+  };
+  const at = (index, t, state) => index < 0 ? legacy(t) : frameShot(shots[index], state, options);
+  return (t, state = plan.sample(t)) => {
+    const i = shots.findLastIndex(shot => t >= shot.start);
+    const shot = shots[i];
+    const frame = at(i, t, state);
+    if (shot?.transition === 'glide') {
+      const duration = clamp(shot.duration ?? .5, .1, 2);
+      const u = smooth(clamp((t - shot.start) / duration, 0, 1));
+      if (u < 1) {
+        const previous = at(i - 1, t, state);
+        for (const key of ['cx', 'cy', 'height', 'angle']) {
+          frame[key] = mix(previous[key], frame[key], u);
+        }
+      }
+    }
+
+    const move = shot?.move;
+    if (move) {
+      const duration = clamp(shot.duration ?? (move === 'slowPush' ? 2.4 : .42), .18, 4);
+      const u = smooth(clamp((t - shot.start) / duration, 0, 1));
+      frame.height *= move === 'slowPush' ? 1 - .16 * u : 1 - .25 * Math.sin(u * Math.PI);
+    }
+
+    let zoom = 0;
+    let shakeX = 0;
+    let shakeY = 0;
+    let roll = 0;
+    for (const event of impacts) {
+      const d = (t - event.at) / event.duration;
+      if (d <= 0 || d >= 1) continue;
+      const wave = Math.sin(d * Math.PI * 6) * (1 - d) ** 2 * event.strength;
+      zoom += Math.sin(d * Math.PI) * (1 - d) * event.strength * .05;
+      shakeX += wave * 26;
+      shakeY += wave * -15;
+      roll += wave * .019;
+    }
+    const transition = shot?.transition;
+    const transitionDuration = clamp(shot?.duration ?? .5, .1, 1.2);
+    const transitionU = smooth(clamp((t - (shot?.start ?? 0)) / transitionDuration, 0, 1));
+    if (transition === 'whip') {
+      const whip = (1 - transitionU) * (1 - transitionU);
+      shakeX += (shot?.angle ?? 1) >= 0 ? whip * 420 : -whip * 420;
+      roll += whip * ((shot?.angle ?? 1) >= 0 ? .12 : -.12);
+    } else if (transition === 'zoomPunch') {
+      frame.height *= 1 - .18 * Math.sin(transitionU * Math.PI);
+    } else if (transition === 'smash') {
+      frame.height *= 1 - .04 * Math.sin(transitionU * Math.PI);
+    }
+    return {...frame, height: frame.height * (1 - Math.min(.1, zoom)), shakeX, shakeY, roll, transition, transitionProgress:transitionU};
+  };
+}
+
+export const CAMERA_FOV = 39;
+
+// Position the perspective camera in the same world units as the actors and set.
+export function positionStageCamera(camera, frame, t, focus) {
+  const distance = frame.height * SCALE / (2 * Math.tan(CAMERA_FOV * Math.PI / 360));
+  focus.set((frame.cx + frame.shakeX) * SCALE, -(frame.cy + frame.shakeY) * SCALE, 0);
+  camera.position.set(
+    focus.x + distance * .075 * Math.sin(t * .55),
+    focus.y + .08 + distance * .18,
+    distance,
+  );
+  camera.fov = CAMERA_FOV;
+  camera.lookAt(focus);
+  camera.rotateZ(frame.roll);
+  camera.updateProjectionMatrix();
+  camera.updateMatrixWorld();
+  return camera.position.distanceTo(focus);
+}

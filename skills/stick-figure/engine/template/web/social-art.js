@@ -43,11 +43,8 @@ const StickMeet=(()=>{
   function palm(c,p){
     if(p.hand!=='point'){StickStage.hand(c,p.grip,p.turn);return}
     // Unfold the index without changing the wrist pivot.
-    const extension=clamp(1-p.grip/.75);
-    c.save();c.rotate(p.turn);
-    if(extension>0)for(const [w,col] of [[23,INK],[12,'#fff5d9']])
-      line(c,-10,-12,-10,-12-74*extension,w,col);
-    StickStage.hand(c,.75+.25*extension);c.restore();
+    const point=clamp(1-p.grip/.75);
+    StickStage.hand(c,.75+.25*point,p.turn,{point});
   }
   function draw(c,timeline,t,{x=0,y=0,s=1000,flip=1,actors=[{},{}],drawActor=drawStick,drawDoor=door}={}){
     if(![x,y,s].every(Number.isFinite)||s<=0||Math.abs(flip)!==1)throw RangeError('Invalid meeting placement');
@@ -74,7 +71,7 @@ const StickMeet=(()=>{
       // of IK branch or ownership at the layer switch.
       const a=state.pair[0].arms.R;
       line(c,...a.joint,...a.end,28,INK);
-      c.save();c.translate(...a.end);palm(c,state.pair[0].props);c.restore();
+      c.save();c.translate(...a.end);StickHands.on(c,{joint:a.joint,end:a.end,side:1,skin:actors[0]?.skin},()=>palm(c,state.pair[0].props));c.restore();
     }
     c.restore();return {cast,state};
   }

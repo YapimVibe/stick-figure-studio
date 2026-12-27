@@ -80,3 +80,14 @@ card.draw(ctx,c=>{c.fillStyle='#eedab0';c.fillRect(-68,-41,136,82)});
 ```
 
 Both grips rotate and mirror with the drawing. Use `onContact({time,hand,reachable,errorPx})` to inspect native standing hand targets before camera zoom. Strict mode catches targets inside the minimum radius as well as beyond maximum reach. Keep `armLen` constant for a given character. Use `faceOverlay(ctx,hx,hy,hr)` for glasses or facial accessories that follow head tilt, and `armInFront:true` for the right hand passing in front of the face. A cue with `blend:0` takes effect immediately. Overlapping cues continue from the expression visible when the next one starts.
+
+## Costumes and rich expressions
+
+Load `expressions.js` and `wardrobe.js` before `chars.js`. One appearance object then works in `drawDirectedStick` and in `StickScene` `actor.style`:
+
+```js
+drawDirectedStick(ctx,{x:540,y:1500,s:900,t,character:'teyze',
+  faces:[{at:0,pose:'blank'},{at:1,pose:'shock',blend:.2},{at:2,pose:'laugh'}]});
+```
+
+Override any part with `hair`, `beard`, `glasses`, `nose`, `hat`, `outfit`, `build` or `skin`. Each part takes a name or `{type,color}`. `StickWardrobe` and `StickExpressions.names` list every option. See `docs/gece/karakter.md`.

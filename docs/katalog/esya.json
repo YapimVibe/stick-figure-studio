@@ -1,0 +1,1473 @@
+[
+  {
+    "id": "prop.comic-phone",
+    "category": "prop",
+    "name": "Çizgi telefon",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "telefon",
+      "phone",
+      "ekran",
+      "şarj"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma noktası ve isyan yüzü. variant phone.",
+    "license": "MIT",
+    "variant": "phone",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-charger",
+    "category": "prop",
+    "name": "Telefon şarj aleti",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "şarj",
+      "kablo",
+      "charger",
+      "priz"
+    ],
+    "quality": "prototype",
+    "notes": "cable uzunluğu. variant charger.",
+    "license": "MIT",
+    "variant": "charger",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-slipper",
+    "category": "prop",
+    "name": "Terlik çifti",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "terlik",
+      "slipper",
+      "ayakkabı"
+    ],
+    "quality": "prototype",
+    "notes": "pair:false tek terlik. variant slipper.",
+    "license": "MIT",
+    "variant": "slipper",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-suitcase",
+    "category": "prop",
+    "name": "Tekerlekli valiz",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "valiz",
+      "bavul",
+      "suitcase"
+    ],
+    "quality": "prototype",
+    "notes": "open kapağı açar, yüz takılır. variant suitcase.",
+    "license": "MIT",
+    "variant": "suitcase",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-cash",
+    "category": "prop",
+    "name": "Para destesi",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "para",
+      "deste",
+      "cash",
+      "banknot"
+    ],
+    "quality": "prototype",
+    "notes": "bills adedi. variant cash.",
+    "license": "MIT",
+    "variant": "cash",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-pouch",
+    "category": "prop",
+    "name": "Bağcıklı kese",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kese",
+      "torba",
+      "pouch"
+    ],
+    "quality": "prototype",
+    "notes": "open ağız. variant pouch.",
+    "license": "MIT",
+    "variant": "pouch",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-coin",
+    "category": "prop",
+    "name": "Çizgi sikke",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "sikke",
+      "madeni para",
+      "coin"
+    ],
+    "quality": "prototype",
+    "notes": "spin yatay dönüş. Gerçek para deseni yok. variant coin.",
+    "license": "MIT",
+    "variant": "coin",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-clock",
+    "category": "prop",
+    "name": "Çalar saat",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "saat",
+      "çalar",
+      "clock"
+    ],
+    "quality": "prototype",
+    "notes": "hours/minutes. variant clock.",
+    "license": "MIT",
+    "variant": "clock",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-newspaper",
+    "category": "prop",
+    "name": "Katlanmış gazete",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "gazete",
+      "newspaper"
+    ],
+    "quality": "prototype",
+    "notes": "folded köşe. Marka yok. variant newspaper.",
+    "license": "MIT",
+    "variant": "newspaper",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-letter",
+    "category": "prop",
+    "name": "Mühürlü zarf",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "mektup",
+      "zarf",
+      "letter"
+    ],
+    "quality": "prototype",
+    "notes": "open/sealed. variant letter.",
+    "license": "MIT",
+    "variant": "letter",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-key",
+    "category": "prop",
+    "name": "Sarı anahtar",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "anahtar",
+      "key"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma halkada. variant key.",
+    "license": "MIT",
+    "variant": "key",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-pan",
+    "category": "prop",
+    "name": "Saplı tava",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "tava",
+      "pan",
+      "mutfak"
+    ],
+    "quality": "prototype",
+    "notes": "fill yiyecek. variant pan.",
+    "license": "MIT",
+    "variant": "pan",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-lid",
+    "category": "prop",
+    "name": "Tencere kapağı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kapak",
+      "lid"
+    ],
+    "quality": "prototype",
+    "notes": "lidTilt. variant lid.",
+    "license": "MIT",
+    "variant": "lid",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-cup",
+    "category": "prop",
+    "name": "Kulplu bardak",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "bardak",
+      "kupa",
+      "cup"
+    ],
+    "quality": "prototype",
+    "notes": "fill sıvı. variant cup.",
+    "license": "MIT",
+    "variant": "cup",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-pizza",
+    "category": "prop",
+    "name": "Pizza kutusu",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "pizza",
+      "kutu",
+      "pizza box"
+    ],
+    "quality": "prototype",
+    "notes": "open kapak. variant pizza.",
+    "license": "MIT",
+    "variant": "pizza",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-mic",
+    "category": "prop",
+    "name": "El mikrofonu",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "mikrofon",
+      "mic"
+    ],
+    "quality": "prototype",
+    "notes": "variant mic.",
+    "license": "MIT",
+    "variant": "mic",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-magnifier",
+    "category": "prop",
+    "name": "Büyüteç",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "büyüteç",
+      "magnifier"
+    ],
+    "quality": "prototype",
+    "notes": "variant magnifier.",
+    "license": "MIT",
+    "variant": "magnifier",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-book",
+    "category": "prop",
+    "name": "Çizgi kitap",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kitap",
+      "book"
+    ],
+    "quality": "prototype",
+    "notes": "open sayfa. variant book.",
+    "license": "MIT",
+    "variant": "book",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-scissors",
+    "category": "prop",
+    "name": "Makas",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "makas",
+      "scissors"
+    ],
+    "quality": "prototype",
+    "notes": "blade açıklık. variant scissors.",
+    "license": "MIT",
+    "variant": "scissors",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-umbrella",
+    "category": "prop",
+    "name": "Şemsiye",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "şemsiye",
+      "umbrella"
+    ],
+    "quality": "prototype",
+    "notes": "open 0-1. variant umbrella.",
+    "license": "MIT",
+    "variant": "umbrella",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-bucket",
+    "category": "prop",
+    "name": "Kova",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kova",
+      "bucket"
+    ],
+    "quality": "prototype",
+    "notes": "fill su. variant bucket.",
+    "license": "MIT",
+    "variant": "bucket",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-chair",
+    "category": "prop",
+    "name": "Ahşap sandalye",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "sandalye",
+      "chair"
+    ],
+    "quality": "prototype",
+    "notes": "Taban çapası. variant chair.",
+    "license": "MIT",
+    "variant": "chair",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-lamp",
+    "category": "prop",
+    "name": "Masa lambası",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "lamba",
+      "lamp",
+      "ışık"
+    ],
+    "quality": "prototype",
+    "notes": "on/glow. variant lamp.",
+    "license": "MIT",
+    "variant": "lamp",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-calendar",
+    "category": "prop",
+    "name": "Duvar takvimi",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "takvim",
+      "calendar"
+    ],
+    "quality": "prototype",
+    "notes": "day sayısı. variant calendar.",
+    "license": "MIT",
+    "variant": "calendar",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-drum",
+    "category": "prop",
+    "name": "Trampet davul",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "davul",
+      "drum"
+    ],
+    "quality": "prototype",
+    "notes": "variant drum.",
+    "license": "MIT",
+    "variant": "drum",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-guitar",
+    "category": "prop",
+    "name": "Akustik gitar",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "gitar",
+      "guitar"
+    ],
+    "quality": "prototype",
+    "notes": "variant guitar.",
+    "license": "MIT",
+    "variant": "guitar",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-teapot",
+    "category": "prop",
+    "name": "Çaydanlık",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "çaydanlık",
+      "teapot"
+    ],
+    "quality": "prototype",
+    "notes": "steam. variant teapot.",
+    "license": "MIT",
+    "variant": "teapot",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-basket",
+    "category": "prop",
+    "name": "Hasır sepet",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "sepet",
+      "basket"
+    ],
+    "quality": "prototype",
+    "notes": "contents. variant basket.",
+    "license": "MIT",
+    "variant": "basket",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-bed",
+    "category": "prop",
+    "name": "Tek kişilik yatak",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "yatak",
+      "bed"
+    ],
+    "quality": "prototype",
+    "notes": "messy örtü. variant bed.",
+    "license": "MIT",
+    "variant": "bed",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-fridge",
+    "category": "prop",
+    "name": "Buzdolabı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "buzdolabı",
+      "fridge"
+    ],
+    "quality": "prototype",
+    "notes": "door açıklık, isyan yüzü. variant fridge.",
+    "license": "MIT",
+    "variant": "fridge",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-dust",
+    "category": "effect",
+    "name": "Çizgi toz bulutu",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.dust",
+    "tags": [
+      "toz",
+      "dust",
+      "bulut"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-speed-lines",
+    "category": "effect",
+    "name": "Hız çizgileri",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.speedLines",
+    "tags": [
+      "hız",
+      "speed",
+      "çizgi"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-impact",
+    "category": "effect",
+    "name": "Darbe yıldızı",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.impactStar",
+    "tags": [
+      "darbe",
+      "yıldız",
+      "impact"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-sweat",
+    "category": "effect",
+    "name": "Ter damlası",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.sweat",
+    "tags": [
+      "ter",
+      "sweat"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-heart",
+    "category": "effect",
+    "name": "Kalp",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.heart",
+    "tags": [
+      "kalp",
+      "heart",
+      "aşk"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-marks",
+    "category": "effect",
+    "name": "Soru ve ünlem",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.mark",
+    "tags": [
+      "soru",
+      "ünlem",
+      "question"
+    ],
+    "quality": "prototype",
+    "notes": "question/bang kısayolları.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-smoke",
+    "category": "effect",
+    "name": "Çizgi duman",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.smoke",
+    "tags": [
+      "duman",
+      "smoke"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-confetti",
+    "category": "effect",
+    "name": "Konfeti",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.confetti",
+    "tags": [
+      "konfeti",
+      "confetti",
+      "kutlama"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-anger",
+    "category": "effect",
+    "name": "Öfke buharı",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.angerSteam",
+    "tags": [
+      "öfke",
+      "buhar",
+      "anger"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-sparkle",
+    "category": "effect",
+    "name": "Işıltı",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.sparkle",
+    "tags": [
+      "ışıltı",
+      "sparkle"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-vignette",
+    "category": "effect",
+    "name": "Karanlık vinyet",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.vignette",
+    "tags": [
+      "vinyet",
+      "vignette",
+      "karanlık"
+    ],
+    "quality": "prototype",
+    "notes": "",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-shake",
+    "category": "effect",
+    "name": "Ekran sarsıntısı",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.shake",
+    "tags": [
+      "sarsıntı",
+      "shake",
+      "kamera"
+    ],
+    "quality": "prototype",
+    "notes": "applyShake canvas kaydırır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-door",
+    "category": "prop",
+    "name": "Kapı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kapı",
+      "door",
+      "eşik"
+    ],
+    "quality": "prototype",
+    "notes": "open/door yaprağı açar. Taban çapası. variant door.",
+    "license": "MIT",
+    "variant": "door",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-paper",
+    "category": "prop",
+    "name": "Belge kâğıdı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kâğıt",
+      "belge",
+      "paper"
+    ],
+    "quality": "prototype",
+    "notes": "stamp kırmızı mühür. variant paper.",
+    "license": "MIT",
+    "variant": "paper",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-table",
+    "category": "prop",
+    "name": "Ahşap masa",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "masa",
+      "table"
+    ],
+    "quality": "prototype",
+    "notes": "Taban çapası. variant table.",
+    "license": "MIT",
+    "variant": "table",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-window",
+    "category": "prop",
+    "name": "Pencere",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "pencere",
+      "cam",
+      "window"
+    ],
+    "quality": "prototype",
+    "notes": "open kanadı açar. variant window.",
+    "license": "MIT",
+    "variant": "window",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-pen",
+    "category": "prop",
+    "name": "Dolma kalem",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kalem",
+      "pen"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma gövdede. variant pen.",
+    "license": "MIT",
+    "variant": "pen",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-button",
+    "category": "prop",
+    "name": "Yuvarlak düğme",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "düğme",
+      "button",
+      "panel"
+    ],
+    "quality": "prototype",
+    "notes": "on basılı/yanık. variant button.",
+    "license": "MIT",
+    "variant": "button",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-stamp",
+    "category": "prop",
+    "name": "Mühür damgası",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "mühür",
+      "damga",
+      "stamp"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sapta. variant stamp.",
+    "license": "MIT",
+    "variant": "stamp",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-folder",
+    "category": "prop",
+    "name": "Dosya",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "dosya",
+      "folder",
+      "evrak"
+    ],
+    "quality": "prototype",
+    "notes": "open iç kâğıt. variant folder.",
+    "license": "MIT",
+    "variant": "folder",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-safe",
+    "category": "prop",
+    "name": "Kasa",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kasa",
+      "safe",
+      "sandık"
+    ],
+    "quality": "prototype",
+    "notes": "open/door kapak. variant safe.",
+    "license": "MIT",
+    "variant": "safe",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-bag",
+    "category": "prop",
+    "name": "Alışveriş poşeti",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "poşet",
+      "torba",
+      "bag"
+    ],
+    "quality": "prototype",
+    "notes": "Kulplar tutma noktası. variant bag.",
+    "license": "MIT",
+    "variant": "bag",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-elevator",
+    "category": "prop",
+    "name": "Asansör kabini",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "asansör",
+      "elevator"
+    ],
+    "quality": "prototype",
+    "notes": "open/door kapılar. variant elevator.",
+    "license": "MIT",
+    "variant": "elevator",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-car",
+    "category": "prop",
+    "name": "Çizgi araba",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "araba",
+      "car"
+    ],
+    "quality": "prototype",
+    "notes": "Markasız gövde. variant car.",
+    "license": "MIT",
+    "variant": "car",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-pillow",
+    "category": "prop",
+    "name": "Yastık",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "yastık",
+      "pillow"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant pillow.",
+    "license": "MIT",
+    "variant": "pillow",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-gavel",
+    "category": "prop",
+    "name": "Mahkeme tokmağı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "tokmak",
+      "gavel"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sapta. variant gavel.",
+    "license": "MIT",
+    "variant": "gavel",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-sock",
+    "category": "prop",
+    "name": "Tek çorap",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "çorap",
+      "sock"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant sock.",
+    "license": "MIT",
+    "variant": "sock",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-pot",
+    "category": "prop",
+    "name": "Tencere",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "tencere",
+      "pot"
+    ],
+    "quality": "prototype",
+    "notes": "fill yiyecek, lid kapak. variant pot.",
+    "license": "MIT",
+    "variant": "pot",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-bread",
+    "category": "prop",
+    "name": "Somun ekmek",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "ekmek",
+      "bread"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant bread.",
+    "license": "MIT",
+    "variant": "bread",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-plate",
+    "category": "prop",
+    "name": "Tabak",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "tabak",
+      "plate"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant plate.",
+    "license": "MIT",
+    "variant": "plate",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-knife",
+    "category": "prop",
+    "name": "Mutfak bıçağı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "bıçak",
+      "knife"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sapta. variant knife.",
+    "license": "MIT",
+    "variant": "knife",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-spoon",
+    "category": "prop",
+    "name": "Kaşık",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kaşık",
+      "spoon"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sapta. variant spoon.",
+    "license": "MIT",
+    "variant": "spoon",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-camera",
+    "category": "prop",
+    "name": "Fotoğraf makinesi",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kamera",
+      "fotoğraf",
+      "camera"
+    ],
+    "quality": "prototype",
+    "notes": "Markasız gövde. variant camera.",
+    "license": "MIT",
+    "variant": "camera",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-flashlight",
+    "category": "prop",
+    "name": "El feneri",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "fener",
+      "flashlight"
+    ],
+    "quality": "prototype",
+    "notes": "on ışık konisi. variant flashlight.",
+    "license": "MIT",
+    "variant": "flashlight",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-whistle",
+    "category": "prop",
+    "name": "Düdük",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "düdük",
+      "whistle"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant whistle.",
+    "license": "MIT",
+    "variant": "whistle",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-flag",
+    "category": "prop",
+    "name": "Yan hakem bayrağı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "bayrak",
+      "flag"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sopada. variant flag.",
+    "license": "MIT",
+    "variant": "flag",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-ball",
+    "category": "prop",
+    "name": "Futbol topu",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "top",
+      "ball"
+    ],
+    "quality": "prototype",
+    "notes": "spin yatay dönüş. variant ball.",
+    "license": "MIT",
+    "variant": "ball",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-laptop",
+    "category": "prop",
+    "name": "Dizüstü bilgisayar",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "bilgisayar",
+      "laptop"
+    ],
+    "quality": "prototype",
+    "notes": "open kapak. Marka yok. variant laptop.",
+    "license": "MIT",
+    "variant": "laptop",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-remote",
+    "category": "prop",
+    "name": "Kumanda",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kumanda",
+      "remote"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant remote.",
+    "license": "MIT",
+    "variant": "remote",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-drill",
+    "category": "prop",
+    "name": "Matkap",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "matkap",
+      "drill"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma kabzada. variant drill.",
+    "license": "MIT",
+    "variant": "drill",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-broom",
+    "category": "prop",
+    "name": "Süpürge",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "süpürge",
+      "broom"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sapta. variant broom.",
+    "license": "MIT",
+    "variant": "broom",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-briefcase",
+    "category": "prop",
+    "name": "Evrak çantası",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "çanta",
+      "briefcase",
+      "evrak"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma kulpta. variant briefcase.",
+    "license": "MIT",
+    "variant": "briefcase",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-map",
+    "category": "prop",
+    "name": "Katlanmış harita",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "harita",
+      "map"
+    ],
+    "quality": "prototype",
+    "notes": "open katlar. variant map.",
+    "license": "MIT",
+    "variant": "map",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-bell",
+    "category": "prop",
+    "name": "El zili",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "zil",
+      "bell"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant bell.",
+    "license": "MIT",
+    "variant": "bell",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-medal",
+    "category": "prop",
+    "name": "Madalya",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "madalya",
+      "medal"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant medal.",
+    "license": "MIT",
+    "variant": "medal",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-radio",
+    "category": "prop",
+    "name": "Telsiz",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "telsiz",
+      "radyo",
+      "radio"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant radio.",
+    "license": "MIT",
+    "variant": "radio",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-headphones",
+    "category": "prop",
+    "name": "Kulaklık",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kulaklık",
+      "headphones"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant headphones.",
+    "license": "MIT",
+    "variant": "headphones",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-armchair",
+    "category": "prop",
+    "name": "Koltuk",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "koltuk",
+      "armchair"
+    ],
+    "quality": "prototype",
+    "notes": "Taban çapası. variant armchair.",
+    "license": "MIT",
+    "variant": "armchair",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-hammer",
+    "category": "prop",
+    "name": "Çekiç",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "çekiç",
+      "hammer"
+    ],
+    "quality": "prototype",
+    "notes": "Tutma sapta. variant hammer.",
+    "license": "MIT",
+    "variant": "hammer",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-binoculars",
+    "category": "prop",
+    "name": "Dürbün",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "dürbün",
+      "binoculars"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant binoculars.",
+    "license": "MIT",
+    "variant": "binoculars",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-blanket",
+    "category": "prop",
+    "name": "Battaniye",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "battaniye",
+      "blanket"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant blanket.",
+    "license": "MIT",
+    "variant": "blanket",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-oilcan",
+    "category": "prop",
+    "name": "Yağdanlık",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "yağ",
+      "yağdanlık",
+      "oil"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant oilcan.",
+    "license": "MIT",
+    "variant": "oilcan",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-kask",
+    "category": "prop",
+    "name": "İş kaskı",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "kask",
+      "helmet"
+    ],
+    "quality": "prototype",
+    "notes": "handheld. variant kask.",
+    "license": "MIT",
+    "variant": "kask",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "prop.comic-shelf",
+    "category": "prop",
+    "name": "Raf",
+    "source": "skills/stick-figure/engine/template/web/props-comic.js",
+    "api": "StickComicProps.draw",
+    "tags": [
+      "raf",
+      "shelf"
+    ],
+    "quality": "prototype",
+    "notes": "Taban çapası. variant shelf.",
+    "license": "MIT",
+    "variant": "shelf",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  },
+  {
+    "id": "effect.comic-fire",
+    "category": "effect",
+    "name": "Çizgi alev",
+    "source": "skills/stick-figure/engine/template/web/fx-comic.js",
+    "api": "StickComicFx.fire",
+    "tags": [
+      "ateş",
+      "alev",
+      "fire",
+      "yangın"
+    ],
+    "quality": "prototype",
+    "notes": "t ile titreşir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0"
+  }
+]

@@ -106,3 +106,141 @@ function text(ctx, str, x, y, size, fill = '#fff', stroke = INK, sw = 0, font = 
   if (sw) { ctx.lineWidth = sw; ctx.strokeStyle = stroke; ctx.lineJoin = 'round'; ctx.strokeText(str, x, y); }
   ctx.fillStyle = fill; ctx.fillText(str, x, y);
 }
+
+// ---------- hands ----------
+// One chunky cartoon hand for every body: a rounded palm, three fingers and a
+// thumb in a single silhouette. Units are 1/1000 of the body, the origin is the
+// contact point, fingers point to -y and a held handle lies along local x.
+// The body renderer wraps its hand hook in `on`, so any caller gets the skin,
+// size, wrist direction and thumb side of the arm that is being drawn.
+const StickHands = (() => {
+  const { sin, cos, atan2, abs, tanh, PI, max } = Math;
+  const SKIN = '#f6f2ea', EDGE = 11, soft = u => (u = clamp(u), u * u * (3 - 2 * u));
+  const near = (a, p) => a - p * Math.round(a / p);
+  // grip 0 open .. 1 closed; spread fans the fingers; thumb 1 sticks out.
+  const set = {
+    relaxed: { grip: .46 }, open: { grip: 0, spread: 1 }, flat: { grip: 0, spread: 0 }, fist: { grip: 1 },
+    point: { grip: 1, point: 1 }, thumbUp: { grip: 1, thumb: 1 }, grip: { grip: 1 }, pinch: { grip: .7, pinch: 1 },
+    face: { grip: .08, spread: .35 }
+  };
+  const alias = { wave: 'open', yumruk: 'fist', isaret: 'point', onay: 'thumbUp', thumb: 'thumbUp', tut: 'grip', cimdik: 'pinch', yuz: 'face', rahat: 'relaxed', acik: 'open', duz: 'flat' };
+  const named = n => {
+    const k = alias[n] ?? n;
+    if (!Object.hasOwn(set, k)) throw RangeError('Unknown hand pose ' + n);
+    return set[k];
+  };
+  // Every shape is one Path2D: ink stroke first, then the fill, so overlapping
+  // parts melt into a single silhouette. Canvas mocks draw on the context.
+  function paint(c, list, fill, ink, edge = EDGE) {
+    const p = typeof Path2D === 'function' ? new Path2D() : null, q = p ?? c;
+    if (!p) c.beginPath();
+    for (const [x, y, u, v, r] of list) {
+      const a = atan2(v - y, u - x);
+      q.moveTo(x - sin(a) * r, y + cos(a) * r);
+      q.arc(x, y, r, a + PI / 2, a + PI * 1.5); q.arc(u, v, r, a - PI / 2, a + PI / 2); q.closePath();
+    }
+    c.lineWidth = 2 * edge; c.strokeStyle = ink; c.lineJoin = 'round';
+    if (edge) p ? c.stroke(p) : c.stroke();
+    c.fillStyle = fill; p ? c.fill(p) : c.fill();
+  }
+  function crease(c, build, w, ink) {
+    const p = typeof Path2D === 'function' ? new Path2D() : null;
+    if (!p) c.beginPath();
+    build(p ?? c);
+    c.lineWidth = w; c.strokeStyle = ink; c.lineCap = c.lineJoin = 'round'; p ? c.stroke(p) : c.stroke();
+  }
+  const seam = (c, x, y, u, v, w, ink) => crease(c, q => { q.moveTo(x, y); q.lineTo(u, v); }, w, ink);
+  let arm = null;
+  const matrix = c => c.getTransform?.();
+  const push = (m, x, y) => [m.a * x + m.c * y, m.b * x + m.d * y];
+  const pull = (m, [x, y]) => { const d = m.a * m.d - m.b * m.c || 1; return [(m.d * x - m.c * y) / d, (m.a * y - m.b * x) / d]; };
+  function on(c, o, fn) {
+    const old = arm, m = matrix(c);
+    arm = { ...o };
+    if (m && o.joint) {
+      arm.aim = push(m, o.end[0] - o.joint[0], o.end[1] - o.joint[1]);
+      // Thumbs lead: up, and towards the body in front view, forward in profile.
+      const q = clamp(o.side3 ?? 0), i = push(m, lerp(-(o.side ?? 1), 1, q), 0), n = Math.hypot(...i) || 1;
+      arm.lead = [i[0] / n * 1.7, i[1] / n * 1.7 - 1];
+    }
+    try { return fn(); } finally { arm = old; }
+  }
+  // Follow the requested direction as far as a wrist can bend from the forearm.
+  function wrist(turn, along, g) {
+    const d = near(turn - along, TAU), f = near(turn - along, PI);
+    const free = .85 * tanh(d / .85) * (1 - soft((abs(d) - 1.7) / 1.1));
+    const held = 1.0 * tanh(f / 1.0) * (1 - soft((abs(f) - 1.05) / .5));
+    return along + lerp(free, held, soft((g - .45) / .3));
+  }
+  function draw(c, { grip = .9, turn = null, point = 0, thumb = 0, pinch = 0, spread, layer, skin, pose, free = false, core } = {}) {
+    if (pose ?? arm?.pose) ({ grip = grip, point = 0, thumb = 0, pinch = 0, spread } = named(pose ?? arm.pose));
+    if (arm?.held && !layer) { grip = arm.held.grip ?? 1; turn = arm.held.turn ?? turn; layer = arm.held.layer; point = thumb = spread = 0; pinch = arm.held.pinch ?? 0; }
+    const ink = arm?.sil ?? INK, fill = arm?.sil ?? skin ?? arm?.skin ?? SKIN, g = clamp(max(grip, point, thumb)), m = matrix(c);
+    let phi = turn ?? 0, side = -1;
+    if (arm?.aim && m) {
+      const [x, y] = pull(m, arm.aim), along = atan2(x, -y);
+      phi = free ? turn : wrist(turn ?? along, along, g);
+      const l = pull(m, arm.lead), n = Math.hypot(...l) || 1;
+      side = clamp((cos(phi) * l[0] + sin(phi) * l[1]) / n * 3.2, -1, 1);
+    }
+    const back = !!arm?.back, z = arm?.size ?? 1, open = 1 - g, fan = (spread ?? soft((.4 - g) / .35)) * open;
+    c.save();
+    c.rotate(phi); c.scale(z, z);
+    const fingers = [], body = [[-13, 7, 13, 7, 27]], lead = [];
+    for (let i = -1; i <= 1; i++) {
+      const a = i * (.05 + .27 * fan), curled = clamp(1.15 * g - .06 * (1 + i * side)), len = lerp(i ? 49 : 58, i ? 19 : 22, curled);
+      const x = i * (19.5 + 1.5 * open), w = pinch * clamp(i * side * 4);
+      fingers.push([x, -6, lerp(x + sin(a) * len, side * 25, w), lerp(-6 - cos(a) * len, -66, w), 13.5]);
+    }
+    if (point > .01) lead.push([side * 13, -8, side * 11, -10 - 78 * point, 15]);
+    // Thumb: beside an open palm, across a fist, or up on its own.
+    const shut = soft((g - .56) / .26) * (1 - thumb) * (1 - pinch), out = 1 - shut;
+    let T = [side * 21, lerp(16, 15, out), lerp(-side * 7, side * 50, out), lerp(7, -15, out), 13];
+    if (thumb) T = T.map((v, i) => lerp(v, [side * 16, 2, side * 66, -7, 15][i], thumb));
+    if (pinch) T = T.map((v, i) => lerp(v, [side * 27, 12, side * 47, -52, 12.5][i], pinch));
+    // `back` is the part behind a held object, `front` the part before it.
+    const all = layer === 'back' ? [...body, ...fingers] : layer === 'front' ? [...body, T] : [...body, ...fingers, ...lead, T];
+    paint(c, all, fill, ink);
+    // The heart of the palm sits on the contact point, whatever the pose.
+    if (core) { c.save(); c.scale(1 / z, 1 / z); c.rotate(-phi); core(c); c.restore(); } else circle(c, -6, 0, 26);
+    c.fillStyle = fill; c.fill();
+    if (!arm?.sil && layer !== 'back') {
+      // Two short knuckle lines, only once the fingers fold.
+      const fold = soft((g - .52) / .3), w = 7;
+      if (fold > .45 && layer !== 'front') for (const x of [-10, 10]) {
+        const q = fold * (1 - (x * side > 0 ? max(point, pinch) : 0));
+        if (q > .05) seam(c, x, -35, x, -35 + 19 * q, w * (.4 + .6 * q), ink);
+      }
+      if (pinch > .05) seam(c, side * 37, -58, side * 28, -10, w * pinch, ink);
+      if (shut > .05 && !back) {
+        // The folded thumb is one open line, so the root stays part of the palm.
+        const [x, y, u, v, r] = T, a = atan2(v - y, u - x), s = side < 0 ? -1 : 1, n = [-sin(a) * r, cos(a) * r];
+        crease(c, q => {
+          q.moveTo(x + cos(a) * 4 + s * n[0], y + sin(a) * 4 + s * n[1]); q.lineTo(u + s * n[0], v + s * n[1]);
+          q.arc(u, v, r, a + s * PI / 2, a - s * PI / 2, s > 0);
+          q.lineTo(lerp(u, x, .8) - s * n[0], lerp(v, y, .8) - s * n[1]);
+        }, w * shut, ink);
+      }
+    }
+    c.restore();
+  }
+  // Draw a hand at the end of an arm that has no hook of its own.
+  function at(c, end, lean = 0, o = {}) {
+    c.save(); c.translate(...end); c.rotate(-lean); c.scale(.001, .001);
+    draw(c, { grip: .46, ...o }); c.restore();
+  }
+  // Edge-on palm for floors and trays: the underside stays 30 below the wrist.
+  function slab(c, reach = 1, up = false) {
+    const fill = arm?.sil ?? arm?.skin ?? SKIN, ink = arm?.sil ?? INK, s = up ? -1 : 1;
+    const fingers = [[0, s * 5, 56 * reach, s * 5.5, 13.5], [8, 0, 8 + 22 * reach, -s * (4 + 14 * reach), 11]];
+    paint(c, fingers, fill, ink);
+    ellipse(c, 0, 0, 26, 26); fillStroke(c, fill, 8, ink);
+    paint(c, fingers, fill, ink, 0);
+  }
+  // Three finger pads over an edge; the hand itself is behind it.
+  function peek(c, skin) {
+    const fill = skin ?? arm?.skin ?? SKIN;
+    paint(c, [-29, 0, 29].map(x => [x, -12, x, 14, 13.5]), fill, INK);
+  }
+  return Object.freeze({ poses: Object.freeze(Object.keys(set)), on, draw, at, slab, peek, pose: (c, pose, o) => draw(c, { ...o, pose }), get arm() { return arm; } });
+})();

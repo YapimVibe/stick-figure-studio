@@ -15,25 +15,9 @@ const StickStage=(()=>{
     g.addColorStop(0,color+'cc');g.addColorStop(1,color+'00');
     dot(c,x,y,r,g);
   }
-  // Grip is 0 for an open hand and 1 for a closed fist. Finger pads wrap
-  // in sequence around the local x axis of a handle. The thumb closes last.
-  function hand(c,grip,angle=0){
-    const g=clamp(grip);
-    at(c,0,0,angle,()=>{
-      dot(c,-6,0,26,paper,6);
-      for(let i=0;i<4;i++){
-        const curl=clamp(1.34*g-.10*i),x=i*13-19;
-        const length=[37,43,38,29][i];
-        const base=[x,-8],joint=[x+10*(1-curl),-19-9*(1-curl)];
-        const tip=[joint[0]+(1-curl)*(22-i*2),lerp(-length-13,7,curl)];
-        for(const [w,col] of [[17,ink],[10,paper]]){
-          line(c,...base,...joint,w,col);line(c,...joint,...tip,w,col);
-        }
-      }
-      for(const [w,col] of [[23,ink],[14,paper]])
-        line(c,-21,14,-4+13*g,21-23*g,w,col);
-    });
-  }
+  // Grip is 0 for an open hand and 1 for a closed fist around a handle on the
+  // local x axis. See StickHands in lib.js for the shape.
+  const hand=(c,grip,angle=0,o)=>StickHands.draw(c,{grip,turn:angle,...o});
   function blade(c,a){
     if(a.weapon==='staff'){
       box(c,-218,-12,a.reach+218,24,'#c26536',9,7);

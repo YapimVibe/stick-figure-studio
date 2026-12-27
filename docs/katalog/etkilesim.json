@@ -1,0 +1,305 @@
+[
+  {
+    "id": "motion.interaction-slipperThrow",
+    "category": "motion",
+    "name": "Terlik fırlatma",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "terlik",
+      "fırlatma",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'slipperThrow'. Terlik yüze çarpar, hedef sırtüstü düşer.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "slipperThrow"
+  },
+  {
+    "id": "motion.interaction-slapBonk",
+    "category": "motion",
+    "name": "Tokat",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "tokat",
+      "temas",
+      "dönme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'slapBonk'. Dev elle tokat; hedef topaç gibi döner.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "slapBonk"
+  },
+  {
+    "id": "motion.interaction-pushFall",
+    "category": "motion",
+    "name": "İtme ve düşme",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "itme",
+      "temas",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'pushFall'. İki elle iter; hedef uçup sırtüstü düşer.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "pushFall"
+  },
+  {
+    "id": "motion.interaction-chase",
+    "category": "motion",
+    "name": "Süpürgeyle kovalamaca",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "koşu",
+      "süpürge"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'chase'. Sahne çevresinde halka çizerek kovalar.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "chase"
+  },
+  {
+    "id": "motion.interaction-hug",
+    "category": "motion",
+    "name": "Sarılıp kaldırma",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "sarılma",
+      "temas",
+      "kalp"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'hug'. Koşup sarılır, yerden kaldırır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "hug"
+  },
+  {
+    "id": "motion.interaction-highFiveMiss",
+    "category": "motion",
+    "name": "Boşa giden çak",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "high-five",
+      "miss",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'highFiveMiss'. Karşıdaki elini çeker; vuran yüzüstü düşer.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "highFiveMiss"
+  },
+  {
+    "id": "motion.interaction-dragArm",
+    "category": "motion",
+    "name": "Koldan sürükleme",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "kol",
+      "çekme",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'dragArm'. Kol uzar, çekilen düşüp yerde sürüklenir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "dragArm"
+  },
+  {
+    "id": "motion.interaction-carryBack",
+    "category": "motion",
+    "name": "Sırtta taşıma ve çökme",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "taşıma",
+      "temas",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'carryBack'. Sırta atlar; taşıyan sendeleyip çöker.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "carryBack"
+  },
+  {
+    "id": "motion.interaction-whisper",
+    "category": "motion",
+    "name": "Fısıltı",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "kulak",
+      "sır",
+      "şaşkınlık"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'whisper'. Kulağa eğilir; dinleyen şaşırıp ağzını kapatır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "whisper"
+  },
+  {
+    "id": "motion.interaction-tugOfWar",
+    "category": "motion",
+    "name": "Halat çekişmesi",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "iki karakter",
+      "ip",
+      "tug-of-war",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'tugOfWar'. Halat gerilip kopar; ikisi de oturur.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "tugOfWar"
+  },
+  {
+    "id": "motion.interaction-runCircles",
+    "category": "motion",
+    "name": "Daire çizerek koşma",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "solo",
+      "koşu",
+      "panik",
+      "baş dönmesi"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'runCircles'. Panikle halka çizer, başı döner.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "runCircles"
+  },
+  {
+    "id": "motion.interaction-hide",
+    "category": "motion",
+    "name": "Sandık arkasına saklanma",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "solo",
+      "saklanma",
+      "sandık",
+      "korku"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'hide'. Sandığın arkasına atlar, gözetler, geri siner.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "hide"
+  },
+  {
+    "id": "motion.interaction-sitEat",
+    "category": "motion",
+    "name": "Oturup pizza yeme",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "solo",
+      "oturma",
+      "yemek",
+      "pizza"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'sitEat'. Masada dev dilimi yer, geğirir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sitEat"
+  },
+  {
+    "id": "motion.interaction-sleepJolt",
+    "category": "motion",
+    "name": "Alarmla fırlayarak uyanma",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "solo",
+      "uyku",
+      "alarm",
+      "yatak"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'sleepJolt'. Çalar saatle yataktan havaya fırlar.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sleepJolt"
+  },
+  {
+    "id": "motion.interaction-packSuitcase",
+    "category": "motion",
+    "name": "Patlayan valiz",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "solo",
+      "valiz",
+      "kıyafet",
+      "patlama"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'packSuitcase'. Valizin üstünde zıplar; valiz patlar, geriye düşer.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "packSuitcase"
+  },
+  {
+    "id": "motion.interaction-plugSocket",
+    "category": "motion",
+    "name": "Prize takıp çarpılma",
+    "source": "skills/stick-figure/engine/template/web/interactions.js",
+    "api": "StickScene action:'interaction' / StickInteractions",
+    "tags": [
+      "solo",
+      "priz",
+      "elektrik",
+      "düşme"
+    ],
+    "quality": "prototype",
+    "notes": "action:'interaction', motion:'plugSocket'. Fişi takar, çarpılır, geriye savrulur.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "plugSocket"
+  }
+]

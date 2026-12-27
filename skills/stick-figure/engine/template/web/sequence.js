@@ -184,6 +184,7 @@ const StickSequence = (() => {
     }
     return {x:stage(p.hip)[0],y,s,flip,h:-p.hip[1]/1000,lean:p.lean,world,stage,legs,arms,
       open:p.open??0,fingerAngle:p.fingerAngle,face:p.face,tilt:p.tilt,palms:p.palms,props:p.props,
+      stretch:p.stretch,headScale:p.headScale,headShift:p.headShift,layers:p.layers,lie:p.lie,armLength:p.armLength,
       rock:p.rock&&stage(p.rock),obstacle:p.rock&&obstacle(p.rock).map(stage)};
   }
   function drawHand(ctx,m,k,end) {
@@ -191,18 +192,9 @@ const StickSequence = (() => {
     ctx.translate(...end);
     ctx.rotate(-m.lean);
     ctx.scale(.001,.001);
-    const col=k==='L'?'#c9c4ba':'#fff5d9';
     // The bottom of the palm stays at +30 through the whole opening arc.
-    if(m.open>0) {
-      ctx.rotate(m.fingerAngle??0);
-      ctx.lineCap='round';
-      for(const [width,color] of [[20,INK],[9,col]]){
-        for(const [x,y] of [[53,20],[47,6],[33,-5]]) {
-          line(ctx,5,11,5+m.open*(x-5),11+m.open*(y-11),width,color);
-        }
-      }
-    }
-    ellipse(ctx,0,0,26,26);fillStroke(ctx,col,8,INK);
+    if(m.open>0){ctx.rotate(m.fingerAngle??0);StickHands.slab(ctx,m.open)}
+    else StickHands.draw(ctx,{grip:.86,core:c=>ellipse(c,0,0,26,26)});
     ctx.restore();
   }
   // Local obstacle outline at scale 1000, grounded at y=0.

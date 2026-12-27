@@ -1,0 +1,303 @@
+[
+  {
+    "id": "character.object-sarj-aleti",
+    "category": "character",
+    "name": "Emektar şarj aleti",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'sarjAleti'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "şarj aleti",
+      "charger",
+      "kablo",
+      "istifa",
+      "K16"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sarjAleti"
+  },
+  {
+    "id": "character.object-yeni-kablo",
+    "category": "character",
+    "name": "Havalı yeni kablo",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'yeniKablo'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "yeni kablo",
+      "havalı",
+      "charger",
+      "K16"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "yeniKablo"
+  },
+  {
+    "id": "character.object-telefon",
+    "category": "character",
+    "name": "Dram kraliçesi telefon",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'telefon'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "telefon",
+      "phone",
+      "pil",
+      "ekran"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "telefon"
+  },
+  {
+    "id": "character.object-buzdolabi",
+    "category": "character",
+    "name": "Yargılayan buzdolabı",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'buzdolabi'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "buzdolabı",
+      "fridge",
+      "mutfak",
+      "K16"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "buzdolabi"
+  },
+  {
+    "id": "character.object-calar-saat",
+    "category": "character",
+    "name": "Sinir küpü çalar saat",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'calarSaat'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "çalar saat",
+      "alarm",
+      "clock",
+      "K26"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "calarSaat"
+  },
+  {
+    "id": "character.object-corap",
+    "category": "character",
+    "name": "Eşini arayan çorap",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'corap'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "çorap",
+      "sock"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "corap"
+  },
+  {
+    "id": "character.object-tost-makinesi",
+    "category": "character",
+    "name": "Patlamaya hazır tost makinesi",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'tostMakinesi'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "tost makinesi",
+      "toaster",
+      "mutfak"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "tostMakinesi"
+  },
+  {
+    "id": "character.object-kumanda",
+    "category": "character",
+    "name": "Kayıp kumanda",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'kumanda'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "kumanda",
+      "remote"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "kumanda"
+  },
+  {
+    "id": "character.object-televizyon",
+    "category": "character",
+    "name": "Eski kafalı televizyon",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'televizyon'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "televizyon",
+      "tv",
+      "anten"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "televizyon"
+  },
+  {
+    "id": "character.object-bavul",
+    "category": "character",
+    "name": "Gitmeye hazır bavul",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'bavul'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "bavul",
+      "suitcase",
+      "valiz"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "bavul"
+  },
+  {
+    "id": "character.object-terlik",
+    "category": "character",
+    "name": "Yorgun sol terlik",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'terlik'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "terlik",
+      "slipper",
+      "parmak arası",
+      "K16"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "terlik"
+  },
+  {
+    "id": "character.object-supurge",
+    "category": "character",
+    "name": "Suçunu saklayan süpürge",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'supurge'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "süpürge",
+      "vacuum",
+      "hortum",
+      "K16"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "supurge"
+  },
+  {
+    "id": "character.object-lamba",
+    "category": "character",
+    "name": "Alıngan lamba",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'lamba'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "lamba",
+      "lamp",
+      "abajur"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "lamba"
+  },
+  {
+    "id": "character.object-caydanlik",
+    "category": "character",
+    "name": "Kaynayan çaydanlık",
+    "source": "skills/stick-figure/engine/template/web/object-actors.js",
+    "api": "StickObjects / style:{character:'caydanlik'}",
+    "tags": [
+      "canlı eşya",
+      "eşya karakter",
+      "oyuncu",
+      "çaydanlık",
+      "kettle",
+      "teapot",
+      "mutfak"
+    ],
+    "quality": "prototype",
+    "notes": "İnsan oyuncularla aynı StickScene API; bütün ifadeler, 16 gag, yürüme, tutma ve carry çalışır. Kullanıcı onayı bekliyor.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "caydanlik"
+  }
+]

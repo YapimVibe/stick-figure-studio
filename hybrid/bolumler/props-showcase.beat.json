@@ -1,0 +1,92 @@
+{
+  "id": "props-showcase",
+  "title": "Kütüphane eşya turu",
+  "location": "location.office",
+  "lighting": "day",
+  "resolution": "720p",
+  "cast": [
+    {
+      "x": -420,
+      "style": {
+        "character": "kurye",
+        "mood": "odak"
+      }
+    }
+  ],
+  "tables": {
+    "t0": -700,
+    "t1": -500,
+    "t2": -300,
+    "t3": -100,
+    "t4": 100,
+    "t5": 300,
+    "t6": 500,
+    "t7": 700
+  },
+  "props": [
+    {
+      "id": "map",
+      "item": "map",
+      "table": "t0"
+    },
+    {
+      "id": "extinguisher",
+      "item": "yangintupu",
+      "table": "t1"
+    },
+    {
+      "id": "radio",
+      "item": "radio",
+      "table": "t2"
+    },
+    {
+      "id": "headphones",
+      "item": "headphones",
+      "table": "t3"
+    },
+    {
+      "id": "stretcher",
+      "item": "sedye",
+      "table": "t4"
+    },
+    {
+      "id": "plane",
+      "item": "ucak",
+      "table": "t5"
+    },
+    {
+      "id": "boat",
+      "item": "tekne",
+      "table": "t6"
+    },
+    {
+      "id": "truck",
+      "item": "kamyon",
+      "table": "t7"
+    }
+  ],
+  "beats": [
+    {
+      "id": "catalog",
+      "duration": 2.5,
+      "caption": "Bütün eşyalar aynı kütüphaneden geliyor.",
+      "actions": [
+        {
+          "action": "wait",
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "id": "inspect",
+      "duration": 2.5,
+      "caption": "Her eşya sahnede yeniden kullanılabilir.",
+      "actions": [
+        {
+          "action": "wait",
+          "actor": 0
+        }
+      ]
+    }
+  ]
+}

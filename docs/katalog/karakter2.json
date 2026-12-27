@@ -1,0 +1,1889 @@
+[
+  {
+    "id": "character2.stick-baba",
+    "category": "character",
+    "name": "Baba",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'baba'}",
+    "tags": [
+      "baba",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "baba"
+  },
+  {
+    "id": "character2.stick-baba2",
+    "category": "character",
+    "name": "Baba pijamalı",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'baba2'}",
+    "tags": [
+      "baba2",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "baba2"
+  },
+  {
+    "id": "character2.stick-dede2",
+    "category": "character",
+    "name": "Dede fesli",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'dede2'}",
+    "tags": [
+      "dede2",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "dede2"
+  },
+  {
+    "id": "character2.stick-dede3",
+    "category": "character",
+    "name": "Dede çiftçi",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'dede3'}",
+    "tags": [
+      "dede3",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "dede3"
+  },
+  {
+    "id": "character2.stick-bakkal",
+    "category": "character",
+    "name": "Bakkal",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'bakkal'}",
+    "tags": [
+      "bakkal",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "bakkal"
+  },
+  {
+    "id": "character2.stick-muhtar",
+    "category": "character",
+    "name": "Muhtar",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'muhtar'}",
+    "tags": [
+      "muhtar",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "muhtar"
+  },
+  {
+    "id": "character2.stick-taksici",
+    "category": "character",
+    "name": "Taksici",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'taksici'}",
+    "tags": [
+      "taksici",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "taksici"
+  },
+  {
+    "id": "character2.stick-kurye",
+    "category": "character",
+    "name": "Kurye",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'kurye'}",
+    "tags": [
+      "kurye",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "kurye"
+  },
+  {
+    "id": "character2.stick-influencer",
+    "category": "character",
+    "name": "İnfluencer",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'influencer'}",
+    "tags": [
+      "influencer",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "influencer"
+  },
+  {
+    "id": "character2.stick-hirsiz",
+    "category": "character",
+    "name": "Hırsız",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'hirsiz'}",
+    "tags": [
+      "hirsiz",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "hirsiz"
+  },
+  {
+    "id": "character2.stick-polis",
+    "category": "character",
+    "name": "Polis",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'polis'}",
+    "tags": [
+      "polis",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "polis"
+  },
+  {
+    "id": "character2.stick-itfaiyeci",
+    "category": "character",
+    "name": "İtfaiyeci",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'itfaiyeci'}",
+    "tags": [
+      "itfaiyeci",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "itfaiyeci"
+  },
+  {
+    "id": "character2.stick-berber",
+    "category": "character",
+    "name": "Berber",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'berber'}",
+    "tags": [
+      "berber",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "berber"
+  },
+  {
+    "id": "character2.stick-fotografci",
+    "category": "character",
+    "name": "Düğün fotoğrafçısı",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'fotografci'}",
+    "tags": [
+      "fotografci",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "fotografci"
+  },
+  {
+    "id": "character2.stick-gelin",
+    "category": "character",
+    "name": "Gelin",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'gelin'}",
+    "tags": [
+      "gelin",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "gelin"
+  },
+  {
+    "id": "character2.stick-damat",
+    "category": "character",
+    "name": "Damat",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'damat'}",
+    "tags": [
+      "damat",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "damat"
+  },
+  {
+    "id": "character2.stick-sporcu",
+    "category": "character",
+    "name": "Sporcu",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'sporcu'}",
+    "tags": [
+      "sporcu",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sporcu"
+  },
+  {
+    "id": "character2.stick-yuzucu",
+    "category": "character",
+    "name": "Yüzücü",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'yuzucu'}",
+    "tags": [
+      "yuzucu",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "yuzucu"
+  },
+  {
+    "id": "character2.stick-astronot",
+    "category": "character",
+    "name": "Astronot",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'astronot'}",
+    "tags": [
+      "astronot",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "astronot"
+  },
+  {
+    "id": "character2.stick-buyucu",
+    "category": "character",
+    "name": "Büyücü",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'buyucu'}",
+    "tags": [
+      "buyucu",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "buyucu"
+  },
+  {
+    "id": "character2.stick-korsan",
+    "category": "character",
+    "name": "Korsan",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'korsan'}",
+    "tags": [
+      "korsan",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "korsan"
+  },
+  {
+    "id": "character2.stick-ninja",
+    "category": "character",
+    "name": "Ninja",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'ninja'}",
+    "tags": [
+      "ninja",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "ninja"
+  },
+  {
+    "id": "character2.stick-iskadini",
+    "category": "character",
+    "name": "İş kadını",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'iskadini'}",
+    "tags": [
+      "iskadini",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "iskadini"
+  },
+  {
+    "id": "character2.stick-hemsire",
+    "category": "character",
+    "name": "Hemşire",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'hemsire'}",
+    "tags": [
+      "hemsire",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "hemsire"
+  },
+  {
+    "id": "character2.stick-guvenlik",
+    "category": "character",
+    "name": "Güvenlik",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'guvenlik'}",
+    "tags": [
+      "guvenlik",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "guvenlik"
+  },
+  {
+    "id": "character2.stick-cayci",
+    "category": "character",
+    "name": "Çaycı",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'cayci'}",
+    "tags": [
+      "cayci",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "cayci"
+  },
+  {
+    "id": "character2.stick-emlakci",
+    "category": "character",
+    "name": "Emlakçı",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'emlakci'}",
+    "tags": [
+      "emlakci",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "emlakci"
+  },
+  {
+    "id": "character2.stick-spiker",
+    "category": "character",
+    "name": "Spiker",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'spiker'}",
+    "tags": [
+      "spiker",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "spiker"
+  },
+  {
+    "id": "character2.stick-kapici",
+    "category": "character",
+    "name": "Kapıcı",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'kapici'}",
+    "tags": [
+      "kapici",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "kapici"
+  },
+  {
+    "id": "character2.stick-komsu_teyze",
+    "category": "character",
+    "name": "Komşu teyze",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'komsu_teyze'}",
+    "tags": [
+      "komsu_teyze",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "komsu_teyze"
+  },
+  {
+    "id": "character2.stick-komsu_teyze2",
+    "category": "character",
+    "name": "Komşu teyze 2",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'komsu_teyze2'}",
+    "tags": [
+      "komsu_teyze2",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "komsu_teyze2"
+  },
+  {
+    "id": "character2.stick-komsu_teyze3",
+    "category": "character",
+    "name": "Komşu teyze 3",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'komsu_teyze3'}",
+    "tags": [
+      "komsu_teyze3",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "komsu_teyze3"
+  },
+  {
+    "id": "character2.stick-cocuk",
+    "category": "character",
+    "name": "Çocuk",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'cocuk'}",
+    "tags": [
+      "cocuk",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "cocuk"
+  },
+  {
+    "id": "character2.stick-cocuk_kiz",
+    "category": "character",
+    "name": "Kız çocuk",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'cocuk_kiz'}",
+    "tags": [
+      "cocuk_kiz",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "cocuk_kiz"
+  },
+  {
+    "id": "character2.stick-ergen",
+    "category": "character",
+    "name": "Ergen",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'ergen'}",
+    "tags": [
+      "ergen",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "ergen"
+  },
+  {
+    "id": "character2.stick-toddler",
+    "category": "character",
+    "name": "Toddlər",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'toddler'}",
+    "tags": [
+      "toddler",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "toddler"
+  },
+  {
+    "id": "character2.stick-antik_kahin",
+    "category": "character",
+    "name": "Antik kâhin",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'antik_kahin'}",
+    "tags": [
+      "antik_kahin",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "antik_kahin"
+  },
+  {
+    "id": "character2.stick-viking",
+    "category": "character",
+    "name": "Viking",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'viking'}",
+    "tags": [
+      "viking",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "viking"
+  },
+  {
+    "id": "character2.stick-kraliyet_kadini",
+    "category": "character",
+    "name": "Kraliyet kadını",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'kraliyet_kadini'}",
+    "tags": [
+      "kraliyet_kadini",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "kraliyet_kadini"
+  },
+  {
+    "id": "character2.stick-muzisyen",
+    "category": "character",
+    "name": "Müzisyen",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'muzisyen'}",
+    "tags": [
+      "muzisyen",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "muzisyen"
+  },
+  {
+    "id": "character2.stick-samuray",
+    "category": "character",
+    "name": "Samuray",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'samuray'}",
+    "tags": [
+      "samuray",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "samuray"
+  },
+  {
+    "id": "character2.stick-korsan_kadin",
+    "category": "character",
+    "name": "Korsan kadın",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'korsan_kadin'}",
+    "tags": [
+      "korsan_kadin",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "korsan_kadin"
+  },
+  {
+    "id": "character2.stick-cocuk_ikiz",
+    "category": "character",
+    "name": "Çocuk ikiz",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'cocuk_ikiz'}",
+    "tags": [
+      "cocuk_ikiz",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "cocuk_ikiz"
+  },
+  {
+    "id": "character2.stick-nine2",
+    "category": "character",
+    "name": "Nine 2",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{character:'nine2'}",
+    "tags": [
+      "nine2",
+      "çöp adam",
+      "Türkçe absürt komedi",
+      "insan",
+      "ön yan arka görünüm"
+    ],
+    "quality": "prototype",
+    "notes": "Gag hareketleri, yürüyüş ve zaman çizelgeli yüz ifadeleriyle kullanılabilir.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "nine2"
+  },
+  {
+    "id": "character2.stick-outfit-shopkeeper",
+    "category": "character",
+    "name": "shopkeeper",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'shopkeeper'}",
+    "tags": [
+      "shopkeeper",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "shopkeeper"
+  },
+  {
+    "id": "character2.stick-outfit-mayor",
+    "category": "character",
+    "name": "mayor",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'mayor'}",
+    "tags": [
+      "mayor",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "mayor"
+  },
+  {
+    "id": "character2.stick-outfit-taxi",
+    "category": "character",
+    "name": "taxi",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'taxi'}",
+    "tags": [
+      "taxi",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "taxi"
+  },
+  {
+    "id": "character2.stick-outfit-courier",
+    "category": "character",
+    "name": "courier",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'courier'}",
+    "tags": [
+      "courier",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "courier"
+  },
+  {
+    "id": "character2.stick-outfit-influencer",
+    "category": "character",
+    "name": "influencer",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'influencer'}",
+    "tags": [
+      "influencer",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "influencer"
+  },
+  {
+    "id": "character2.stick-outfit-thief",
+    "category": "character",
+    "name": "thief",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'thief'}",
+    "tags": [
+      "thief",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "thief"
+  },
+  {
+    "id": "character2.stick-outfit-police",
+    "category": "character",
+    "name": "police",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'police'}",
+    "tags": [
+      "police",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "police"
+  },
+  {
+    "id": "character2.stick-outfit-firefighter",
+    "category": "character",
+    "name": "firefighter",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'firefighter'}",
+    "tags": [
+      "firefighter",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "firefighter"
+  },
+  {
+    "id": "character2.stick-outfit-barber",
+    "category": "character",
+    "name": "barber",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'barber'}",
+    "tags": [
+      "barber",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "barber"
+  },
+  {
+    "id": "character2.stick-outfit-wedding",
+    "category": "character",
+    "name": "wedding",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'wedding'}",
+    "tags": [
+      "wedding",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "wedding"
+  },
+  {
+    "id": "character2.stick-outfit-groom",
+    "category": "character",
+    "name": "groom",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'groom'}",
+    "tags": [
+      "groom",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "groom"
+  },
+  {
+    "id": "character2.stick-outfit-athlete",
+    "category": "character",
+    "name": "athlete",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'athlete'}",
+    "tags": [
+      "athlete",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "athlete"
+  },
+  {
+    "id": "character2.stick-outfit-swim",
+    "category": "character",
+    "name": "swim",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'swim'}",
+    "tags": [
+      "swim",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "swim"
+  },
+  {
+    "id": "character2.stick-outfit-astronaut",
+    "category": "character",
+    "name": "astronaut",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'astronaut'}",
+    "tags": [
+      "astronaut",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "astronaut"
+  },
+  {
+    "id": "character2.stick-outfit-wizard",
+    "category": "character",
+    "name": "wizard",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'wizard'}",
+    "tags": [
+      "wizard",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "wizard"
+  },
+  {
+    "id": "character2.stick-outfit-pirate",
+    "category": "character",
+    "name": "pirate",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'pirate'}",
+    "tags": [
+      "pirate",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "pirate"
+  },
+  {
+    "id": "character2.stick-outfit-ninja",
+    "category": "character",
+    "name": "ninja",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'ninja'}",
+    "tags": [
+      "ninja",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "ninja"
+  },
+  {
+    "id": "character2.stick-outfit-businesswoman",
+    "category": "character",
+    "name": "businesswoman",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'businesswoman'}",
+    "tags": [
+      "businesswoman",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "businesswoman"
+  },
+  {
+    "id": "character2.stick-outfit-nurse",
+    "category": "character",
+    "name": "nurse",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'nurse'}",
+    "tags": [
+      "nurse",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "nurse"
+  },
+  {
+    "id": "character2.stick-outfit-security",
+    "category": "character",
+    "name": "security",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'security'}",
+    "tags": [
+      "security",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "security"
+  },
+  {
+    "id": "character2.stick-outfit-tea",
+    "category": "character",
+    "name": "tea",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'tea'}",
+    "tags": [
+      "tea",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "tea"
+  },
+  {
+    "id": "character2.stick-outfit-realtor",
+    "category": "character",
+    "name": "realtor",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'realtor'}",
+    "tags": [
+      "realtor",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "realtor"
+  },
+  {
+    "id": "character2.stick-outfit-anchor",
+    "category": "character",
+    "name": "anchor",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'anchor'}",
+    "tags": [
+      "anchor",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "anchor"
+  },
+  {
+    "id": "character2.stick-outfit-janitor",
+    "category": "character",
+    "name": "janitor",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'janitor'}",
+    "tags": [
+      "janitor",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "janitor"
+  },
+  {
+    "id": "character2.stick-outfit-child",
+    "category": "character",
+    "name": "child",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'child'}",
+    "tags": [
+      "child",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "child"
+  },
+  {
+    "id": "character2.stick-outfit-toddler",
+    "category": "character",
+    "name": "toddler",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'toddler'}",
+    "tags": [
+      "toddler",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "toddler"
+  },
+  {
+    "id": "character2.stick-outfit-ancient",
+    "category": "character",
+    "name": "ancient",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'ancient'}",
+    "tags": [
+      "ancient",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "ancient"
+  },
+  {
+    "id": "character2.stick-outfit-viking",
+    "category": "character",
+    "name": "viking",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'viking'}",
+    "tags": [
+      "viking",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "viking"
+  },
+  {
+    "id": "character2.stick-outfit-royal",
+    "category": "character",
+    "name": "royal",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'royal'}",
+    "tags": [
+      "royal",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "royal"
+  },
+  {
+    "id": "character2.stick-outfit-farmer2",
+    "category": "character",
+    "name": "farmer2",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'farmer2'}",
+    "tags": [
+      "farmer2",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "farmer2"
+  },
+  {
+    "id": "character2.stick-outfit-musician",
+    "category": "character",
+    "name": "musician",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{outfit:'musician'}",
+    "tags": [
+      "musician",
+      "outfit",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "musician"
+  },
+  {
+    "id": "character2.stick-hair-undercut",
+    "category": "character",
+    "name": "undercut",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'undercut'}",
+    "tags": [
+      "undercut",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "undercut"
+  },
+  {
+    "id": "character2.stick-hair-quiff",
+    "category": "character",
+    "name": "quiff",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'quiff'}",
+    "tags": [
+      "quiff",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "quiff"
+  },
+  {
+    "id": "character2.stick-hair-waves",
+    "category": "character",
+    "name": "waves",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'waves'}",
+    "tags": [
+      "waves",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "waves"
+  },
+  {
+    "id": "character2.stick-hair-pixie",
+    "category": "character",
+    "name": "pixie",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'pixie'}",
+    "tags": [
+      "pixie",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "pixie"
+  },
+  {
+    "id": "character2.stick-hair-dreadlocks",
+    "category": "character",
+    "name": "dreadlocks",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'dreadlocks'}",
+    "tags": [
+      "dreadlocks",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "dreadlocks"
+  },
+  {
+    "id": "character2.stick-hair-spacebun",
+    "category": "character",
+    "name": "spacebun",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'spacebun'}",
+    "tags": [
+      "spacebun",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "spacebun"
+  },
+  {
+    "id": "character2.stick-hair-sidebraid",
+    "category": "character",
+    "name": "sidebraid",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'sidebraid'}",
+    "tags": [
+      "sidebraid",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "sidebraid"
+  },
+  {
+    "id": "character2.stick-hair-cornrows",
+    "category": "character",
+    "name": "cornrows",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'cornrows'}",
+    "tags": [
+      "cornrows",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "cornrows"
+  },
+  {
+    "id": "character2.stick-hair-chonmage",
+    "category": "character",
+    "name": "chonmage",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'chonmage'}",
+    "tags": [
+      "chonmage",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "chonmage"
+  },
+  {
+    "id": "character2.stick-hair-veil",
+    "category": "character",
+    "name": "veil",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hair:'veil'}",
+    "tags": [
+      "veil",
+      "hair",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "veil"
+  },
+  {
+    "id": "character2.stick-hat-bucket",
+    "category": "character",
+    "name": "bucket",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'bucket'}",
+    "tags": [
+      "bucket",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "bucket"
+  },
+  {
+    "id": "character2.stick-hat-cowboy",
+    "category": "character",
+    "name": "cowboy",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'cowboy'}",
+    "tags": [
+      "cowboy",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "cowboy"
+  },
+  {
+    "id": "character2.stick-hat-police",
+    "category": "character",
+    "name": "police",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'police'}",
+    "tags": [
+      "police",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "police"
+  },
+  {
+    "id": "character2.stick-hat-fire",
+    "category": "character",
+    "name": "fire",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'fire'}",
+    "tags": [
+      "fire",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "fire"
+  },
+  {
+    "id": "character2.stick-hat-taxi",
+    "category": "character",
+    "name": "taxi",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'taxi'}",
+    "tags": [
+      "taxi",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "taxi"
+  },
+  {
+    "id": "character2.stick-hat-courier",
+    "category": "character",
+    "name": "courier",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'courier'}",
+    "tags": [
+      "courier",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "courier"
+  },
+  {
+    "id": "character2.stick-hat-visor",
+    "category": "character",
+    "name": "visor",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'visor'}",
+    "tags": [
+      "visor",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "visor"
+  },
+  {
+    "id": "character2.stick-hat-astronaut",
+    "category": "character",
+    "name": "astronaut",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'astronaut'}",
+    "tags": [
+      "astronaut",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "astronaut"
+  },
+  {
+    "id": "character2.stick-hat-wizard",
+    "category": "character",
+    "name": "wizard",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'wizard'}",
+    "tags": [
+      "wizard",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "wizard"
+  },
+  {
+    "id": "character2.stick-hat-pirate",
+    "category": "character",
+    "name": "pirate",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'pirate'}",
+    "tags": [
+      "pirate",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "pirate"
+  },
+  {
+    "id": "character2.stick-hat-ninja",
+    "category": "character",
+    "name": "ninja",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'ninja'}",
+    "tags": [
+      "ninja",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "ninja"
+  },
+  {
+    "id": "character2.stick-hat-veil",
+    "category": "character",
+    "name": "veil",
+    "source": "skills/stick-figure/engine/template/web/wardrobe.js",
+    "api": "StickWardrobe / style:{hat:'veil'}",
+    "tags": [
+      "veil",
+      "hat",
+      "silhouette",
+      "renk"
+    ],
+    "quality": "prototype",
+    "notes": "Önden, yandan ve arkadan görünüm kancalarıyla çalışır.",
+    "license": "MIT",
+    "engine": "stick-figure",
+    "version": "1.0.0",
+    "variant": "veil"
+  }
+]

@@ -7,21 +7,36 @@ const StickSceneMotion=(()=>{
     const {PI,sin,cos}=Math;
     const arch=u=>4*u*(1-u);
     const sides=[['L',-1],['R',1]];
-    const rest=()=>({L:foot([-94,-20],0,'sole'),R:foot([94,-20],0,'sole')});
-    function stride(a,cmd,u){
+    const stance=55, standing=-326, legLength=155, legSpan=2*legLength-1;
+    const rest=()=>({L:foot([-stance,-20],0,'sole'),R:foot([stance,-20],0,'sole')});
+    function stride(a,cmd,u,tiptoe=false){
       const n=cmd.steps,d=Math.abs(cmd.x-a.x),step=d/n,dir=Math.sign(cmd.x-a.x)*a.flip;
       const j=Math.min(n-1,Math.floor(n*u)),v=n*u-j;
       const distance=step*(j+track(v,[[0,0,j?1:0],[1,1,j===n-1?0:1]]));
-      const mark=k=>k===-1?-94:k===0?94:k===n-1?d-94:k===n?d+94:(k+.5)*step;
+      const mark=k=>k===-1?-stance:k===0?stance:k===n-1?d-stance:k===n?d+stance:(k+.5)*step;
       const at=k=>dir*(mark(k)-distance);
       const moving=(j%2?1:-1)*dir===1?'R':'L',boots={};
-      boots[moving==='R'?'L':'R']=foot([at(j),-20],0,'sole');
       const power=Math.min(1,step/160);
       function roll(x,front,amount){
         if(!amount)return foot([x,-20],0,'sole');
         const onToe=front?dir<0:dir>0;
         return pivot([x+(onToe?toe:heel)[0],0],power*amount*(onToe ? .42 : -.24),onToe?'toe':'heel');
       }
+      const tip=(x,amount)=>pivot([x+toe[0],0],.70*amount,'toe');
+      const flat=x=>foot([x,-20],0,'sole');
+      const lift=k=>k<=0||k>=n-1?0:1;
+      if(tiptoe){
+        const support=lift(j)||j===0&&ramp(v,0,.44)||j===n-1&&1-ramp(v,.30,.89);
+        boots[moving==='R'?'L':'R']=support?tip(at(j),support):flat(at(j));
+        if(v<=.18)boots[moving]=tip(at(j-1),lerp(lift(j-1),1,ramp(v,0,.18)));
+        else if(v>=.85)boots[moving]=tip(at(j+1),lerp(1,lift(j+1),ramp(v,.85,1)));
+        else{
+          const w=ramp(v,.18,.85),ankle=mix(tip(at(j-1),1).end,tip(at(j+1),1).end,w);
+          ankle[1]-=arch(w)*56;
+          boots[moving]=foot(ankle,.70);
+        }
+      }else{
+      boots[moving==='R'?'L':'R']=flat(at(j));
       if(v<=.18)boots[moving]=roll(at(j-1),false,ramp(v,0,.18));
       else if(v>=.85)boots[moving]=roll(at(j+1),true,1-ramp(v,.85,1));
       else{
@@ -30,19 +45,21 @@ const StickSceneMotion=(()=>{
         ankle[1]-=arch(w)*(14+39*power);
         boots[moving]=foot(ankle,lerp(from.rotation,to.rotation,w));
       }
+      }
       const e=power*pulse(u,0,.75/n,1-.75/n,1);
       return {boots,x:a.x+dir*distance*a.flip,swing:dir*e*cos(PI*n*u),
         rise:power*17*sin(PI*v)**2,drive:dir*e};
     }
     function ground(p,boots){
-      // Lower the pelvis if a long or very short stride would lock a knee.
-      for(const b of Object.values(boots)){
-        const dx=b.end[0]-p.hip[0];
-        p.hip[1]=Math.max(p.hip[1],b.end[1]-Math.sqrt(308**2-dx**2));
+      // The two hip sockets sit under their respective sides of the torso.
+      // Keep the pelvis as high as the foot anchors allow, with a soft knee.
+      for(const [k,s] of sides){
+        const dx=boots[k].end[0]-p.hip[0]-s*32;
+        p.hip[1]=Math.max(p.hip[1],boots[k].end[1]-Math.sqrt(legSpan**2-dx**2));
       }
-      for(const [k] of sides){
-        const b=boots[k];
-        p.legs[k]={...StickAct.chain(p.hip,b.end,155,155,-1),...b};
+      for(const [k,s] of sides){
+        const b=boots[k],root=add(p.hip,[s*32,0]);
+        p.legs[k]={...StickAct.chain(root,b.end,legLength,legLength,-1),...b};
       }
     }
     function act(a,i,t,c,elapsed,holding,stations){
@@ -62,16 +79,16 @@ const StickSceneMotion=(()=>{
       }
       const blink=pulse((t+i*.73)%3.81,2.74,2.8,2.82,2.91);
       const shrug=action==='shrug'?e:0;
-      const hip=[16*reach,-297+12*reach-walk.rise-5*shrug+1.6*breath];
+      const hip=[16*reach,standing+12*reach-walk.rise-5*shrug+1.6*breath];
       const lean=.025+.11*reach+.083*walk.drive-.049*inspect+.007*breath;
       let tilt=-.72*lean+.10*inspect+.084*reach-.14*shrug;
       if(action==='nod')tilt+=e*(.06-.13*cos(2*phase));
       const look=[.76-.18*inspect,.05+.6*inspect+.39*reach];
       if(action==='shake')look[0]-=e*(.6+.75*sin(2*phase));
       const mood=c?.expression??(['inspect','take','place','give','receive'].includes(action)?'focus':
-        action==='shrug'?'doubt':action==='wave'?'joy':'calm');
+        action==='shrug'?'doubt':action==='wave'?'joy':a.style?.mood??'calm');
       const face=StickAct.face(0,[[0,mood,0]],look,blink);
-      face.acting=mix(StickAct.face(0,[]).acting,face.acting,e);
+      face.acting=mix(StickAct.face(0,[[0,a.style?.mood??'calm',0]]).acting,face.acting,e);
       face.yaw=.35+(action==='shake'?e*(.81*sin(2*phase)-.44):0);
       const p={hip,lean,tilt,face,legs:{},arms:{},offset:0,props:{hands:{}}};
       ground(p,walk.boots);
@@ -96,10 +113,19 @@ const StickSceneMotion=(()=>{
         pose.face.look=mix(face.look,pose.face.look,f);
         pose.face.blink=lerp(blink,pose.face.blink,f);
         pose.face.yaw=.35*(1-f);
+        // Walks end upright; the desk clips are authored with a lower pelvis.
+        // Sink into the task and rise out of it with the working hand fixed.
+        const rise=(standing-pose.hip[1])*(1-pulse(u,0,.16,.86,1));
+        pose.hip[1]+=rise;
+        for(const k of ['L','R']){
+          const a=pose.arms[k],root=add(a.root,[0,rise]),end=add(a.end,[0,k==='R'?rise*(1-pose.props.reach):rise]);
+          pose.arms[k]=StickAct.chain(root,end,140,130,1);
+        }
         ground(pose,walk.boots);
         const {grip,reach,angle}=pose.props;
         pose.props.hands={L:p.props.hands.L,R:{grip:lerp(.88,grip,reach),turn:lerp(.5,.56+.35*angle,reach)}};
       }
+      if(c?.action==='gag'&&c.motion&&elapsed>=0&&elapsed<c.duration) GagMotions.apply(c.motion,u,pose,{duration:c.duration,distance:c.distance,expression:c.expression,style:a.style});
       if(c?.line&&c.actor===i&&elapsed>=0&&elapsed<c.duration){
         const lips=StickConversation.speech(c.line,elapsed);
         const opening=pose.face.acting[8];
@@ -107,6 +133,7 @@ const StickSceneMotion=(()=>{
         pose.face.acting[8]=lerp(opening,lips.opening,pulse(u,0,.045,.955,1));
         pose.props.vowel=lips.shape;
       }
+      if(pose.travel!=null)return {...a,x:a.x+a.flip*pose.travel,flip:a.flip*(pose.turn??1),pose,action,inspect,swing:0};
       return {...a,x:walk.x,pose,action,inspect,swing:walk.swing};
     }
     function carry(a,p){
@@ -114,6 +141,13 @@ const StickSceneMotion=(()=>{
       const angle=flip*(-.055-.25*inspect+.049*swing*(1-p.weight));
       const wrist=[a.x+flip*(205+16*swing*(1-p.weight)+15*inspect),
         a.pose.hip[1]-208+22*p.weight-102*inspect+6*swing];
+      const {gagWeight:w=0,arms:{R},armLength}=a.pose;
+      if(w){
+        // A held object follows the gag hand, inside the reach of its arm.
+        const own=[a.x+flip*R.end[0],R.end[1]],root=[a.x+flip*R.root[0],R.root[1]],to=mix(wrist,own,w);
+        const d=Math.hypot(to[0]-root[0],to[1]-root[1]),k=clamp(d,14,268*(armLength?.R??1))/Math.max(d,1e-6);
+        wrist[0]=root[0]+(to[0]-root[0])*k;wrist[1]=root[1]+(to[1]-root[1])*k;
+      }
       return {center:add(wrist,rotate([flip*p.half,0],angle)),angle};
     }
     function move(a,b,u,height){
@@ -125,7 +159,8 @@ const StickSceneMotion=(()=>{
       const arm=a.pose.arms.R;
       const wrist=mix(arm.end,[(hand[0]-a.x)*a.flip,hand[1]],reach);
       wrist[1]-=38*arch(reach);
-      a.pose.arms.R=StickAct.chain(arm.root,wrist,140,130,1);
+      const long=a.pose.armLength?.R??1;
+      a.pose.arms.R=StickAct.chain(arm.root,wrist,140*long,130*long,1);
       const h=a.pose.props.hands.R;
       h.grip=grip;h.turn=lerp(h.turn,.85+a.flip*target.angle,reach);
     }
@@ -165,6 +200,20 @@ const StickSceneMotion=(()=>{
         return act(a,i,t,c,elapsed-(c?.delay??0),b.props.some(p=>p.actor===i),plan.stations);
       });
       const props=b.props.map(p=>propState(p,b.commands.find(c=>c.prop===p.id),elapsed,actors,plan.counters));
+      const interactions=[];
+      for(const c of b.commands)if(c.interaction){
+        const u=clamp((elapsed-c.delay)/c.duration);
+        const actor=actors[c.actor],target=c.to==null?null:actors[c.to];
+        StickInteractions.apply(c.interaction,u,{actor,target,actorIndex:c.actor,targetIndex:c.to,prop:c.prop});
+        // One clip may own several props and effects, in front and behind.
+        for(const state of [StickInteractions.state(c.interaction,u,{actor,target,prop:c.prop})??[]].flat())
+          interactions.push({id:c.id,actor:c.actor,to:c.to,interaction:c.interaction,...state});
+      }
+      // Solo gags author their props from the actor's own mark.
+      for(const c of b.commands)if(c.motion){
+        const {x,flip}=b.actors[c.actor];
+        for(const p of actors[c.actor].pose.gagProps??[])interactions.push({id:c.id,actor:c.actor,motion:c.motion,origin:[x,flip],...p});
+      }
       for(const c of b.commands){
         // Track moving targets only after the prop and both actors have
         // been resolved. Eyes acquire a target before the head turns.
@@ -186,7 +235,7 @@ const StickSceneMotion=(()=>{
         const props=active?actors[cmd.actor].pose.props:StickDesk.sample(t<start?0:native,physics).props;
         return {x,flip,props,actor:active?cmd.actor:null};
       });
-      return {source:t,actors,props,stations};
+      return {source:t,actors,props,stations,interactions};
     };
     return {sceneActor:(t,{physics})=>physics.pose};
   });

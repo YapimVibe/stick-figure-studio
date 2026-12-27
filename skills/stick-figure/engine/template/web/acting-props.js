@@ -17,15 +17,8 @@ const StickProps = (() => {
         oval(11,-28,19,7,'#fff4d76b');
       });
     }
-    function fingers(x,y,closed=1) {
-      at(x,y,1,0,()=>{
-        oval(-8,0,22,23,white,6);
-        for(let i=2;i>=0;i--) {
-          const u=(1-closed)*(18-4*i);
-          rect(-12,-18+12*i,32+u,14,white,7,4);
-        }
-        at(-4,-12,1,-.52-.55*(1-closed),()=>rect(-16,-6,31,14,white,7,4));
-      });
+    function fingers(x,y,closed=1,o) {
+      at(x,y,1,0,()=>StickHands.draw(c,{grip:lerp(.35,1,closed),turn:Math.PI/2,core:c=>ellipse(c,-8,0,22,23),...o}));
     }
     function pen(q) {
       at(...q.tip,1,q.angle,()=>{
@@ -75,7 +68,7 @@ const StickProps = (() => {
         else brush.mug(q,t);
       });
       c.save();c.translate(...p);c.rotate(-q.lean);c.scale(.001,.001);
-      brush.fingers(0,0,q.tip?1:q.closed);
+      brush.fingers(0,0,q.tip?1:q.closed,q.tip&&{pinch:1,turn:Math.PI+q.angle});
       c.restore();
     };
   }

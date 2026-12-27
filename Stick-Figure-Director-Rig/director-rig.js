@@ -66,9 +66,13 @@ function planted(side,spread){
 }
 function drawDirectedStick(ctx,o){
  const job=R[o.role]||R.operator, t=o.t||0, grounded=o.grounded!==false;
- const q={...o,hat:o.hat||job.hat,cols:o.cols||job.cols,vest:o.vest??job.vest,belt:o.belt??false};
+ const styled=typeof StickWardrobe!=='undefined'&&!o.sil&&StickWardrobe.wants(o),dressed=styled&&(o.outfit||o.character);
+ const q={...o,hat:styled?o.hat??null:o.hat||job.hat,cols:o.cols||job.cols,vest:o.vest??job.vest,belt:o.belt??false};
  if(grounded&&!o.gait&&!o.acting&&!o.sequence){q.lean=0;q.bob=0;q.squash=1;q.legs=o.legs||{L:planted(-1,o.spread??.11),R:planted(1,o.spread??.11)};}
- q.face=o.sequence?o.face:{...(o.acting?.face??face(t,o.cues,o.seed)),...o.face}; q.arms={L:[.28,-.36],R:[.24,-.36],...o.arms}; q.armLen=o.armLen??1;
+ // Styled actors, and any cue naming a rich expression, use the blended comic face.
+ const rich=typeof StickExpressions!=='undefined'&&!o.sequence&&!o.acting&&(styled||o.cues?.some(cue=>!P[cue.pose]&&StickExpressions.has(cue.pose)));
+ if(rich&&styled&&!o.faces&&o.cues)q.faces=o.cues;
+ q.face=o.sequence?o.face:styled&&rich?o.face:{...(o.acting?.face??(rich?StickExpressions.sample(t,o.cues,{seed:o.seed}):face(t,o.cues,o.seed))),...o.face}; q.arms={L:[.28,-.36],R:[.24,-.36],...o.arms}; q.armLen=o.armLen??1;
  if(!Number.isFinite(q.armLen)||q.armLen<=0)throw RangeError('Invalid arm length');
  for(const k of ['L','R'])if(!o.gait&&!o.acting&&!o.sequence&&o.hands?.[k]){
   const h=o.hands[k],p=worldToRig(q,h),sx=k==='L'?-.1:.1;
@@ -83,7 +87,7 @@ function drawDirectedStick(ctx,o){
   q.arms[k]={ik:p,bend:h.bend||1};
  }
  q.propBehind=(c,k,...args)=>{
-  if(k===((o.gait||o.acting||o.sequence)?'R':'L')&&!q.sil&&o.wardrobe!==false){
+  if(k===((o.gait||o.acting||o.sequence)?'R':'L')&&!q.sil&&!dressed&&o.wardrobe!==false){
    c.save();c.lineJoin='round';
    // Period workwear neckerchief / turned-down collar and flat brass buttons.
    c.beginPath();c.moveTo(-.065,-.592);c.lineTo(-.027,-.551);c.lineTo(0,-.58);c.lineTo(.026,-.551);c.lineTo(.065,-.592);c.closePath();c.fillStyle=job.ink;c.fill();

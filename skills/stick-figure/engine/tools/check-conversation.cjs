@@ -31,6 +31,9 @@ const assert=require('node:assert/strict');
    ];
    const plan=StickCast.compile({count:5,turns});
    test(plan.lines[2].to===2&&plan.lines[3].to===4,'Reply must face the previous speaker');
+   const expressive=StickCast.compile({count:2,turns:[{actor:0,to:1,start:0,duration:1,action:'explain',reaction:'panic'}]});
+   const calm=StickCast.compile({count:2,turns:[{actor:0,to:1,start:0,duration:1,action:'explain',reaction:'none'}]});
+   test(Math.abs(StickCast.sample(expressive,.7).actors[1].pose.face.acting[0]-StickCast.sample(calm,.7).actors[1].pose.face.acting[0])>.05,'Panic reaction did not change listener face');
    test(plan.lines[5].accents.length>=3,'Long line held a single pose');
    for(const [time,k,dir] of [[.86,'L',-1],[2.36,'R',1]]){
     const {pose,flip}=StickCast.sample(plan,time).actors[2];

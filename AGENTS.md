@@ -45,3 +45,31 @@ Varsayılan çıktı sessizdir. Seslendirme talep edilirse kılavuzdaki ayrı an
 Her yeni video öncesinde ihtiyaç listesini `asset-library/catalog.json` ile eşleştir; `npm run assets:find -- <kelime>` komutuyla mevcut mekân, hareket, karakter, eşya, malzeme ve efektleri ara. Varsa yeniden çizme. Yoksa bağımsız tekrar kullanılabilir modül oluştur, `reuseReview` gerekçesiyle `npm run assets:add` ve `npm run assets:check` çalıştır. Kullanıcı onayı almayan prototipleri onaylı diye yeniden kullanma. Yeni kalite varyantı eski sahneyi değiştirmemeli.
 
 Hibrit 3D için `npm run hybrid:new -- <proje>` ve `npm run hybrid:render -- <proje>` kullan. Eski `StickScene.compile` oyunculuğu ve nesne sürekliliğini koru, 3D ortamı katalogdan seç. İş bitince `npm run hybrid:test` ve görsel/temas QA yap. VoysLity V4 Turbo tercih edilir; API anahtarlarını repo veya katalog kaydına koyma.
+
+## Komedi kütüphanesi: karakter, yüz, hareket, eşya, mekân
+
+Sahne kurmadan önce buradakileri kullan; aynısını yeniden çizme.
+
+- **İnsan karakter:** `style:{character:'teyze',mood:'mutlu'}`. Hazırlar: memur ciftci asker doktor romali lejyoner magara pijamali patron sef ogrenci kiz teyze nine kral dede hakim profesor genc sairane. Parça değiştirmek için `hat`, `hair`, `glasses`, `outfit`, `build`. Her videoda aynı iki adamı kullanma. Ayrıntı: `docs/gece/karakter.md`.
+- **Canlı eşya karakter:** eşya konuşuyor, kaçıyor veya tepki veriyorsa onu oyuncu yap: `style:{character:'sarjAleti',mood:'kizgin',carry:'bavul'}`. Hazırlar: sarjAleti yeniKablo telefon buzdolabi calarSaat corap tostMakinesi kumanda televizyon bavul terlik supurge lamba caydanlik. Oyuncular arasında en az 850 birim bırak. Ayrıntı: `docs/gece/esya-karakter.md`.
+- **Yüz:** mutlu kahkaha saskin sok korkmus sinsi utanmis uykulu aglayan hickiran kizgin nealaka gurur igrenme yalvaran donuk panik asik sersem dusunen seytani suclu uzgun endise hayalkirikligi rahatlama efor odak sakin. Bir videoda yüz sabit kalmasın; tepki anında değiştir.
+- **Komik hareket:** `{action:'gag',motion:'slipFall',actor:0,duration:1.8}`. Adlar: surpriseJump jawDrop freeze point beg laughFall panicRun slipFall facepalm victoryDance shrug tiptoeSneak sobbing stompAngry wave faint ve 30 yeni hareket (`docs/gece/hareket3.md`). Her şakaya bir tepki hareketi koy. Ayrıntı: `docs/gece/hareket2.md`.
+- **Eşya ve efekt:** `StickComicProps.draw(ctx,'fridge',{x,y,s})`, `StickComicFx.impactStar(ctx,...)`. Görsel liste: `node scripts/gallery.mjs` → `docs/galeri/index.html`.
+- **Mekân:** 39 hibrit mekân var (`location.bathroom`, `location.barber-shop`, `location.coffee-house`, `location.wedding-hall`, `location.police-station`, `location.stadium` ...). `npm run assets:find -- mekan`. Hikâye nerede geçiyorsa o mekânı seç. Işık: `lighting:'day'|'evening'|'night'|'dramatic'`.
+- **Bölüm derleyici:** kısa beat dosyasından hibrit sahne kurar. Örnek ve komutlar: `docs/gece/bolum.md`, `hybrid/bolumler/`.
+- **Ses (ücretsiz, çevrimdışı):** sessiz hibrit videoya komik efekt ve müzik ekler: `node scripts/ses.mjs mix --project <proje>`. Çıktı `hybrid-ses.mp4`. Konuşma sesi anlamsız mırıltıdır, gerçek seslendirme değildir. Ayrıntı: `docs/gece/ses.md`.
+- **Bölüm içinde mekân/ışık değişimi:** `locationCues:[{at:5.3,location:'location.swimming-pool'}]` ve `lightingCues:[{at:5.3,preset:'day'}]`. Elde tutulan eşyanın doğru çizilmesi için plan prop'una `comicItem:'charger'` ver. Oyuncuları birbirine yakın yerleştir (yaklaşık x=-400 ve 450; canlı eşyada en az 850 ara); uzak dururlarsa geniş planda küçücük kalırlar. Ayrıntı: `docs/gece/sahne3.md`.
+- **İki kişilik hareket:** `{action:'interaction',motion:'slipperThrow',actor:0,to:1}`. Adlar: slipperThrow slapBonk pushFall chase hug highFiveMiss dragArm carryBack whisper tugOfWar runCircles hide sitEat sleepJolt packSuitcase plugSocket. Her videoda en az bir fiziksel etkileşim kullan. Ayrıntı: `docs/gece/etkilesim.md`.
+- **El pozu:** `style:{handPose:{R:'thumbUp'},gloves:'#hex'}`. Pozlar: relaxed open flat fist point thumbUp grip pinch face. Yeni el çizme, `StickHands` kullan. Ayrıntı: `docs/gece/eller.md`.
+- **Yaratık ve hayvan:** `style:{character:'kedi'}`. kedi kopek guvercin keci balik cin uzayliStajyer hayalet magaraBaba magaraAnne magaraCocuk bebek robot yatakAltiCanavar. Ayrıntı: `docs/gece/yaratik.md`.
+- **Yüz kimliği:** her hazır karakterin kendi yüzü var. Değiştirmek için `face:{eyes:'uykulu',nose:'patates',head:'armut'}` veya `face:{seed:42}`. 35 ek komik ifade (yanbakis, sahtegulus ...) için `docs/gece/yuz2.md`.
+- **64 hazır insan:** bakkal, muhtar, kurye, gelin, damat ve diğerleri `docs/gece/karakter2.md` içinde.
+- **Yan ve arka görünüş:** `style:{view:'side'}` veya `views:[{at:2,view:'back'}]`. Biri gidiyorsa yandan yürüt. Ayrıntı: `docs/gece/yan-gorunus.md`.
+
+## Örnek / yeni video üretme (kısa yol)
+
+1. Kurulum: `npm run setup` ve `npm run hybrid:setup`.
+2. `hybrid/bolumler/ornek-kisa.beat.json` dosyasını kopyalayıp yeni bir beat sheet yaz. Kılavuz: `docs/gece/derleyici.md`.
+3. Önce `npm run bolum -- <dosya> --compile-only`, sonra `npm run bolum -- <dosya>`. Video `projects/bolum-<id>/` altına çıkar.
+4. Teslimden önce videodan kareler alıp kendin bak: yüzler, eller, eşyalar, karakter boyu, altyazı taşması. Sorunluysa düzeltip yeniden render et.
+5. Diğer alanlar (`fxCues`, `focus`, `focusProp`, `wordTimings`): `hybrid/bolumler/beat-sheet.schema.json`. İngilizce yerine şemadaki adları kullan.
