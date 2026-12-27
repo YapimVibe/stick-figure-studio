@@ -132,6 +132,7 @@ export class StageLayer {
   const depth=(i:number)=>(actors[i]?.z??0)*100+i;
   return this.plan.draw(ctx,t,{drawSet:()=>{},drawTable:()=>{},
    drawActor:(c:any,o:any)=>{
+    if((extra as any).hidden?.(o))return;
     const index=actors.findIndex((a:any)=>a.x===o.x&&a.flip===o.flip&&(a.y??0)===o.y),items=held.get(index)??[];
     const near=(o.contact?.L??0)>(o.contact?.R??0)?'L':'R';
     Legacy.drawDirectedStick(c,{...o,shadow:false,prop:(q:any,k:string,...rest:any[])=>{
@@ -142,20 +143,24 @@ export class StageLayer {
     for(const item of items.splice(0)){c.save();c.setTransform(item.matrix);this.drawObject(c,item.p);c.restore();}
    },
    drawObject:(c:any,p:any)=>{
+    if((extra as any).hidden&&p.holders?.length&&p.holders.every((i:number)=>(extra as any).hidden(actors[i])))return;
     const holder=[...(p.holders??[])].sort((a:number,b:number)=>depth(b)-depth(a))[0];
     if(holder==null||!actors[holder]){this.drawObject(c,p);return;}
     held.set(holder,[...(held.get(holder)??[]),{p,matrix:c.getTransform()}]);
    },...extra});
  }
 
- update(t:number) {
-  const state=this.paint(this.ctx,this.ppu,t);
+ update(t:number,hidden:Set<number>=new Set()) {
+  const everyone=this.plan.sample(t).actors;
+  const gone=(o:any)=>everyone.some((a:any,i:number)=>hidden.has(i)&&a.x===o.x&&a.flip===o.flip&&(a.y??0)===o.y);
+  const state=this.paint(this.ctx,this.ppu,t,hidden.size?{hidden:gone}:{});
   // World units again: the scene leaves its transform as it found it.
   this.ctx.setTransform(this.ppu,0,0,this.ppu,-this.bounds.minX*this.ppu,-this.bounds.minY*this.ppu);
   this.drawFx(this.ctx,t,state);
   this.texture.needsUpdate=true;
   state.actors.forEach((a:any,i:number)=>{
    const size=a.scale??1;
+   this.shadows[i].visible=!hidden.has(i);
    this.shadows[i].position.set((a.x+a.flip*a.pose.hip[0]*size)*SCALE,.014-(a.y??0)*SCALE,.075);
    this.shadows[i].scale.setScalar(size);
   });
@@ -235,7 +240,7 @@ export class StageLayer {
   // Resting on a table, the drawing stands on the 354-unit top and rises into the hand.
   // Small things are drawn larger, or the fist that holds them would hide them.
   const meta=comic.meta(comicId),[x0,y0,w,h]=meta.box??[-40,-40,80,80],[gripX,grip]=meta.grip??[0,0];
-  const s=Math.max(1.9,Math.min(3,235/Math.max(w,h)));
+  const s=Math.max(1.2,Math.min(2.6,180/Math.max(w,h)));
   const resting=1-Math.max(0,Math.min(1,(-430-p.center[1])/60)),drop=resting*(76-s*(y0+h-grip));
   comic.draw(ctx,comicId,{x:p.half+(gripX-x0-w/2)*s,y:drop,s,anchor:'grip',rot:0,shade:.18,lw:4,shadow:false});
  }

@@ -22,6 +22,11 @@ function timeOf(value, plan) {
   return time;
 }
 
+function upright(actor) {
+  const {pose} = actor;
+  return !pose.gag && (pose.gagWeight ?? 0) < .3 && (pose.lie ?? 0) < .2 && Math.abs(pose.lean ?? 0) < .5 && pose.hip[1] < -250;
+}
+
 export function frameShot(shot, state, options = {}) {
   const { type, actor, actors, prop, focus, focusProp, angle } = shot;
   const lead = state.actors[actor ?? 0];
@@ -109,6 +114,31 @@ export function frameShot(shot, state, options = {}) {
       }
     }
   }
+  // Vertical video: close is head and chest, medium is head to thighs. A fall,
+  // a gag or a lying body keeps the full framing chosen above.
+  const tight = {close: 1060, reaction: 960, medium: 1300}[type];
+  // A pose or clip that paints much wider than a standing body keeps that room.
+  const narrow = !box || box.right - box.left < 980;
+  if (tight && lead && !object && narrow && upright(lead)) {
+    const [x, y] = headCenter(lead);
+    let head = 245;
+    try { head = Math.max(head, Number((wardrobe?.headroom?.(lead.style))?.hat ?? 245)); } catch { /* creature */ }
+    if (!(Number(lead.height ?? lead.style?.height ?? 0) > 0)) {
+      height = tight;
+      cx = x;
+      // The painted top knows about tall builds and hats that metadata misses.
+      cy = Math.min(y - head - 110, box ? box.top - 50 : Infinity) + height * .5;
+    }
+  }
+  // A document or phone in someone's hand is shown with its owner's face.
+  const owner = type === 'insert' && object.holders?.length ? state.actors[object.holders[0]] : undefined;
+  if (owner) {
+    const [x, y] = headCenter(owner);
+    const bottom = object.center[1] + 170;
+    height = Math.max(960, bottom - (y - 300));
+    cx = x * .65 + object.center[0] * .35;
+    cy = y - 300 + height * .5;
+  }
   if (focusPoint) { cx = focusPoint[0]; cy = focusPoint[1]; }
   return {cx, cy, height, angle: clamp(angle ?? 0, -.17, .17), shotType:type};
 }
@@ -167,7 +197,34 @@ export function createCameraDirector(plan, props, options = {}) {
   }
   const at = (index, t, state) => index < 0 ? legacy(t)
     : frameShot(shots[index], state, {...options, box: extent(index, t, state)});
-  return (t, state = plan.sample(t)) => {
+  // Someone who would only be a slice at the edge of a single shot is left out
+  // of it. Decided from the first and last frame, so nobody blinks in and out.
+  const cropped = new Map();
+  function bystanders(index) {
+    if (cropped.has(index)) return cropped.get(index);
+    const shot = shots[index];
+    let out = new Set();
+    if (shot && ['close', 'reaction', 'medium', 'insert'].includes(shot.type)) {
+      const first = shot.start;
+      const last = Math.max(first, Math.min(plan.duration, shots[index + 1]?.start ?? Infinity) - 1 / 30);
+      const samples = [first, (first + last) / 2, last].map(t => {
+        const state = plan.sample(t);
+        return {state, frame: at(index, t, state)};
+      });
+      samples[0].state.actors.forEach((_, i) => {
+        if (shot.type !== 'insert' && i === (shot.actor ?? 0)) return;
+        const whole = samples.some(({state, frame}) => {
+          if (state.props.some(p => p.id === shot.prop && p.holders?.includes(i))) return true;
+          const x = headCenter(state.actors[i])[0];
+          return Math.abs(x - frame.cx) + 190 < frame.height * ASPECT / 2;
+        });
+        if (!whole) out.add(i);
+      });
+    }
+    cropped.set(index, out);
+    return out;
+  }
+  const director = (t, state = plan.sample(t)) => {
     const i = shots.findLastIndex(shot => t >= shot.start);
     const shot = shots[i];
     const frame = at(i, t, state);
@@ -216,6 +273,8 @@ export function createCameraDirector(plan, props, options = {}) {
     }
     return {...frame, height: frame.height * (1 - Math.min(.1, zoom)), shakeX, shakeY, roll, transition, transitionProgress:transitionU};
   };
+  director.hidden = t => bystanders(shots.findLastIndex(shot => t >= shot.start));
+  return director;
 }
 
 export const CAMERA_FOV = 39;

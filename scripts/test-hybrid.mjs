@@ -16,7 +16,8 @@ for(const name of ['dust','smoke','speedLines','confetti','heart','sweat','quest
 {const box={left:-900,right:700,top:-1500,bottom:20};for(const type of ['wide','medium','two-shot']){const f=frameShot({type,actor:0,actors:[0,1]},cameraState,{box}),half=f.height*9/32;
  assert.ok(f.cx-half<=box.left&&f.cx+half>=box.right&&f.cy-f.height/2<=box.top&&f.cy+f.height/2>=box.bottom,`${type} ölçülen alanı kesiyor`);}
  const lying={left:-1100,right:-200,top:-320,bottom:0},f=frameShot({type:'close',actor:0},cameraState,{box:lying});assert.ok(f.cy+f.height/2<=261,'yakın plan yerdeki oyuncuyu üstte bırakıyor');
- const insert=frameShot({type:'insert',prop:'letter'},cameraState);assert.ok(insert.height<800,'insert planı eşyaya yaklaşmıyor');}
+ const insert=frameShot({type:'insert',prop:'letter'},cameraState);assert.ok(insert.height<=1200,'insert planı eşyaya yaklaşmıyor');
+ const resting=frameShot({type:'insert',prop:'letter'},{...cameraState,props:cameraState.props.map(p=>({...p,holders:[]}))});assert.ok(resting.height<800,'masadaki eşyaya insert yaklaşmıyor');}
 {const s=Legacy.StickScene.compile({actors:[{x:0}],actions:[{id:'g',action:'gag',motion:'slipFall'}]}),[c]=s.commands;assert.equal(c.motion,'slipFall');assert.equal(c.start,0);assert.ok(Math.abs(c.duration-s.duration)<1e-9);}
 {const held=Legacy.StickScene.compile({...demoPlan,at:{},props:[{...demoPlan.props[0],half:14}]}),t=(held.cues['give.contact']+held.cues['give.release'])/2,q=held.sample(t);
  assert.equal(q.props[0].holders.length,2);for(const j of [0,1]){const a=q.actors[j],h=a.pose.arms.R.end;near(a.x+a.flip*h[0],q.props[0].center[0]-a.flip*14*Math.cos(q.props[0].angle),1e-3);}}

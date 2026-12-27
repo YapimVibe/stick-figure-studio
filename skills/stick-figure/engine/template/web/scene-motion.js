@@ -94,12 +94,17 @@ const StickSceneMotion=(()=>{
       ground(p,walk.boots);
       for(const [k,s] of sides){
         const gesture=(holding?k==='L':k==='R');
-        const wave=gesture&&action==='wave'?e:0,talk=gesture&&action==='explain'?e:0;
+        // Six ways to make a point, picked by when the line starts, so two
+        // lines in a row do not raise the same hand the same way.
+        const style=action==='explain'?((Math.floor((c.start??t-elapsed)*7.3+1e-6)%6)+6)%6:0;
+        const [reachUp,reachOut]=[[.76,1.8],[.32,1.3],[.42,-1.75],[.62,1.5],[1.3,1.7],[.55,1.55]][style];
+        const speaking=action==='explain'&&(gesture||(style===3&&!holding));
+        const wave=gesture&&action==='wave'?e:0,talk=speaking?e*(style===5?.35:1):0;
         const open=Math.max(wave,talk,shrug);
         const root=add(p.hip,rotate([73*s,-235-17*open],lean));
         const swing=-s*walk.swing*.54;
-        const upper=lerp((s<0?-.55:-.17)+swing,s*(wave?1.6:talk ? .76+.15*sin(2*phase):.89),open);
-        const lower=lerp((s<0?-.09:.29)+.73*swing,s*(wave?2.92+.46*sin(3*phase):talk?1.8+.28*sin(2*phase):2.29),open);
+        const upper=lerp((s<0?-.55:-.17)+swing,s*(wave?1.6:talk ? reachUp+.15*sin(2*phase):.89),open);
+        const lower=lerp((s<0?-.09:.29)+.73*swing,s*(wave?2.92+.46*sin(3*phase):talk?reachOut+.28*sin(2*phase):2.29),open);
         const joint=add(root,rotate([0,140],-upper));
         p.arms[k]={root,joint,end:add(joint,rotate([0,130],-lower))};
         p.props.hands[k]={grip:.88*(1-open),turn:.5-.5*open+s*wave*.46*sin(3*phase)};

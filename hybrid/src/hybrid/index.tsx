@@ -73,7 +73,7 @@ const Inner=({plan,props}:{plan:ReturnType<typeof compile>;props:SceneProps})=>{
     bloom:new BloomEffect({blendFunction:BlendFunction.ADD,intensity:.32,luminanceThreshold:1.05,luminanceSmoothing:.18,mipmapBlur:true,levels:5,radius:.55})
   }),[scene,camera]);
   useEffect(()=>()=>{fx.ink.dispose();layer.dispose();},[fx,layer]);
-  const state=layer.update(t);
+  const state=layer.update(t,director.hidden(t));
   location.update?.(t);
   gradeFor(fx.grade,light.grade);
   layer.setLighting(preset);
@@ -90,7 +90,12 @@ const HybridDelivery=(props:SceneProps)=>{
   const captionSize=props.resolution==='1080p'?84:60;
   const words=caption?.words?.length?caption.words:caption?.text?.split(/\s+/u).map((word,i,all)=>({text:word,start:caption.start+(caption.end-caption.start)*i/all.length,end:caption.start+(caption.end-caption.start)*(i+1)/all.length}));
   const style=props.captionStyle??{}; const faceState=plan.sample(t).actors; const facesLow=faceState.some(a=>(a.pose?.hip?.[1]??0)>-850); const captionBottom=style.position==='top'?undefined:(facesLow?150:116);
-  const captionContent=words?.map((word,i)=><React.Fragment key={`${word.text}-${i}`}>{i?' ':''}<span style={{color:i===words.findIndex(w=>t>=w.start&&t<w.end)?(style.highlightColor??'#ffd23a'):(style.speakerColors?.[caption.speaker??'']??style.color??'#fff9db')}}>{word.text}</span></React.Fragment>);
+  // One short page at a time: a whole sentence buries the actors' legs.
+  const pages:NonNullable<typeof words>[]=[];
+  for(const word of words??[]){const page=pages[pages.length-1];
+   if(!page||page.length>=5||page.map(w=>w.text).join(' ').length+word.text.length>26||(/[.!?…]$/.test(page[page.length-1].text)&&page.length>1))pages.push([word]);else page.push(word);}
+  const shown=pages.findLast(page=>t>=page[0].start)??pages[0];
+  const captionContent=shown?.map((word,i)=><React.Fragment key={`${word.text}-${i}`}>{i?' ':''}<span style={{color:i===shown.findIndex(w=>t>=w.start&&t<w.end)?(style.highlightColor??'#ffd23a'):(style.speakerColors?.[caption.speaker??'']??style.color??'#fff9db')}}>{word.text}</span></React.Fragment>);
   const shot=props.shots?.slice().sort((a,b)=>resolveShotTime(a,plan)-resolveShotTime(b,plan)).findLast(s=>t>=resolveShotTime(s,plan));
   const transition=shot?.transition; const td=Math.max(.1,shot?.duration??.5); const tu=Math.max(0,Math.min(1,(t-resolveShotTime(shot,plan))/td));
   const overlay=transition==='iris'&&tu<1?<div style={{position:'absolute',inset:0,background:'#17131b',maskImage:`radial-gradient(circle at 50% 44%,transparent ${tu*100}%,#000 ${tu*100+.4}%)`,pointerEvents:'none'}}/>:transition==='smash'&&tu<.3?<div style={{position:'absolute',inset:0,background:`rgba(255,247,213,${(1-tu/.3)*.7})`,pointerEvents:'none'}}/>:null;

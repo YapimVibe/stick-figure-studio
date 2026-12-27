@@ -73,3 +73,11 @@ Sahne kurmadan önce buradakileri kullan; aynısını yeniden çizme.
 3. Önce `npm run bolum -- <dosya> --compile-only`, sonra `npm run bolum -- <dosya>`. Video `projects/bolum-<id>/` altına çıkar.
 4. Teslimden önce videodan kareler alıp kendin bak: yüzler, eller, eşyalar, karakter boyu, altyazı taşması. Sorunluysa düzeltip yeniden render et.
 5. Diğer alanlar (`fxCues`, `focus`, `focusProp`, `wordTimings`): `hybrid/bolumler/beat-sheet.schema.json`. İngilizce yerine şemadaki adları kullan.
+
+## Reji: video sunum gibi durmasın
+
+- Her repliğe `explain` verme. Tepkiye göre `nod`, `shake`, `shrug`, `walk`, `inspect`, `give`, `interaction` ve `gag` kullan; dinleyen de tepki versin.
+- Planı değiştir: konuşmayı `medium`, vurucu cümle ve tepkiyi `close` / `reaction`, mekânı ve ikiliyi `two-shot` göster. Aynı plan arka arkaya üç kez gelmesin. `insert` yalnız eşya önemliyse, 1-1,5 saniye.
+- Her 6-8 saniyede gözle görülür bir şey olsun: biri yürür, girer, eşya el değiştirir, mekân veya ışık değişir.
+- Sessiz eşya planlarıyla video açma; ilk saniyede yüz ve olay olsun.
+- Teslimden önce `node scripts/hybrid-frames.mjs` veya ffmpeg ile kare sayfası çıkarıp bak.
